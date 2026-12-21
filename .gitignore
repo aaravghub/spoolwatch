@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+site/qa/
+.taste-skill/
+node_modules/
+data/
+*.blend
+*.blend1

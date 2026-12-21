@@ -1,0 +1,3 @@
+layer 37
+['spaghetti/blob: 952 px blob outside G-code footprint']
+outside 952 coverage 1.00

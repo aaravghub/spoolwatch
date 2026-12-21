@@ -1,0 +1,44 @@
+{
+ "classes": [
+  "ok",
+  "spaghetti"
+ ],
+ "threshold": 0.739072859287262,
+ "train_counts": [
+  1839,
+  1669
+ ],
+ "splits": {
+  "test_bambu": {
+   "n": 282,
+   "accuracy": 0.9219858156028369,
+   "failure_recall": 0.7959183673469388,
+   "false_alarm_rate": 0.010869565217391304
+  },
+  "test_bambu_real": {
+   "n": 41,
+   "accuracy": 0.975609756097561,
+   "failure_recall": null,
+   "false_alarm_rate": 0.024390243902439025,
+   "note": "all ok frames: 30 from a held-out full timelapse + 11 from a dark organic-shape print (hard negative); 1 false alarm, on the hard negative"
+  },
+  "test_skz": {
+   "n": 312,
+   "accuracy": 0.9967948717948718,
+   "failure_recall": 0.9935064935064936,
+   "false_alarm_rate": 0.0
+  },
+  "test_web": {
+   "n": 73,
+   "accuracy": 0.9452054794520548,
+   "failure_recall": 0.9464285714285714,
+   "false_alarm_rate": 0.058823529411764705
+  },
+  "val": {
+   "n": 490,
+   "accuracy": 0.9591836734693877,
+   "failure_recall": 0.9333333333333333,
+   "false_alarm_rate": 0.016
+  }
+ }
+}

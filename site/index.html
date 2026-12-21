@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoolwatch: open-source print failure detection for Bambu Lab printers</title>
+<meta name="description" content="Spoolwatch watches your Bambu Lab printer's own camera, checks each layer against the G-code and pauses the print on spaghetti or a detached part. Local, open source, runs in Home Assistant, Docker or Python.">
+<link rel="canonical" href="https://spoolwatch.aaravgupta.me/">
+<meta property="og:title" content="Spoolwatch: print failure detection for Bambu Lab printers">
+<meta property="og:description" content="Watches the chamber camera, checks each layer against the G-code, pauses the print when it drifts.">
+<meta property="og:image" content="https://spoolwatch.aaravgupta.me/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3f2ec">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/LeagueSpartan-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Spoolwatch","applicationCategory":"UtilitiesApplication","operatingSystem":"Home Assistant OS, Linux, Windows, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","description":"Open-source failure detection for Bambu Lab 3D printers. Watches the printer camera, compares it with the G-code and pauses the print.","url":"https://spoolwatch.aaravgupta.me/","author":{"@type":"Organization","name":"Spoolwatch contributors"}}
+</script>
+</head>
+<body class="loading">
+<canvas class="bg" data-bg aria-hidden="true"></canvas>
+<div data-loader aria-hidden="true"><div class="loader-in"><b>Spoolwatch</b><div class="loader-bar"><i></i></div><span>Loading chamber frames 0 / 120</span></div></div>
+<script>setTimeout(function(){if(!window.__booted){var l=document.querySelector('[data-loader]');if(l)l.remove();document.body.classList.remove('loading')}},6000)</script>
+<div data-progress aria-hidden="true"></div>
+
+<header data-nav>
+  <a class="wordmark" href="#top">Spoolwatch</a>
+  <nav class="nav-links" aria-label="Main">
+    <a class="hide-sm" href="#how">How it works</a>
+    <a class="hide-sm" href="#install">Install</a>
+    <a href="docs.html">Docs</a>
+    <button type="button" data-theme-toggle aria-label="Switch dark theme"></button>
+    <a class="btn" href="https://github.com/aaravghub/spoolwatch">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="hero" data-act="1" data-pin data-scrub>
+  <div class="hero-stage">
+    <h1><span>Spool</span><span>watch</span></h1>
+    <div class="hero-frame" data-sequence="seq/hero/" data-frames="240">
+      <img src="seq/hero/000.jpg" width="1600" height="981" alt="A rendered Bambu Lab P1S, door closed, on a dark blue floor" fetchpriority="high">
+      <canvas width="1600" height="981" aria-hidden="true"></canvas>
+      <span class="hero-cap">Rendered P1S, then the real chamber camera</span>
+    </div>
+    <div class="orbit orbit-back" aria-hidden="true"></div>
+    <div class="orbit orbit-front" aria-hidden="true"></div>
+    <div class="film-shade" aria-hidden="true"></div>
+    <p class="film-line"><span class="z"><span class="zi">Layer by layer,</span></span><span class="z"><span class="zi">against G-code.</span></span></p>
+    <div class="hero-foot">
+      <p>Open-source failure detection for Bambu Lab printers. It watches the chamber camera, checks each layer against your G-code, and pauses the print when it drifts.</p>
+      <a class="btn" href="#install">Install for Home Assistant</a>
+    </div>
+  </div>
+</section>
+
+<section id="how" data-act="2" data-anim>
+  <div class="sec" style="padding-bottom:var(--s-7)">
+    <div class="head-row"><h2 class="sec-head" data-reveal>Four looks at every frame</h2>
+    <p class="lead" data-reveal>Spoolwatch knows what the print should look like, because it reads the same G-code the printer runs.</p></div>
+  </div>
+  <div class="res">
+    <div class="res-stage">
+      <div class="res-pane">
+        <div class="res-sheet" style="z-index:0"><img data-inset src="img/stages/camera.jpg" width="1280" height="800" alt="A Bambu chamber frame: two blue parts on a textured plate, with spaghetti pasted in on both sides" loading="eager" decoding="async"><span class="res-shade"></span></div>
+        <div class="res-sheet" style="z-index:1"><img data-inset src="img/stages/gcode.jpg" width="1280" height="800" alt="The same frame dimmed, with the two parts the G-code asks for filled in blue" loading="eager" decoding="async"><span class="res-shade"></span></div>
+        <div class="res-sheet" style="z-index:2"><img data-inset src="img/stages/change.jpg" width="1280" height="800" alt="Everything dark except the two clumps of plastic the G-code does not explain" loading="eager" decoding="async"><span class="res-shade"></span></div>
+        <div class="res-sheet" style="z-index:3"><img data-inset src="img/stages/verdict.jpg" width="1280" height="800" alt="Both clumps outlined in red: plastic outside the footprint, a strike" loading="eager" decoding="async"><span class="res-shade"></span></div>
+      </div>
+      <div class="res-index">
+        <ol class="res-names" aria-label="The four looks, in order">
+          <li data-on><small>1</small>The camera frame</li>
+          <li><small>2</small>The G-code footprint</li>
+          <li><small>3</small>What changed</li>
+          <li><small>4</small>The strike</li>
+        </ol>
+        <div class="res-desc">
+          <p data-on>Every couple of seconds it takes a frame from the printer's own camera. No extra camera, no extra computer at the printer.</p>
+          <p>It reads the job's G-code and projects the current layer onto the frame with your calibration. The toolhead and gantry are masked out.</p>
+          <p>It compares the frame with the empty bed from the start of the print and keeps only changes that last across several frames.</p>
+          <p>A blob the G-code never asked for is a strike, and so is a part that vanished. Three strikes in a row pause the print.</p>
+        </div>
+        <p class="res-note">All four panels are one real Bambu chamber frame, with spaghetti pasted in. Blue marks the parts the G-code asks for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catch" class="catch" data-act="3" data-anim>
+  <div class="catch-head">
+    <h2 data-reveal>What the model flags</h2>
+    <p class="lead" data-reveal>Every frame here carries the shipped model's real score. Drag the field to look around; click a frame to open it.</p>
+    <dl class="tally" data-reveal>
+      <div><dt>Frames with spaghetti flagged</dt><dd>16 of 18</dd></div>
+      <div><dt>Good frames flagged anyway</dt><dd>3 of 29</dd></div>
+    </dl>
+    <p class="note" data-reveal>Every frame is from a Bambu printer. We have no footage of a real Bambu failure yet, so the spaghetti is real filament pasted into real chamber frames. Those 3 good frames are why the classifier only warns on CoreXY printers; the G-code check is the one that pauses.</p>
+  </div>
+  <div class="field" id="field" data-ui tabindex="0" aria-roledescription="draggable field" aria-label="Scored camera frames. Drag, or use the arrow keys, to move around.">
+    <ul class="field-in">
+      <li class="tile hi" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.87, flagged"><img data-inset src="img/field/hard-01.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.873"></i>0.87</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.95, flagged"><img data-inset src="img/field/good-10.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.954"></i>0.95</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.98, flagged"><img data-inset src="img/field/paste-11.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.978"></i>0.98</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.97, flagged"><img data-inset src="img/field/paste-17.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.974"></i>0.97</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.95, flagged"><img data-inset src="img/field/paste-03.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.947"></i>0.95</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="bok"><button type="button" aria-label="A good print in a Bambu chamber, from the test set, score 0.02"><img data-inset src="img/field/bok-04.jpg" width="960" height="600" alt="A good print in a Bambu chamber, from the test set" decoding="async"></button><span class="sc"><i style="--p:0.023"></i>0.02</span><span class="tl">Good Bambu print · test set</span></li>
+      <li class="tile" data-kind="bok"><button type="button" aria-label="A good print in a Bambu chamber, from the test set, score 0.05"><img data-inset src="img/field/bok-01.jpg" width="960" height="600" alt="A good print in a Bambu chamber, from the test set" decoding="async"></button><span class="sc"><i style="--p:0.046"></i>0.05</span><span class="tl">Good Bambu print · test set</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.19"><img data-inset src="img/field/good-07.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.191"></i>0.19</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.97, flagged"><img data-inset src="img/field/paste-10.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.966"></i>0.97</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.99, flagged"><img data-inset src="img/field/paste-06.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.992"></i>0.99</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.15"><img data-inset src="img/field/good-06.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.151"></i>0.15</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.72"><img data-inset src="img/field/hard-02.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.716"></i>0.72</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.03"><img data-inset src="img/field/hard-00.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.033"></i>0.03</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.63"><img data-inset src="img/field/good-08.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.627"></i>0.63</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.96, flagged"><img data-inset src="img/field/paste-13.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.964"></i>0.96</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="bok"><button type="button" aria-label="A good print in a Bambu chamber, from the test set, score 0.11"><img data-inset src="img/field/bok-03.jpg" width="960" height="600" alt="A good print in a Bambu chamber, from the test set" decoding="async"></button><span class="sc"><i style="--p:0.112"></i>0.11</span><span class="tl">Good Bambu print · test set</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.96, flagged"><img data-inset src="img/field/paste-09.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.958"></i>0.96</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.98, flagged"><img data-inset src="img/field/paste-01.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.978"></i>0.98</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="bok"><button type="button" aria-label="A good print in a Bambu chamber, from the test set, score 0.07"><img data-inset src="img/field/bok-00.jpg" width="960" height="600" alt="A good print in a Bambu chamber, from the test set" decoding="async"></button><span class="sc"><i style="--p:0.069"></i>0.07</span><span class="tl">Good Bambu print · test set</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.97, flagged"><img data-inset src="img/field/paste-05.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.971"></i>0.97</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.08"><img data-inset src="img/field/paste-02.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.081"></i>0.08</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.07"><img data-inset src="img/field/good-03.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.069"></i>0.07</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.38"><img data-inset src="img/field/hard-07.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.377"></i>0.38</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.14"><img data-inset src="img/field/hard-11.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.138"></i>0.14</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.25"><img data-inset src="img/field/hard-04.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.249"></i>0.25</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.86, flagged"><img data-inset src="img/field/hard-05.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.856"></i>0.86</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.97, flagged"><img data-inset src="img/field/paste-07.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.975"></i>0.97</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.16"><img data-inset src="img/field/good-05.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.157"></i>0.16</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.35"><img data-inset src="img/field/hard-03.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.346"></i>0.35</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="bok"><button type="button" aria-label="A good print in a Bambu chamber, from the test set, score 0.06"><img data-inset src="img/field/bok-02.jpg" width="960" height="600" alt="A good print in a Bambu chamber, from the test set" decoding="async"></button><span class="sc"><i style="--p:0.06"></i>0.06</span><span class="tl">Good Bambu print · test set</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.37"><img data-inset src="img/field/hard-09.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.37"></i>0.37</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.20"><img data-inset src="img/field/hard-08.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.196"></i>0.20</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.04"><img data-inset src="img/field/good-00.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.038"></i>0.04</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.98, flagged"><img data-inset src="img/field/paste-12.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.976"></i>0.98</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.97, flagged"><img data-inset src="img/field/paste-14.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.975"></i>0.97</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.09"><img data-inset src="img/field/paste-16.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.087"></i>0.09</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.08"><img data-inset src="img/field/good-04.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.077"></i>0.08</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.97, flagged"><img data-inset src="img/field/paste-00.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.97"></i>0.97</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.97, flagged"><img data-inset src="img/field/paste-04.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.969"></i>0.97</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.52"><img data-inset src="img/field/good-09.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.516"></i>0.52</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.35"><img data-inset src="img/field/hard-06.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.351"></i>0.35</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.28"><img data-inset src="img/field/good-02.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.281"></i>0.28</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="bok"><button type="button" aria-label="A good print in a Bambu chamber, from the test set, score 0.05"><img data-inset src="img/field/bok-05.jpg" width="960" height="600" alt="A good print in a Bambu chamber, from the test set" decoding="async"></button><span class="sc"><i style="--p:0.051"></i>0.05</span><span class="tl">Good Bambu print · test set</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.99, flagged"><img data-inset src="img/field/paste-08.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.987"></i>0.99</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+      <li class="tile" data-kind="hard"><button type="button" aria-label="A good Bambu print with dark draped shapes, score 0.18"><img data-inset src="img/field/hard-10.jpg" width="960" height="600" alt="A good Bambu print with dark draped shapes" decoding="async"></button><span class="sc"><i style="--p:0.182"></i>0.18</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile" data-kind="good"><button type="button" aria-label="A good Bambu print growing on the plate, score 0.05"><img data-inset src="img/field/good-01.jpg" width="960" height="600" alt="A good Bambu print growing on the plate" decoding="async"></button><span class="sc"><i style="--p:0.05"></i>0.05</span><span class="tl">Good Bambu print · never seen</span></li>
+      <li class="tile hi" data-kind="paste"><button type="button" aria-label="A Bambu chamber frame with real spaghetti pasted in, score 0.98, flagged"><img data-inset src="img/field/paste-15.jpg" width="960" height="600" alt="A Bambu chamber frame with real spaghetti pasted in" decoding="async"></button><span class="sc"><i style="--p:0.981"></i>0.98</span><span class="tl">Bambu frame · spaghetti pasted in</span></li>
+    </ul>
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="Frame"><figure><img data-inset src="img/field/hard-01.jpg" width="960" height="600" alt="A scored camera frame"><figcaption></figcaption></figure><button type="button" class="btn" data-close>Close</button></dialog>
+</section>
+
+<section id="results" data-act="3b" data-anim>
+  <div class="results">
+    <div><h3 data-reveal>Tested on data it never trained on</h3>
+      <p data-reveal>Threshold 0.74, one frame at a time. A pause needs three bad frames in a row.</p></div>
+    <div class="table-scroll" data-reveal>
+      <table>
+        <thead><tr><th scope="col">Held-out test set</th><th scope="col">Frames</th><th scope="col">Failures caught</th><th scope="col">False alarms</th></tr></thead>
+        <tbody>
+          <tr><td>Real failures, SKZ plate camera (another printer)</td><td class="n">312</td><td class="n">99.4%</td><td class="n">0%</td></tr>
+          <tr><td>Webcam photos, lekangji set</td><td class="n">73</td><td class="n">94.6%</td><td class="n">5.9%</td></tr>
+          <tr><td>Bambu chamber frames with real spaghetti pasted in</td><td class="n">282</td><td class="n">79.6%</td><td class="n">1.1%</td></tr>
+          <tr><td>Real Bambu prints, all good</td><td class="n">41</td><td class="n">not tested</td><td class="n">2.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="install" data-act="4" data-tilt>
+  <div class="sec">
+    <div class="head-row"><h2 class="sec-head" data-reveal>Three ways in</h2>
+    <p class="lead" data-reveal>The same detector and the same calibration file in all three. Pick the box you already have running at home.</p></div>
+    <div class="arc" id="arc">
+      <article class="card" data-card>
+        <h3>Home Assistant</h3>
+        <p>An add-on that reads the camera and layer from the Bambu Lab integration you already run.</p>
+<pre><code>Settings → Add-ons → Add-on store
+⋮ → Repositories → add
+https://github.com/aaravghub/spoolwatch
+Install "Spoolwatch", then Start</code></pre>
+        <a class="btn" href="docs.html#home-assistant">Home Assistant guide</a>
+      </article>
+      <article class="card" data-card>
+        <h3>Docker</h3>
+        <p>Any always-on machine on your network: a Pi, a NAS, a home server.</p>
+<pre><code id="cmd-docker">git clone https://github.com/aaravghub/spoolwatch
+cd spoolwatch && docker build -t spoolwatch .
+docker run -d --restart unless-stopped \
+  -v ./data:/data spoolwatch \
+  --ip 192.168.1.50 --code 12345678 \
+  --serial 01P00A000000000 --dry-run</code></pre>
+        <button type="button" class="copy" data-copy="cmd-docker">Copy command</button>
+      </article>
+      <article class="card" data-card>
+        <h3>Python</h3>
+        <p>Straight from the source, on any computer with Python 3.10 or newer.</p>
+<pre><code id="cmd-py">pip install numpy opencv-python-headless "paho-mqtt>=2"
+cd spoolwatch/spoolwatch
+python monitor.py --source direct \
+  --ip 192.168.1.50 --code 12345678 \
+  --serial 01P00A000000000 --dry-run</code></pre>
+        <button type="button" class="copy" data-copy="cmd-py">Copy command</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="calibrate" data-act="5" data-anim>
+  <div class="sec">
+    <div class="head-row"><h2 class="sec-head" data-reveal>Calibrate in five minutes</h2>
+    <p class="lead" data-reveal>The camera sees the bed at an angle, and the bed drops as the print grows. Calibration maps camera pixels to bed millimetres at every height. Try it below: click the four corner marks.</p></div>
+    <div class="cal">
+      <div>
+        <div class="calbox" id="calbox">
+          <img data-inset src="img/stages/calib.jpg" width="1280" height="720" alt="Self-test camera view of a 256 mm bed with a part in the middle">
+          <svg viewBox="0 0 1280 720" aria-hidden="true"><g id="cal-grid"></g><g id="cal-targets"></g><g id="cal-clicks"></g></svg>
+          <span class="readout" id="readout"></span>
+        </div>
+        <p class="cal-status" id="cal-status" aria-live="polite">Click the front-left corner mark.</p>
+        <div class="cal-actions"><button type="button" class="copy" id="cal-auto">Use the true corners</button><button type="button" class="copy" id="cal-reset">Start again</button></div>
+      </div>
+      <ol class="cmds">
+        <li data-reveal>Take a snapshot, lower the bed 150 mm, take another.
+<pre><code>python calibrate.py snap --ip 192.168.1.50 --code 12345678 --prefix z0_
+python calibrate.py snap --ip 192.168.1.50 --code 12345678 --prefix z150_</code></pre></li>
+        <li data-reveal>Click the four bed corners in each snapshot.
+<pre><code>python calibrate.py bed shots/z0_00.jpg:0 shots/z150_00.jpg:150</code></pre></li>
+        <li data-reveal>Check that the grid sits on the bed.
+<pre><code>python calibrate.py check shots/z0_00.jpg:0</code></pre></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="limits" data-act="6" data-anim>
+  <div class="sec faq">
+    <h2 data-reveal>Honest limits</h2>
+    <div class="faq-qs">
+      <details name="faq" data-reveal><summary>Which printers does it work on?<span class="plus" aria-hidden="true"></span></summary>
+        <p>CoreXY printers (X1, P1S, P1P, P2S, H2D) get both checks: the G-code geometry check and the learned classifier. On the A1 and A1 mini the bed moves forward and back, so the geometry check can't apply and only the classifier runs. Start those in dry-run mode.</p></details>
+      <details name="faq" data-reveal open><summary>Will it pause a good print by mistake?<span class="plus" aria-hidden="true"></span></summary>
+        <p>It can. It ships in dry-run mode: it saves evidence and notifies you, and never pauses. A pause needs three bad frames in a row, and the toolhead and gantry are masked out. In our tests the classifier alone flagged frames of two good prints: a dark draped one, and a tall white one with tree supports near the end. So on CoreXY printers it only warns unless you turn on <code>--classifier-pauses</code>.</p></details>
+      <details name="faq" data-reveal><summary>Does it need the cloud or an extra computer?<span class="plus" aria-hidden="true"></span></summary>
+        <p>No cloud. It talks to the printer over your local network, or through the Home Assistant integration, and frames never leave your network. The printer's firmware can't run third-party code, so Spoolwatch runs on your Home Assistant box, a Docker host or any computer.</p></details>
+      <details name="faq" data-reveal><summary>What about LAN Only and Developer Mode?<span class="plus" aria-hidden="true"></span></summary>
+        <p>On recent firmware, pausing from outside Bambu's apps needs LAN Only mode with Developer Mode turned on. The camera and layer readings work either way. Through Home Assistant, Spoolwatch presses the integration's pause button, so it pauses whenever the integration can.</p></details>
+      <details name="faq" data-reveal><summary>How good is the model, really?<span class="plus" aria-hidden="true"></span></summary>
+        <p>On held-out real failures from another printer it catches 99%. On Bambu frames we only had failures pasted in, and there it catches 80%. We have no real Bambu failure footage to test on yet. A timelapse of a failed print is the most useful thing you could contribute.</p></details>
+      <details name="faq" data-reveal><summary>What does it catch, and what not?<span class="plus" aria-hidden="true"></span></summary>
+        <p>It catches spaghetti and blobs off the footprint, and a part that came loose and is now printing into air. It does not catch small layer shifts, under-extrusion or stringing.</p></details>
+      <details name="faq" data-reveal><summary>Does the chamber need light?<span class="plus" aria-hidden="true"></span></summary>
+        <p>Yes. Keep the chamber light on while printing. Very dark filament in a dim chamber is the hardest case for both checks.</p></details>
+    </div>
+    <div class="faq-pic">
+        <figure data-q="0"><img data-inset src="img/field/good-02.jpg" width="960" height="600" alt="A good print in a Bambu chamber, seen by the printer's own camera" decoding="async"><figcaption>A good print in a Bambu chamber, seen by the printer's own camera</figcaption></figure>
+        <figure class="on" data-q="1"><img data-inset src="img/field/good-10.jpg" width="960" height="600" alt="A good print the classifier scored 0.95 and flagged anyway" decoding="async"><figcaption>A good print the classifier scored 0.95 and flagged anyway</figcaption></figure>
+        <figure data-q="2"><img data-inset src="img/field/good-05.jpg" width="960" height="600" alt="A chamber camera frame. It stays on your network" decoding="async"><figcaption>A chamber camera frame. It stays on your network</figcaption></figure>
+        <figure data-q="3"><img data-inset src="img/field/good-08.jpg" width="960" height="600" alt="The same print, a few layers later" decoding="async"><figcaption>The same print, a few layers later</figcaption></figure>
+        <figure data-q="4"><img data-inset src="img/field/paste-00.jpg" width="960" height="600" alt="Real spaghetti pasted into a Bambu frame: scored 0.97" decoding="async"><figcaption>Real spaghetti pasted into a Bambu frame: scored 0.97</figcaption></figure>
+        <figure data-q="5"><img data-inset src="img/stages/verdict.jpg" width="1280" height="800" alt="Plastic outside the G-code footprint outlined in red" decoding="async"><figcaption>Plastic outside the footprint is a strike</figcaption></figure>
+        <figure data-q="6"><img data-inset src="img/field/hard-11.jpg" width="960" height="600" alt="A dark print in a dim chamber: the hardest case" decoding="async"><figcaption>A dark print in a dim chamber: the hardest case</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start" data-act="7" data-scrub>
+  <div class="sec close">
+    <div class="close-frame" id="close-frame"><img data-inset src="img/stages/verdict.jpg" width="1280" height="800" alt="Detector verdict: two clumps of spaghetti outlined in red"><span class="stamp">PAUSED</span></div>
+    <div>
+      <p class="close-line" id="close-line"><span class="w">Put</span> <span class="w">Spoolwatch</span> <span class="w">on</span> <span class="w">my</span>
+        <label class="sr" for="printer">Your printer</label>
+        <select id="printer"><option value="p1">P1S</option><option value="p1">P1P</option><option value="x1">X1 Carbon</option><option value="x1">X1E</option><option value="p2s">P2S</option><option value="h2d">H2D</option><option value="a1">A1</option><option value="a1">A1 mini</option></select>
+        <a class="go" id="go" href="docs.html#printer-p1">now</a></p>
+      <p class="close-note">MIT-licensed code, CC BY-SA model. Spoolwatch is an independent project and is not affiliated with Bambu Lab.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="site-foot">
+    <span>Open-source print failure detection</span>
+    <nav aria-label="Footer"><a href="docs.html">Docs</a><a href="https://github.com/aaravghub/spoolwatch">GitHub</a><a href="https://aaravgupta.me">Built by Aarav Gupta</a></nav>
+    <span>2026 · MIT licence</span>
+  </div>
+  <p class="credits">Chamber timelapses by Borillion and Similar-Ad-1223, from the <a href="https://huggingface.co/datasets/v2thegreat/bambu-timelapse-dataset">bambu-timelapse-dataset</a>, CC BY 4.0. Failure frames from the <a href="https://huggingface.co/datasets/DasKunststoffZentrumSKZ/Errors_Additive_Manufacturing_Plattform_Cam">SKZ Errors in Additive Manufacturing dataset</a>, CC BY-SA 4.0. Detector panels are rendered from Spoolwatch's own self-test scene. Bambu Lab is a trademark of its owner.</p>
+</footer>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

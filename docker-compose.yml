@@ -1,0 +1,7 @@
+services:
+  spoolwatch:
+    build: .
+    restart: unless-stopped
+    volumes: ["./data:/data"]
+    # --rtsp for X1 / H2 / P2S, --classifier-only for A1 / A1 mini, drop --dry-run once tuned
+    command: ["--ip", "192.168.1.50", "--code", "12345678", "--serial", "01P00A000000000", "--dry-run"]

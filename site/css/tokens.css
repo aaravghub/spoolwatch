@@ -1,0 +1,54 @@
+/* Spoolwatch tokens. Palette roles: design-taste-frontend ("Night and cornflower"), colours sampled
+   from the chamber photos. Type and space scale: impeccable. See DESIGN.md. */
+:root {
+  --bg: #eef1f6; --surface: #e1e7f0; --surface-2: #d0d9e6;
+  --bg-pane: #b9cdee; --bg-crease: #2559bd;
+  --text: #0d100f; --muted: #4b524d; --line: #c3cbd8;
+  --accent: #2559bd; --accent-hover: #1c4799; --accent-ink: #ffffff; --alert: #b02a27; --alert-ink: #ffffff;
+  --stage: #0d100f; --stage-text: #f3f2ec;   /* camera frames stay dark in both themes */
+
+  --font-display: 'League Spartan', 'Arial Black', system-ui, sans-serif;
+  --font-text: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.25rem, 1.2rem + 4.2vw, 5rem);
+  --step-display: clamp(3.75rem, 0.5rem + 10vw, 11rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 120px;
+  --margin: clamp(16px, 2.2vw, 32px);
+  --section: clamp(7.5rem, 5rem + 8vw, 15rem);
+  --radius: 4px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #03050a; --surface: #0c1220; --surface-2: #16223a;
+  --bg-pane: #0d2456; --bg-crease: #8fbcff;
+  --text: #f3f2ec; --muted: #a9b0a7; --line: #1c2840;
+  --accent: #5a9bfc; --accent-hover: #7db1ff; --accent-ink: #0d100f; --alert: #ff5a52; --alert-ink: #0d100f;
+  --stage: #010200;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 var(--step-body)/1.5 var(--font-text);
+  -webkit-font-smoothing: antialiased; transition: background-color .4s, color .4s;
+}
+[data-theme="dark"] body { line-height: 1.55; letter-spacing: .005em; }
+img, video, canvas { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em; line-height: .88; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+code, pre { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: .875em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s-2); padding: 14px 22px; border: 0; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-ink); font: 600 var(--step-small)/1 var(--font-text); text-decoration: none; cursor: pointer;
+  transition: transform .25s var(--ease-out), background-color .2s;
+}
+.btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.btn:active { transform: scale(.98); }

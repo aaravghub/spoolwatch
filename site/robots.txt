@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spoolwatch.aaravgupta.me/sitemap.xml
