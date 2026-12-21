@@ -68,3 +68,20 @@ Rebuild in React (Vite), dark by default. Every reference below was opened on 21
   Take: on phones the helix becomes a row of flagged frames whose edges smear into streaks with speed.
 - https://21st.dev/@ibelick/components/tailwind-css-background-snippet
   Take: the page background. A black-to-blue radial glow that leans toward the cursor and deepens on scroll. No particles (the user removed them).
+
+## Revision 4 - "a lot of space is unused and most of the things look the same"
+
+What is wrong now: every act is the same frame (heading left, small grey text, one object floating
+right, black-to-blue glow), the top third of most screens is empty, and body text is about 14px.
+
+- https://21st.dev/@themeocean/components/interactive-tech-stack-bento-grid-with-hover-effects
+  Take: panels that each hold one live number or bar chart, packed edge to edge. "How it works"
+  becomes a grid of live panels (the G-code layer, this layer's camera frame, the strike meter, the
+  event log) that light up with each step, instead of one gear floating in black.
+- https://21st.dev/@kedhareswer/components/ink-orbit-features
+  Take: a live diagram with a dot travelling along connectors between nodes. The dry-run act gets
+  the real path (chamber camera, Spoolwatch, Home Assistant, the printer) drawn across the full
+  width, with the last hop reading "would pause" until you switch it on.
+- https://21st.dev/@kinfe123/components/bento
+  Take: cells that run their picture to the cell edge with the caption inside. The spotlight frame
+  and the gallery stats stop floating: pictures fill their cells, numbers sit at heading size.
