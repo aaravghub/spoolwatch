@@ -74,6 +74,7 @@ export default function Gallery() {
   return (
     <section className="gallery" data-act="5" data-tilt ref={root} aria-labelledby="gal-h">
       <div className="gal-stage">
+        <div className="gal-top">
         <div className="gal-head">
           <h2 id="gal-h" data-reveal="left">What the model flags</h2>
           <p data-reveal="left">Real Bambu frames with the shipped model's real score. It flags at {THRESHOLD.toFixed(2)}.</p>
@@ -82,6 +83,7 @@ export default function Gallery() {
           <div><dt>Frames with spaghetti, flagged</dt><dd>{stats.pasteFlagged} of {stats.paste}</dd></div>
           <div><dt>Good frames, flagged anyway</dt><dd>{stats.goodFlagged} of {stats.good}</dd></div>
         </dl>
+        </div>
         <div className="helix">
           {helixTiles.map((tile, i) => {
             const hit = tile.score >= THRESHOLD;
