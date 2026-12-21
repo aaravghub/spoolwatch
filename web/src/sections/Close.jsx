@@ -11,7 +11,7 @@ export default function Close() {
     const sec = root.current;
     const ctx = gsap.context(() => {
       gsap.fromTo('.hill', { yPercent: 55, scaleX: 0.7 }, { yPercent: 0, scaleX: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 15%', scrub: true } });
-      gsap.from('.close-in > *', { y: 40, opacity: 0.5, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 45%', once: true } });
+      gsap.from('.close-in > *:not(.btn)', { y: 40, opacity: 0.5, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 45%', once: true } });
     }, sec);
     return () => ctx.revert();
   }, []);

@@ -309,7 +309,11 @@ footer a { display: inline-block; padding-block: 6px; }
 @media (max-width: 560px) { .nav-links { gap: 16px; } .nav-links .btn { display: none; } }
 
 .doc p a, .doc li a { padding-block: 3px; }
-.toc a.on { color: var(--text); }
+.toc a.on { color: var(--text); font-weight: 600; }
+.toc a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
+.toc a:hover::after { transform: scaleX(1); }
+.toc a:hover { color: var(--text); }
+body:has(.docs)::before { display: none; }
 .toc a { position: relative; }
 .toc a.on::before { content: ""; position: absolute; left: -14px; top: 50%; width: 4px; height: 1.1em; translate: 0 -50%; border-radius: 3px; background: var(--accent); }
 @media (max-width: 860px) {

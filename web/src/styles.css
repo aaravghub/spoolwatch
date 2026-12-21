@@ -249,7 +249,8 @@ p { margin: 0; }
 .arm-knob { width: 52px; height: 32px; border-radius: 99px; background: color-mix(in srgb, var(--text) 18%, transparent); position: relative; transition: background .3s var(--ease); }
 .arm-knob::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--text); transition: translate .3s var(--ease); }
 .arm.on .arm-knob { background: var(--fill); }
-.arm:hover { transform: translateY(-2px); }
+.arm:hover { translate: 0 -2px; }
+.arm:hover .arm-knob { background: color-mix(in srgb, var(--fill) 60%, transparent); }
 .arm:hover .arm-knob::after { scale: .8; }
 .arm.on .arm-knob::after { translate: 20px 0; }
 /* Revision 4 (ref: ink-orbit-features): the real path a failure takes, drawn full width */
