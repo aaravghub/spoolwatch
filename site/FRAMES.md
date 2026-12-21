@@ -1,6 +1,6 @@
-# Design frames
+# Frames (Revision 3)
 
-Built in `design/frames.html` with the DESIGN.md tokens and shot with `frames.mjs`. Approved by the user on 2026-12-21 ("Yes, build it").
+Designed in code: design/frames.html, shot with frames.mjs. Dark is the default.
 
 - Act 1: design/shots/act-1-desktop-light.png
 - Act 2: design/shots/act-2-desktop-light.png

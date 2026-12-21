@@ -1,184 +1,206 @@
-<!doctype html>
-<html lang="en" data-theme="light">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spoolwatch design frames</title>
-<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/tokens.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoolwatch revision 3: design frames</title>
 <style>
-  section[data-frame] { min-height: 900px; position: relative; padding: var(--s-6) var(--margin); overflow: hidden; }
-  .note { font: 400 13px/1.4 var(--font-text); color: var(--muted); padding: var(--s-3) var(--margin) var(--s-8); background: var(--surface); }
-  .nav { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
-  .nav b { font: 700 22px/1 var(--font-display); letter-spacing: -.03em; }
-  .nav span { display: flex; gap: var(--s-5); align-items: center; }
-  .nav .btn { padding: 10px 16px; }
-  .toggle { width: 40px; height: 22px; border-radius: 11px; background: var(--surface-2); position: relative; }
-  .toggle::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--text); }
-  /* Act 1 */
-  .hero { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-5); margin-top: 150px; }
-  .hero h1 { font-size: 9vw; } .hero h1.r { text-align: right; }
-  .frame { width: 36vw; aspect-ratio: 1600/981; border-radius: var(--radius); overflow: hidden; background: var(--stage); position: relative; }
-  .frame img { width: 100%; height: 100%; object-fit: cover; }
-  .sliver { width: 36vw; height: 56px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; opacity: .55; }
-  .sliver img { width: 100%; height: 100%; object-fit: cover; }
-  .foot { display: flex; justify-content: space-between; align-items: end; margin-top: 64px; }
-  .foot p { max-width: 34ch; font-size: 18px; }
-  .gfoot { position: absolute; inset: 0; pointer-events: none; }
-  /* Act 2 */
-  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 760px; margin: 0 calc(-1 * var(--margin)); }
-  .split > div { padding: var(--s-7) var(--margin); }
-  .split .l { background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; }
-  .split .r { background: var(--stage); display: grid; place-items: center; }
-  .split h2 { font-size: clamp(40px, 4.6vw, 76px); max-width: 11ch; }
-  .panel { width: min(560px, 100%); background: #181a19; color: #f3f2ec; border-radius: var(--radius); padding: 12px; font-size: 13px; }
-  .panel .bar { display: flex; justify-content: space-between; padding: 2px 4px 10px; color: #a9b0a7; }
-  .range { display: grid; gap: var(--s-3); }
-  .track { height: 8px; background: var(--surface-2); border-radius: 4px; position: relative; }
-  .track i { position: absolute; inset: 0 66% 0 0; background: var(--text); border-radius: 4px; }
-  .track b { position: absolute; left: 33%; top: -12px; width: 32px; height: 32px; background: var(--accent); border-radius: var(--radius); }
-  .stops { display: flex; justify-content: space-between; font-size: 16px; color: var(--muted); } .stops .on { color: var(--text); font-weight: 600; }
-  /* Act 3 */
-  .h2 { font-size: var(--step-head); margin: 40px 0 var(--s-6); max-width: 14ch; }
-  .row { display: flex; gap: var(--s-4); margin-bottom: var(--s-5); }
-  .row.b { transform: translateX(-180px); }
-  .cell { flex: 0 0 300px; }
-  .cell img { width: 300px; height: 190px; object-fit: cover; border-radius: var(--radius); }
-  .score { display: flex; align-items: center; gap: var(--s-2); font-size: 14px; margin-top: 8px; }
-  .score i { flex: 1; height: 6px; background: var(--surface-2); border-radius: 3px; position: relative; overflow: hidden; }
-  .score i::after { content: ""; position: absolute; inset: 0 calc(100% - var(--p)) 0 0; background: var(--c, var(--accent)); }
-  .stamp { position: absolute; left: 12px; top: 12px; font: 700 22px/1 var(--font-display); color: #fff; background: var(--alert); padding: 6px 10px 4px; border-radius: var(--radius); }
-  .cap { color: var(--muted); font-size: 15px; margin: 0 0 var(--s-3); }
-  /* Act 4 */
-  .arc { display: flex; justify-content: center; gap: var(--s-5); perspective: 1400px; margin-top: 64px; }
-  .card { width: 400px; min-height: 380px; background: var(--surface); border-radius: var(--radius); padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-4); }
-  .card:nth-child(1) { transform: rotateY(18deg) translateZ(-40px); } .card:nth-child(3) { transform: rotateY(-18deg) translateZ(-40px); }
-  .card h3 { font-size: 40px; } .card pre { background: var(--stage); color: #f3f2ec; padding: var(--s-4); border-radius: var(--radius); white-space: pre-wrap; margin: 0; flex: 1; }
-  /* Act 5 */
-  .cal { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-6); align-items: center; margin-top: 40px; }
-  .lensbox { position: relative; border-radius: var(--radius); overflow: hidden; }
-  .lens { position: absolute; left: 44%; top: 30%; width: 220px; height: 220px; border-radius: 50%; border: 3px solid var(--accent); overflow: hidden; }
-  ol.cmds { padding-left: 1.2em; display: grid; gap: var(--s-5); } ol.cmds code { display: block; background: var(--surface); padding: var(--s-3); border-radius: var(--radius); margin-top: 6px; }
-  /* Act 6 */
-  .faq { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s-6); margin-top: 40px; }
-  .faq h2 { font-size: 4vw; }
-  .tile { background: var(--surface); border-radius: var(--radius); padding: 24px; margin-bottom: 8px; font-size: 20px; font-weight: 600; display: flex; justify-content: space-between; }
-  .tile.open { background: var(--accent); color: var(--accent-ink); flex-direction: column; gap: 12px; }
-  .tile.open p { font-weight: 400; font-size: 17px; max-width: 52ch; }
-  /* Act 7 */
-  .close { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-6); align-items: center; margin-top: 80px; }
-  .close p.s { font: 700 6vw/.95 var(--font-display); letter-spacing: -.04em; }
-  .close .sel { display: inline-block; background: var(--surface); color: var(--muted); padding: 0 .2em; border-radius: var(--radius); }
-  .close .go { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 0 .2em; border-radius: var(--radius); }
-  .foot-line { position: absolute; left: var(--margin); right: var(--margin); bottom: 30px; display: grid; grid-template-columns: 1fr auto 1fr; font-size: 15px; color: var(--muted); }
-  .foot-line span:last-child { text-align: right; } .foot-line a { color: var(--text); margin: 0 12px; }
-  @media (max-width: 700px) {
-    .hero { grid-template-columns: 1fr; margin-top: 60px; } .hero h1 { font-size: 24vw; } .frame, .sliver { width: 100%; }
-    .foot { flex-direction: column; align-items: start; gap: var(--s-4); }
-    .split, .cal, .faq, .close { grid-template-columns: 1fr; } .split .r { order: -1; min-height: 46svh; }
-    .arc { flex-direction: column; align-items: center; } .card { transform: none !important; width: 100%; }
-    .faq h2 { font-size: 11vw; } .close p.s { font-size: 11vw; }
-    .cell { flex-basis: 220px; } .cell img { width: 220px; height: 140px; }
-  }
+@font-face { font-family: 'Spartan'; src: url(../fonts/LeagueSpartan-var.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Figtree'; src: url(../fonts/Figtree-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Figtree'; src: url(../fonts/Figtree-600.woff2) format('woff2'); font-weight: 600; }
+:root { --bg: #000; --glow: #2563eb; --glow-2: #38bdf8; --text: #eef2ff; --muted: #9aa8c7; --accent: #3b82f6; --accent-ink: #fff;
+  --surface: #0b1120; --line: #1a2440; --heat: #f5a524; --margin: clamp(16px, 2.4vw, 36px);
+  --display: 'Spartan', system-ui, sans-serif; --textf: 'Figtree', system-ui, sans-serif; }
+[data-theme="light"] { --bg: #f4f6fb; --text: #070b16; --muted: #4a5576; --surface: #e6ebf5; --line: #ccd5e6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a0a0a; color: var(--text); font: 400 18px/1.55 var(--textf); }
+section[data-frame] { position: relative; width: 1440px; height: 900px; margin: 0 auto 64px; overflow: hidden; background: var(--bg); }
+.note { width: 1440px; margin: -52px auto 64px; color: #8b93a7; font: 13px/1.4 var(--textf); }
+.glow { position: absolute; inset: 0; background: radial-gradient(125% 125% at 46% 10%, var(--bg) 40%, var(--glow) 100%); }
+.glow::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 46% 100%, rgb(56 189 248 / .3), transparent 70%); }
+nav { position: absolute; z-index: 5; left: var(--margin); right: var(--margin); top: 22px; display: flex; align-items: center; gap: 28px; font-size: 15px; }
+nav b { font: 700 22px/1 var(--display); letter-spacing: -.03em; margin-right: auto; }
+nav a { color: var(--muted); text-decoration: none; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 15px/1 var(--textf); text-decoration: none; }
+.btn.ghost { background: rgb(255 255 255 / .08); color: var(--text); }
+.toggle { width: 44px; height: 24px; border-radius: 99px; background: rgb(255 255 255 / .12); position: relative; }
+.toggle::after { content: ""; position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--text); }
+
+/* act 1: wordmark portal over the P1S film */
+.word { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); margin: 0; font: 800 300px/.8 var(--display); letter-spacing: -.055em; white-space: nowrap; }
+.word span { display: inline-block; }
+.word .w2 { font-weight: 200; } .word .w3 { font-weight: 300; } .word .w4 { font-weight: 450; } .word .w5 { font-weight: 650; }
+.portal { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; overflow: hidden; z-index: 2; box-shadow: 0 0 0 1px rgb(255 255 255 / .08); }
+.portal img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.9); transform-origin: 50% 58%; }
+.hero-sub { position: absolute; left: var(--margin); bottom: 56px; max-width: 30ch; font-size: 20px; color: var(--muted); }
+.hero-sub strong { color: var(--text); font-weight: 600; }
+.hero-cta { position: absolute; right: var(--margin); bottom: 56px; display: flex; gap: 12px; }
+
+/* act 2: chamber film full screen */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .75), transparent 55%); }
+.lines { position: absolute; left: var(--margin); bottom: 70px; margin: 0; font: 700 112px/.92 var(--display); letter-spacing: -.045em; }
+.lines span { display: block; }
+.lines .dim { color: rgb(238 242 255 / .42); }
+
+/* act 3: spotlight */
+.spot { position: absolute; left: 520px; top: 110px; width: 880px; height: 550px; border-radius: 18px; overflow: hidden; }
+.spot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.spot .see { -webkit-mask: radial-gradient(circle 250px at 300px 380px, #000 40%, rgb(0 0 0 / .75) 60%, rgb(0 0 0 / .4) 75%, rgb(0 0 0 / .12) 88%, transparent 100%); mask: radial-gradient(circle 250px at 300px 380px, #000 40%, rgb(0 0 0 / .75) 60%, rgb(0 0 0 / .4) 75%, rgb(0 0 0 / .12) 88%, transparent 100%); }
+.cursor { position: absolute; left: 813px; top: 483px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / .15); }
+.col { position: absolute; left: var(--margin); top: 150px; width: 420px; }
+h2 { margin: 0 0 22px; font: 700 76px/.92 var(--display); letter-spacing: -.045em; }
+.col p { margin: 0 0 28px; color: var(--muted); }
+.key { display: grid; gap: 14px; font-size: 16px; }
+.key div { display: flex; gap: 12px; align-items: center; }
+.key i { width: 28px; height: 10px; border-radius: 99px; }
+.spot-cap { position: absolute; left: 520px; top: 680px; color: var(--muted); font-size: 14px; }
+
+/* act 4: toolpath */
+.path { position: absolute; left: 640px; top: 70px; width: 760px; height: 760px; }
+.steps { position: absolute; left: var(--margin); top: 210px; width: 520px; margin: 0; padding: 0; list-style: none; }
+.steps li { padding: 18px 0; color: rgb(238 242 255 / .3); }
+.steps li b { display: block; font: 700 40px/1 var(--display); letter-spacing: -.035em; }
+.steps li span { display: none; margin-top: 10px; font-size: 17px; color: var(--muted); max-width: 40ch; }
+.steps li.on { color: var(--text); } .steps li.on span { display: block; }
+.steps li.done { color: rgb(238 242 255 / .55); }
+
+/* act 5: helix */
+.helix { position: absolute; left: 62%; top: 60%; width: 0; height: 0; perspective: 1600px; }
+.helix .card { position: absolute; width: 300px; height: 210px; margin: -105px 0 0 -150px; border-radius: 14px; overflow: hidden; background: var(--surface); }
+.helix .card img { width: 100%; height: 100%; object-fit: cover; }
+.helix .card em { position: absolute; left: 12px; bottom: 10px; padding: 5px 10px; border-radius: 99px; background: rgb(0 0 0 / .65); font: 600 13px/1 var(--textf); font-style: normal; }
+.helix .card em.hi { background: var(--heat); color: #1a0f00; }
+.gal-head { position: absolute; left: var(--margin); top: 100px; }
+.gal-stats { position: absolute; right: var(--margin); top: 112px; display: flex; gap: 48px; }
+.gal-stats div b { display: block; font: 700 64px/1 var(--display); letter-spacing: -.04em; }
+.gal-stats div span { color: var(--muted); font-size: 15px; }
+
+/* act 6: install + faq */
+.inst { position: absolute; left: var(--margin); right: var(--margin); top: 120px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; }
+.tabs { display: flex; gap: 8px; margin: 26px 0 18px; }
+.tabs span { padding: 10px 16px; border-radius: 99px; background: rgb(255 255 255 / .06); color: var(--muted); font-size: 15px; }
+.tabs span.on { background: var(--text); color: #000; }
+pre { margin: 0; padding: 26px; border-radius: 16px; background: var(--surface); font: 15px/1.7 ui-monospace, Consolas, monospace; color: #c9d6ff; white-space: pre-wrap; }
+.faq div { padding: 20px 0; font: 600 20px/1.3 var(--textf); color: var(--text); }
+.faq div + div { box-shadow: 0 -1px 0 var(--line); }
+.faq div.open p { margin: 10px 0 0; font: 400 16px/1.55 var(--textf); color: var(--muted); }
+
+/* act 7: close */
+.hill { position: absolute; left: -10%; right: -10%; bottom: -60%; height: 120%; border-radius: 50%; background: radial-gradient(closest-side, #3b82f6, #1d4ed8 55%, rgb(29 78 216 / 0) 100%); filter: blur(30px); }
+.close-in { position: absolute; left: 0; right: 0; top: 230px; text-align: center; }
+.close-in h2 { font-size: 132px; }
+.close-in p { color: #dbe5ff; font-size: 20px; margin: 0 auto 34px; max-width: 40ch; }
+footer { position: absolute; left: var(--margin); right: var(--margin); bottom: 26px; display: flex; gap: 26px; color: #dbe5ff; font-size: 14px; }
+footer span { margin-right: auto; }
 </style>
 </head>
 <body>
 
 <section data-frame="1">
-  <div class="nav"><b>Spoolwatch</b><span><a>How it works</a><a>Install</a><a>Docs</a><i class="toggle"></i><a class="btn">GitHub</a></span></div>
-  <div class="sliver" style="margin-top:56px"><img src="../seq/fail/040.jpg" alt=""></div>
-  <div class="hero">
-    <h1>Spool</h1>
-    <div class="frame"><img src="../seq/hero/070.jpg" alt="Bambu chamber camera, print half done">
-      <svg class="gfoot" viewBox="0 0 1600 981"><path d="M520 560 L1010 520 L1180 640 L640 700 Z" fill="none" stroke="#5a9bfc" stroke-width="5"/></svg></div>
-    <h1 class="r">watch</h1>
-  </div>
-  <div class="sliver" style="margin-top:24px"><img src="../seq/hero/110.jpg" alt=""></div>
-  <div class="foot"><p>Open-source failure detection for Bambu Lab printers. It watches the chamber camera, checks each layer against your G-code, and pauses the print when it drifts.</p><a class="btn">Install for Home Assistant</a></div>
+  <div class="glow"></div>
+  <nav><b>Spoolwatch</b><a>How it works</a><a>Install</a><a>Docs</a><span class="toggle"></span><a class="btn ghost">GitHub</a></nav>
+  <h1 class="word"><span class="w3">S</span><span class="w4">p</span><span class="w2" id="po">o</span><span class="w5">o</span><span>l</span><span>w</span><span class="w5">a</span><span class="w4">t</span><span class="w3">c</span><span>h</span></h1>
+  <div class="portal"><img src="../seq/hero/000.jpg" alt=""></div>
+  <p class="hero-sub"><strong>Catches failed prints on Bambu Lab printers.</strong> It reads the chamber camera, checks every layer against your G-code, and pauses the print.</p>
+  <div class="hero-cta"><a class="btn ghost">Read the docs</a><a class="btn">Install for Home Assistant</a></div>
 </section>
-<p class="note">Act 1, hero. Start: the frame is 36vw wide, timelapse frame 0 (empty bed), with slivers of the neighbouring frames above and below. End: the frame is full-bleed at frame 119 (finished print). Axis: z (dolly) with sequence scrub; the frame leans up to 4 degrees toward the cursor. Trigger: pinned for 200vh, scrubbed.</p>
+<p class="note">Act 1, start. Axis: cursor + zoom. The rendered P1S sits in the counter of the first "o". Letters swell from weight 300 to 800 as the cursor passes (shown mid-sweep); with no cursor a slow wave rolls through. The blue glow leans toward the cursor. Trigger: page load, then scroll.</p>
 
 <section data-frame="2">
-  <div class="split">
-    <div class="l"><h2>The layer the G-code says is printing</h2>
-      <div class="range"><div class="track"><i></i><b></b></div><div class="stops"><span>Camera</span><span class="on">G-code</span><span>Change</span><span>Verdict</span></div></div></div>
-    <div class="r"><div class="panel" data-ui><div class="bar"><span>Detector · layer 37 · z 7.4 mm</span><span>footprint</span></div><img src="../img/stages/gcode.png" width="640" height="360" alt="Detector panel with the G-code footprint in blue"></div></div>
-  </div>
+  <img class="film" src="../seq/hero/060.jpg" alt="">
+  <div class="shade"></div>
+  <nav><b>Spoolwatch</b><a>How it works</a><a>Install</a><a>Docs</a><span class="toggle"></span><a class="btn ghost">GitHub</a></nav>
+  <p class="lines"><span>Layer by layer,</span><span class="dim">against its G-code.</span></p>
 </section>
-<p class="note">Act 2, how it sees. Start: the Camera stop. End: the Verdict stop. Axis: clip; each stage wipes in behind a scan line over 400 ms, and the clause unmasks word by word. Trigger: the range input (drag or arrow keys); nothing depends on scroll. The heading "Four looks at every frame" sits above at step-head.</p>
+<p class="note">Act 1, end. Axis: z (zoom). Scroll dives through the "o" until it fills the screen; inside, the P1S door opens and the film hands over to the real chamber timelapse. Two lines rise out of masks over the held last frame. Pinned, scrubbed.</p>
 
 <section data-frame="3">
-  <h2 class="h2">Flags spaghetti, ignores hard prints</h2>
-  <p class="cap">Real failures from the held-out SKZ test set. The model's score is under each frame.</p>
-  <div class="row">
-    <div class="cell" style="position:relative"><img src="../img/catch/skz-0.jpg" alt=""><span class="stamp">PAUSED</span><div class="score"><i style="--p:97%;--c:var(--alert)"></i>0.97</div></div>
-    <div class="cell"><img src="../img/catch/skz-1.jpg" alt=""><div class="score"><i style="--p:92%;--c:var(--alert)"></i>0.92</div></div>
-    <div class="cell"><img src="../img/catch/skz-2.jpg" alt=""><div class="score"><i style="--p:88%;--c:var(--alert)"></i>0.88</div></div>
-    <div class="cell"><img src="../img/catch/skz-3.jpg" alt=""><div class="score"><i style="--p:95%;--c:var(--alert)"></i>0.95</div></div>
-    <div class="cell"><img src="../img/catch/skz-4.jpg" alt=""><div class="score"><i style="--p:99%;--c:var(--alert)"></i>0.99</div></div>
+  <div class="glow" style="opacity:.55"></div>
+  <div class="col">
+    <h2>See what it sees</h2>
+    <p>Move over the frame. Under your cursor is the picture Spoolwatch actually reasons about.</p>
+    <div class="key"><div><i style="background:#3b9bff"></i>Where the G-code says plastic should be</div><div><i style="background:var(--heat)"></i>Plastic the G-code never asked for</div></div>
   </div>
-  <p class="cap">A held-out Bambu print the model never saw: dark, draped shapes. It stays quiet.</p>
-  <div class="row b">
-    <div class="cell"><img src="../seq/fail/004.jpg" alt=""><div class="score"><i style="--p:6%"></i>0.06</div></div>
-    <div class="cell"><img src="../seq/fail/012.jpg" alt=""><div class="score"><i style="--p:4%"></i>0.04</div></div>
-    <div class="cell"><img src="../seq/fail/020.jpg" alt=""><div class="score"><i style="--p:9%"></i>0.09</div></div>
-    <div class="cell"><img src="../seq/fail/030.jpg" alt=""><div class="score"><i style="--p:3%"></i>0.03</div></div>
-    <div class="cell"><img src="../seq/fail/040.jpg" alt=""><div class="score"><i style="--p:5%"></i>0.05</div></div>
-    <div class="cell"><img src="../seq/fail/046.jpg" alt=""><div class="score"><i style="--p:7%"></i>0.07</div></div>
-  </div>
+  <div class="spot"><img src="../img/stages/camera.jpg" alt=""><img class="see" src="../img/stages/vision.jpg" alt=""></div>
+  <span class="cursor"></span>
+  <p class="spot-cap">A real Bambu chamber frame, with spaghetti pasted in on both sides.</p>
 </section>
-<p class="note">Act 3, what it catches. Scores shown here are placeholders until the retrained model is evaluated; the build uses the real per-image scores. Axis: diag, with the two rows travelling in opposite directions (the top row left, the bottom row right) while pinned. Trigger: scrub over 150vh. The held-out test table sits below the rows.</p>
+<p class="note">Act 3. Axis: cursor. Spotlight reveal (reveal-hover-effect): the soft radial mask follows an eased pointer; on phones it sweeps on its own as the section scrolls. Replaces the red outlines. Entrance: the frame slides in from the right, the heading from the left.</p>
 
 <section data-frame="4">
-  <h2 class="h2">Three ways in</h2>
-  <div class="arc">
-    <div class="card"><h3>Docker</h3><p>Any machine on your LAN: a Pi, a NAS, a home server.</p><pre>docker run -d --name spoolwatch \
-  -v ./data:/data spoolwatch \
-  --printer-ip 192.168.1.50 \
-  --access-code ******** --serial 01P...</pre></div>
-    <div class="card"><h3>Home Assistant</h3><p>An add-on that uses the Bambu Lab integration you already have.</p><pre>Settings → Add-ons → Repositories
-+ github.com/…/spoolwatch
-Install "Spoolwatch" → Start</pre><a class="btn">Add the repository</a></div>
-    <div class="card"><h3>Python</h3><p>Run it straight from the source on any computer.</p><pre>pip install -r requirements.txt
-python monitor.py --source direct \
-  --ip 192.168.1.50 --code ******** \
-  --calib calib.json</pre></div>
-  </div>
+  <div class="glow" style="opacity:.35"></div>
+  <ol class="steps">
+    <li class="done"><b>Read the G-code</b><span></span></li>
+    <li class="done"><b>Grab a camera frame</b><span></span></li>
+    <li class="on"><b>Compare, layer by layer</b><span>The frame is warped onto the bed and checked against where this layer's walls and infill should be.</span></li>
+    <li><b>Strike, then pause</b><span></span></li>
+  </ol>
+  <svg class="path" viewBox="0 0 400 400" id="tp"></svg>
 </section>
-<p class="note">Act 4, install. Start: the arc is turned 30 degrees, with Docker in front. End: Home Assistant in front, flat. Axis: rot; cards tilt toward the cursor by up to 6 degrees; the copy buttons get press feedback. Trigger: scrub across the section.</p>
+<p class="note">Act 4. Axis: rotate + x. One real layer as a slicer lays it (two walls, 45 degree infill). The nozzle (glowing point) travels the toolpath with scroll and draws it; each step lights as the nozzle passes a quarter of the path. The gear turns slowly as a whole. Pinned, scrubbed.</p>
 
 <section data-frame="5">
-  <h2 class="h2">Calibrate in five minutes</h2>
-  <div class="cal">
-    <div class="lensbox"><img src="../img/stages/calib.jpg" width="1280" height="720" alt="Test camera view of the bed">
-      <div class="lens"><img src="../img/stages/gcode.png" style="width:1280px;max-width:none;margin:-216px 0 0 -563px" alt=""></div></div>
-    <ol class="cmds">
-      <li>Take a snapshot at two bed heights.<code>python calibrate.py snap --ip … --code …</code></li>
-      <li>Click the four bed corners in each.<code>python calibrate.py bed snap_0.jpg:0 snap_150.jpg:150</code></li>
-      <li>Check that the grid sits on the bed.<code>python calibrate.py check</code></li>
-    </ol>
-  </div>
+  <div class="glow" style="opacity:.45"></div>
+  <div class="gal-head"><h2>What the<br>model flags</h2></div>
+  <div class="gal-stats"><div><b>16 of 18</b><span>frames with spaghetti flagged</span></div><div><b>3 of 29</b><span>good frames flagged anyway</span></div></div>
+  <div class="helix" id="helix"></div>
 </section>
-<p class="note">Act 5, calibrate (the live thing). Click or tap the four marked corners and the projected bed grid snaps onto the photo; "Use detected corners" does it from the keyboard. The lens follows the cursor and shows the calibrated view. Axis: mouse. Trigger: pointer and keyboard.</p>
+<p class="note">Act 5. Axis: rotate. A helix of curved cards (real Bambu frames with the shipped model's real scores) turns as you scroll; amber score = flagged. Click opens a frame. Keyboard and reduced motion get a plain grid.</p>
 
 <section data-frame="6">
-  <div class="faq"><h2>Honest limits</h2>
+  <div class="inst">
     <div>
-      <div class="tile">Does it work on the A1 and A1 mini?<span>+</span></div>
-      <div class="tile open">Will it pause a good print by mistake?<p>It can. It ships in dry-run mode, so it notifies before it ever pauses. It needs three strikes in a row and ignores the toolhead and gantry. Watch a few prints in dry-run, then switch to pausing.</p></div>
-      <div class="tile">Does it need the cloud?<span>+</span></div>
-      <div class="tile">What about LAN Only and Developer Mode?<span>+</span></div>
-      <div class="tile">How good is the model, really?<span>+</span></div>
-      <div class="tile">Does my camera need light?<span>+</span></div>
-    </div></div>
+      <h2>Install</h2>
+      <p style="color:var(--muted);margin:0;max-width:44ch">One detector, three ways to run it. Pick the box that is already on at home.</p>
+      <div class="tabs"><span class="on">Home Assistant</span><span>Docker</span><span>Python</span></div>
+<pre>Settings → Add-ons → Add-on store
+⋮ → Repositories → add
+https://github.com/aaravghub/spoolwatch
+
+Install "Spoolwatch", then Start.</pre>
+      <p style="margin-top:22px"><a class="btn">Add to Home Assistant</a></p>
+    </div>
+    <div class="faq">
+      <h2 style="font-size:52px">Honest limits</h2>
+      <div class="open">Which printers does it work on?<p>CoreXY printers (X1, P1S, P1P, P2S, H2D) get both checks. On the A1 and A1 mini the bed moves forward and back, so only the classifier runs.</p></div>
+      <div>Will it pause a good print by mistake?</div>
+      <div>Does it need the cloud or an extra computer?</div>
+      <div>What about LAN Only and Developer Mode?</div>
+      <div>How good is the model, really?</div>
+    </div>
+  </div>
 </section>
-<p class="note">Act 6, limits. Start: the tiles are clipped below. End: all visible, staggered 70 ms apart. Axis: clip. Trigger: on enter, once. The heading is sticky at top: 96px.</p>
+<p class="note">Act 6. Axis: x. Tabs slide sideways between the three installs; the FAQ answers open with a height + fade. Entrance: columns arrive from opposite sides.</p>
 
 <section data-frame="7">
-  <div class="close">
-    <div class="frame" style="width:100%"><img src="../img/stages/verdict.png" alt="Detector verdict with the PAUSED stamp"><span class="stamp">PAUSED · layer 37</span></div>
-    <p class="s">Put Spoolwatch on my <span class="sel">P1S ▾</span> <span class="go">printer</span></p>
-  </div>
-  <div class="foot-line"><span>Open-source print failure detection</span><span><a>Docs</a><a>GitHub</a><a>Built by Aarav Gupta</a></span><span>2026 · Not affiliated with Bambu Lab</span></div>
+  <div class="hill"></div>
+  <div class="close-in"><h2>Watch every layer</h2><p>Free and open source. Runs next to the Bambu Lab integration you already have.</p><a class="btn" style="background:#fff;color:#000">Install for Home Assistant</a></div>
+  <footer><span>MIT code, CC BY-SA model</span><a>Docs</a><a>GitHub</a><a>Built by Aarav Gupta</a></footer>
 </section>
-<p class="note">Act 7, close. Start: the stamped frame at 120% scale, cropped. End: 100%, beside the sentence. Axis: z; the sentence reveals word by word with scroll. The select picks a printer, and the button opens the docs at that printer's install section.</p>
+<p class="note">Act 7. Axis: y (the one vertical move). A soft hill of blue rises from the bottom with scroll (scroll-gradient-reveal); the line and the button fade in on it.</p>
+
+<script>
+fetch('../src-data/toolpath.json').then(r => r.json()).then(d => {
+  const s = document.getElementById('tp'), ns = 'http://www.w3.org/2000/svg';
+  const add = (dd, st, w, op, dash) => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', dd); p.setAttribute('fill', 'none'); p.setAttribute('stroke', st); p.setAttribute('stroke-width', w); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('opacity', op); if (dash) p.setAttribute('stroke-dasharray', dash); s.appendChild(p); return p; };
+  add(d.infill, '#1e3a8a', 1.6, .55); d.walls.forEach(w => add(w, '#1e3a8a', 2.4, .55)); add(d.hole, '#1e3a8a', 2.4, .55);
+  const w0 = add(d.walls[0], '#60a5fa', 2.6, 1); const L = w0.getTotalLength(); w0.setAttribute('stroke-dasharray', L); w0.setAttribute('stroke-dashoffset', L * .45);
+  add(d.walls[1], '#60a5fa', 2.6, 1); add(d.hole, '#60a5fa', 2.6, 1);
+  const pt = w0.getPointAtLength(L * .55);
+  const g = document.createElementNS(ns, 'circle'); g.setAttribute('cx', pt.x); g.setAttribute('cy', pt.y); g.setAttribute('r', 14); g.setAttribute('fill', '#38bdf8'); g.setAttribute('opacity', .25); s.appendChild(g);
+  const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', 4.5); c.setAttribute('fill', '#fff'); s.appendChild(c);
+});
+const tiles = [['paste-06', '0.99', 1], ['good-05', '0.07', 0], ['paste-00', '0.97', 1], ['bok-00', '0.12', 0], ['good-02', '0.04', 0], ['paste-03', '0.95', 1], ['good-08', '0.35', 0], ['paste-04', '0.97', 1], ['good-10', '0.06', 0], ['paste-10', '0.97', 1], ['hard-11', '0.21', 0], ['paste-13', '0.92', 1]];
+const h = document.getElementById('helix');
+tiles.forEach((t, i) => { const a = i * 30 - 60, y = (i - 5.5) * 30; const el = document.createElement('div'); el.className = 'card';
+  el.style.transform = `translateY(${y}px) rotateY(${a}deg) translateZ(440px)`; el.style.opacity = Math.cos(a * Math.PI / 180) > -.2 ? 1 : .25;
+  el.innerHTML = `<img src="../img/field/${t[0]}.jpg" alt=""><em class="${t[2] ? 'hi' : ''}">${t[2] ? 'Flagged ' : 'Score '}${t[1]}</em>`; h.appendChild(el); });
+h.style.transformStyle = 'preserve-3d'; h.style.transform = 'rotateX(-8deg) rotateZ(-6deg)';
+const po = document.getElementById('po'), pt = document.querySelector('.portal');
+document.fonts.ready.then(() => { const r = po.getBoundingClientRect(), f = po.closest('section').getBoundingClientRect();
+  const cx = r.left + r.width / 2 - f.left, cy = r.top + r.height * .63 - f.top, d = r.width * .62;
+  Object.assign(pt.style, { left: cx - d / 2 + 'px', top: cy - d / 2 + 'px', width: d + 'px', height: d + 'px' }); });
+</script>
 </body>
 </html>

@@ -53,3 +53,34 @@ Picked: 1.
 Footer credit: the site carries a visible "Built by Aarav Gupta" link to https://aaravgupta.me.
 
 Approved: 2026-12-20 "Yes, run with it"
+
+
+## Revision 3 interview (2026-12-21)
+- Q: Background?
+  A: The 21st.dev @ibelick black-to-colour radial glow, recoloured blue. Glow only: it leans toward the cursor and deepens on scroll. No particles.
+- Q: Feeling in the first 3 seconds?
+  A: Both a high-end pro tool (calm, precise, expensive, like Apple or Linear) and wild and cinematic (big motion).
+- Q: Own footage of the user's printers?
+  A: No. Use what exists: the online Bambu timelapse and the pasted-spaghetti frames.
+- Q: What would make it a failure even if it works?
+  A: Looking like a template, and cheap graphics (hand-drawn outlines, fake renders, mismatched styles).
+- Q: Stack and theme?
+  A: React. Dark by default.
+- Q: References?
+  A: The Revision 3 references in INSPIRATION.md: "those new ones are really nice, it better look like that".
+- Q: Sections?
+  A: Everything, but built with the Revision 3 21st.dev references. Remove the try-it calibration ("it looked so bad").
+- Q: Hero?
+  A: Blender P1S + portal: start on the rendered P1S, then dive through the "o" of the wordmark into the real chamber.
+- Q: Motion?
+  A: Zoom/depth, sideways/diagonal, rotate/3D and cursor-driven: all four.
+- Q: Main action?
+  A: Install for Home Assistant.
+
+### Approach picked (Revision 3)
+Vite + React + GSAP/ScrollTrigger + Lenis, static build deployed to the same Worker. Dark by default.
+Acts: 1 wordmark portal over the P1S film (pressure-type letters) -> 2 chamber film with two lines -> 3 spotlight reveal (cursor shows the G-code footprint and change mask) -> 4 nozzle travels a toolpath, lighting four steps -> 5 helix of flagged frames -> 6 install + FAQ -> 7 blue hill close with the install button.
+- Q: Which references go in?
+  A: "dont forget all of the stuff you found on 21st like the helix the takeoff i want everything you found here". All Revision 3 references, including counter-strips, scroll-fill-headline and smear-carousel.
+
+Approved: 2026-12-21 "dont forget all of the stuff you found on 21st like the helix the takeoff i want everything you found here" (approval of the Revision 3 frames, with every reference in)

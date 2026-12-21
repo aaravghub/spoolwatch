@@ -33,3 +33,16 @@ cv2.imwrite(out + '/change.jpg', c, [cv2.IMWRITE_JPEG_QUALITY, 86])
 v = a.copy()
 for b in blobs: cv2.polylines(v, [cv2.convexHull(b)], True, (40, 40, 235), 5, cv2.LINE_AA)
 cv2.imwrite(out + '/verdict.jpg', v, [cv2.IMWRITE_JPEG_QUALITY, 86])
+# What Spoolwatch sees (the spotlight layer): desaturated frame, footprint as a soft blue light,
+# unexplained plastic as warm heat. No outlines.
+grey = cv2.cvtColor(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+vis = (grey * .32 + np.array([40, 14, 4]) * 1.0).clip(0, 255)
+bm = cv2.GaussianBlur(blue.astype(np.float32) / 255, (0, 0), 3)[..., None]
+glow = cv2.GaussianBlur(blue.astype(np.float32) / 255, (0, 0), 18)[..., None]
+vis = vis * (1 - bm * .85) + np.array([255, 160, 60]) * bm * .95 + np.array([255, 120, 30]) * glow * .55
+g = cv2.cvtColor(a, cv2.COLOR_BGR2GRAY).astype(np.float32)
+tex = np.abs(g - cv2.GaussianBlur(g, (0, 0), 14))
+tex = cv2.GaussianBlur(np.clip((tex - 6) / 18, 0, 1), (0, 0), 5)
+heat = (fail / 255.0 * tex)[..., None]
+vis = vis * (1 - heat * .8) + np.array([60, 170, 255]) * heat
+cv2.imwrite(out + '/vision.jpg', vis.clip(0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 88])

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoolwatch background demo</title>
+<style>
+  html, body { margin: 0; background: #000; color: #eef2ff; font: 16px/1.5 system-ui, sans-serif; }
+  /* ref: 21st.dev @ibelick tailwind-css-background-snippet, recoloured blue and made to follow the cursor */
+  .bg { position: fixed; inset: 0; z-index: 0; --x: 50%; --g: 1;
+    background: radial-gradient(125% 125% at var(--x) 10%, #000 40%, rgb(37 99 235 / var(--g)) 100%); }
+  .bg::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(60% 45% at var(--x) 100%, rgb(56 189 248 / calc(var(--g) * .35)), transparent 70%); }
+  canvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .ui { position: fixed; z-index: 2; left: 24px; bottom: 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .ui button { font: 600 13px/1 system-ui; padding: 10px 14px; border: 0; border-radius: 999px; background: #ffffff1a; color: #fff; cursor: pointer; }
+  .ui button[aria-pressed="true"] { background: #2563eb; }
+  h1 { position: relative; z-index: 2; margin: 0; padding: 22vh 24px 0; font: 800 clamp(3rem, 12vw, 11rem)/.9 system-ui; letter-spacing: -.05em; }
+  p { position: relative; z-index: 2; padding: 0 24px; max-width: 34ch; color: #b9c6e8; }
+  .spacer { height: 180vh; }
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<canvas id="c"></canvas>
+<h1>Spoolwatch</h1>
+<p>Move the cursor: the blue glow leans toward it. Scroll: it deepens.</p>
+<div class="spacer"></div>
+<div class="ui">
+  <button data-o="follow" aria-pressed="true">Glow follows cursor</button>
+</div>
+<script>
+const bg = document.getElementById('bg'), c = document.getElementById('c'), x = c.getContext('2d');
+const on = { follow: true, dots: false, repel: false };
+document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { on[b.dataset.o] = !on[b.dataset.o]; b.setAttribute('aria-pressed', on[b.dataset.o]); });
+let W, H, mx = innerWidth / 2, my = innerHeight * .8, gx = 50;
+const P = [];
+function size() { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }
+size(); addEventListener('resize', size);
+for (let i = 0; i < 140; i++) P.push({ x: Math.random(), y: .45 + Math.random() * .55, v: .0002 + Math.random() * .0006, r: .6 + Math.random() * 1.6, o: Math.random() * 6.28, dx: 0, dy: 0 });
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(t) {
+  const target = on.follow ? 30 + 40 * mx / innerWidth : 50;
+  gx += (target - gx) * .05;
+  const s = Math.min(1, scrollY / innerHeight);
+  bg.style.setProperty('--x', gx.toFixed(2) + '%');
+  bg.style.setProperty('--g', (.75 + .25 * s).toFixed(3));
+  x.clearRect(0, 0, W, H);
+  if (on.dots) for (const p of P) {
+    if (!reduce) { p.y -= p.v; if (p.y < .4) { p.y = 1.02; p.x = Math.random(); } }
+    let px = p.x * innerWidth, py = p.y * innerHeight;
+    if (on.repel) { const ddx = px - mx, ddy = py - my, d = Math.hypot(ddx, ddy); if (d < 140) { const f = (140 - d) / 140 * 18; p.dx += (ddx / d * f - p.dx) * .08; p.dy += (ddy / d * f - p.dy) * .08; } else { p.dx *= .94; p.dy *= .94; } }
+    px += p.dx; py += p.dy;
+    const fade = Math.min(1, (p.y - .4) / .25) * (.55 + .45 * Math.sin(t / 900 + p.o));
+    x.fillStyle = `rgba(147,197,253,${(.5 * fade).toFixed(3)})`;
+    x.beginPath(); x.arc(px * devicePixelRatio, py * devicePixelRatio, p.r * devicePixelRatio, 0, 6.29); x.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

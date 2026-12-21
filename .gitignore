@@ -8,3 +8,5 @@ node_modules/
 data/
 *.blend
 *.blend1
+dist/
+dl/

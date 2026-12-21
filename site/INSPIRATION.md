@@ -39,3 +39,32 @@ dataset licences. There is no prior business site to fetch.
 - https://21st.dev/@systra-tools/components/stone-house-scroll-hero (sent by the user, second use)
   Take 1: the residence stage: one frame that holds while four stills rise over each other (picture held back inside, the one underneath steps up and darkens) beside an index of names where the one in frame is lit. Act 2: the four looks become this stage.
   Take 2: type placed in film coordinates, rising out of masks in the slow zones of the scrub, with a darkening of the whole picture only while a line has to hold. Act 1: two lines over the full-screen chamber film.
+
+## Revision 3 - "most of the things on the site dont look good and are cheap ... red hot outliners ... nothing with the cursor ... make dark default ... use react"
+
+Rebuild in React (Vite), dark by default. Every reference below was opened on 21st.dev and its live preview viewed.
+
+- https://21st.dev/@reacthive/components/sticky-portal-reveal
+  Take: the wordmark is the hero. The chamber camera footage shows through the counter of the "o" in Spoolwatch (the spool), and scrolling dives into that "o" until the chamber fills the screen. This replaces the framed box with a ring of cards.
+- https://21st.dev/@deliverwebsite/components/pressure-type-hero
+  Take: the wordmark's letters swell in weight as the cursor passes (variable font, spring-smoothed); with no cursor, a slow wave rolls through it.
+- https://21st.dev/@systra-tools/components/spotlight-reveal-hero
+  Take: the cursor is a soft radial spotlight over a camera frame. Under it you see what Spoolwatch sees (the G-code footprint and the change mask). This replaces the red OpenCV outlines with one designed overlay language, and it is the page's live thing.
+- https://21st.dev/@systra-tools/components/taxiing-jet-steps
+  Take: how-it-works as one object travelling a path. The nozzle follows a real toolpath line drawn from G-code; each step lights as the nozzle reaches it.
+- https://21st.dev/@cycloto/components/helix-scroll-gallery
+  Take: the flagged frames on a scroll-turned helix of curved cards, replacing the flat drag field.
+- https://21st.dev/@cycloto/components/scroll-gradient-reveal
+  Take: the close. A soft hill of blue rises from the bottom, with grain, and the install call to action fades in on it.
+
+### Revision 3 - also in (user: "i want everything you found here")
+- https://21st.dev/@systra-tools/components/taxiing-jet-steps (the takeoff)
+  Take: at the end of the path the nozzle lifts off. It Z-hops up, the finished layer drops one step, and the next layer starts, so the section ends on a takeoff.
+- https://21st.dev/@reacthive/components/counter-strips
+  Take: two endless rows of real chamber frames, split by a diagonal band. Good prints hang from the top and failures stand on the bottom. They slide past each other as you scroll and lean with speed.
+- https://21st.dev/@sajad/components/scroll-fill-headline
+  Take: a two-line statement whose words fill from pale to ink as you scroll, placed between the gallery and install.
+- https://21st.dev/@reacthive/components/smear-carousel
+  Take: on phones the helix becomes a row of flagged frames whose edges smear into streaks with speed.
+- https://21st.dev/@ibelick/components/tailwind-css-background-snippet
+  Take: the page background. A black-to-blue radial glow that leans toward the cursor and deepens on scroll. No particles (the user removed them).

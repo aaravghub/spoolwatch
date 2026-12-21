@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoolwatch: open-source print failure detection for Bambu Lab printers</title>
+<meta name="description" content="Spoolwatch watches your Bambu Lab printer's own camera, checks each layer against the G-code and pauses the print on spaghetti or a detached part. Local, open source, runs in Home Assistant, Docker or Python.">
+<link rel="canonical" href="https://spoolwatch.aaravgupta.me/">
+<meta property="og:title" content="Spoolwatch: print failure detection for Bambu Lab printers">
+<meta property="og:description" content="Watches the chamber camera, checks each layer against the G-code, pauses the print when it drifts.">
+<meta property="og:image" content="https://spoolwatch.aaravgupta.me/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/fonts/LeagueSpartan-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="seq/hero/000.jpg" as="image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Spoolwatch","applicationCategory":"UtilitiesApplication","operatingSystem":"Home Assistant OS, Linux, Windows, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","description":"Open-source failure detection for Bambu Lab 3D printers. Watches the printer camera, compares it with the G-code and pauses the print.","url":"https://spoolwatch.aaravgupta.me/","author":{"@type":"Organization","name":"Spoolwatch contributors"}}
+</script>
+</head>
+<body>
+<div class="loader" data-loader aria-hidden="true"><span class="loader-bar"><i></i></span></div>
+<!-- failsafe: if the app never boots, the loader still leaves after 6 s -->
+<script>setTimeout(function(){var l=document.querySelector('[data-loader]');if(l)l.remove()},6000)</script>
+<div id="root"><!--app--></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

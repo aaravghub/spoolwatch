@@ -62,3 +62,15 @@ Five steps, no more. Headline-to-body ratio at 1440 is 8:1. Body measure is 60ch
 ## Revision 1 (background and contrast)
 - Page background: one fixed WebGL layer of slow folded panes (ref: 21st.dev glass-fold) in the photo colours. Light: bg #f3f2ec, pane #d5ded3, crease #fffefa. Dark: bg #0d100f, pane #1b2a29, crease #2e4241. Time-driven only, about 0.25 grey levels per second, static grain.
 - Light accent darkened #2b66d0 to #2559bd and alert #c8312f to #b02a27, so text in them keeps 4.5:1 against the darkest pane, measured on screenshots of the background alone.
+
+## Revision 3 (React rebuild, dark by default)
+
+Source of truth: `web/src/styles.css`. The palette comes from `design-taste-frontend` (one ground, one ink, one accent), recoloured to the user's black and blue. The type and spacing scales come from `impeccable` (typeset, layout).
+
+- Dark (default): bg #000, surface #0b1120, surface-2 #131d36, text #eef2ff, muted #a9b6d8, accent #3b82f6, band #2563eb, heat #f5a524.
+- Light: bg #f4f6fb, surface #e4e9f4, surface-2 #d6deee, text #070b16, muted #3f4a6e, accent #1d4ed8, heat #b45309.
+- Background: the 21st.dev @ibelick radial glow, from black at the top into blue (37 99 235) with a sky lift (56 189 248). It follows the cursor and deepens on scroll. There are no particles (removed at the user's request).
+- Type: League Spartan variable 100-900 (display; the wordmark's weight follows the cursor) and Figtree 400/600 (text).
+- Type scale: step-0 clamp(1rem, .96rem + .2vw, 1.125rem); step-1 clamp(1.15rem, 1.05rem + .45vw, 1.4rem); step-3 clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem); step-5 clamp(2.75rem, 1.4rem + 5vw, 6rem); wordmark clamp(5rem, 20.5vw, 24rem).
+- Spacing: margin clamp(16px, 2.4vw, 36px); section gap clamp(120px, 14vw, 220px).
+- Photo colours: these are the chamber frames' own blacks, greys and the blue of the printed parts. The page sets the frames on black and blue, so nothing looks pasted on.
