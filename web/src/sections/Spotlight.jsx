@@ -29,13 +29,15 @@ export default function Spotlight() {
     const target = (cx, cy) => { const b = fig.getBoundingClientRect(); st.tx = cx - b.left; st.ty = cy - b.top; };
 
     if (finePointer()) {
+      // At rest the light parks on the left clump, so the idea reads before anyone moves the mouse.
+      const park = () => { st.tx = fig.clientWidth * 0.3; st.ty = fig.clientHeight * 0.66; st.tr = radius() * 0.75; };
+      park(); st.x = st.tx; st.y = st.ty; st.r = st.tr; set();
       const enter = (e) => {
         target(e.clientX, e.clientY);
-        if (st.r < 0.5) { st.x = st.tx; st.y = st.ty; }
         st.inside = true; st.tr = radius(); schedule();
       };
       const move = (e) => { if (!st.inside) return enter(e); target(e.clientX, e.clientY); schedule(); };
-      const leave = () => { st.inside = false; st.tr = 0; schedule(); };
+      const leave = () => { st.inside = false; park(); schedule(); };
       fig.addEventListener('pointerenter', enter);
       fig.addEventListener('pointermove', move);
       fig.addEventListener('pointerleave', leave);
@@ -70,7 +72,7 @@ export default function Spotlight() {
           <li><i className="k-blue" />Where the G-code says plastic should be</li>
           <li><i className="k-heat" />Plastic the G-code never asked for</li>
         </ul>
-        <button className="btn ghost" type="button" aria-pressed={all} onClick={() => setAll((v) => !v)} data-reveal="right" data-magnetic>
+        <button className="btn ghost" type="button" aria-pressed={all} onClick={() => setAll((v) => !v)} data-magnetic>
           {all ? 'Show the camera' : 'Show what it sees'}
         </button>
       </div>

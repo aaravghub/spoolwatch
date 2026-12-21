@@ -36,6 +36,9 @@
     .doc code { overflow-wrap: anywhere; }
   .doc li, .doc pre { min-width: 0; max-width: 100%; }
   .table-scroll { overflow-x: auto; max-width: 100%; }
+  .table-scroll code { white-space: nowrap; overflow-wrap: normal; }
+  .toc a { padding-block: 5px; }
+  @media (max-width: 860px) { .toc { display: flex; gap: 6px 18px; overflow-x: auto; white-space: nowrap; padding-bottom: 6px; } }
   @media (max-width: 860px) { .docs { grid-template-columns: minmax(0, 1fr); padding-top: 100px; } .toc { position: static; } }
 </style>
 </head>

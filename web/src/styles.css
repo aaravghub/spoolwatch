@@ -59,7 +59,7 @@ p { margin: 0; }
 
 /* Nav */
 .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 16px var(--margin); transition: background .35s var(--ease), padding .35s var(--ease), transform .45s var(--ease); }
-.nav.scrolled { background: color-mix(in srgb, var(--bg) 96%, transparent); padding-block: 10px; }
+.nav.scrolled { background: var(--bg); padding-block: 10px; }
 .nav.away { transform: translateY(-110%); }
 .nav:focus-within { transform: none; }
 .wordmark { margin-right: auto; font: 700 1.4rem/1 var(--display); letter-spacing: -.035em; text-decoration: none; transition: color .2s; }
@@ -97,8 +97,8 @@ p { margin: 0; }
 .nav nav a { position: relative; padding-block: 8px; }
 .nav nav a::before, .wordmark::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; border-radius: 3px; background: var(--accent); transform: scaleX(0); transition: transform .35s var(--ease); }
 .nav nav a::before { top: -6px; }
-.wordmark { position: relative; view-transition-name: wordmark; }
-.wordmark::after { bottom: -6px; transform-origin: left; }
+.wordmark { position: relative; view-transition-name: wordmark; display: inline-flex; align-items: center; min-height: 40px; }
+.wordmark::after { bottom: 2px; transform-origin: left; }
 .nav nav a:hover::before, .wordmark:hover::after { transform: scaleX(1); }
 .skip { position: fixed; z-index: 200; left: var(--margin); top: 12px; padding: 12px 18px; border-radius: 99px; background: var(--fill); color: #fff; font-weight: 600; text-decoration: none; transform: translateY(-160%); }
 .skip:focus { transform: none; }
@@ -229,7 +229,7 @@ p { margin: 0; }
 .lightbox .btn { margin-left: auto; }
 
 /* Act 7: statement */
-.statement { padding: var(--gap) var(--margin) clamp(72px, 8vw, 120px); display: grid; gap: 40px; }
+.statement { padding: clamp(56px, 6vw, 96px) var(--margin) clamp(72px, 8vw, 120px); display: grid; gap: 40px; }
 .statement h2 { font-size: clamp(2rem, 7vw, 7.5rem); }
 .fl { display: block; }
 .statement-note { color: var(--text); font-size: var(--step-1); max-width: 44ch; margin: 0; }
@@ -239,6 +239,7 @@ p { margin: 0; }
 .arm-knob { width: 52px; height: 32px; border-radius: 99px; background: color-mix(in srgb, var(--text) 18%, transparent); position: relative; transition: background .3s var(--ease); }
 .arm-knob::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--text); transition: translate .3s var(--ease); }
 .arm.on .arm-knob { background: var(--fill); }
+.arm:hover { transform: translateY(-2px); }
 .arm:hover .arm-knob::after { scale: .8; }
 .arm.on .arm-knob::after { translate: 20px 0; }
 /* Revision 4 (ref: ink-orbit-features): the real path a failure takes, drawn full width */

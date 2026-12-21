@@ -77,7 +77,7 @@ export default function Hero({ onProgress }) {
         const img = seq.get(f);
         if (img) { ctx.clearRect(0, 0, canvas.width, canvas.height); drawCover(ctx, img, canvas.width, canvas.height); st.drawn = f; canvas.dataset.ready = '1'; }
       }
-      cap.textContent = f < 120 ? 'Rendered P1S' : 'Real Bambu chamber camera';
+      cap.textContent = st.drawn < 120 ? 'Rendered P1S' : 'Real Bambu chamber camera';
 
       const u = clamp01(p / 0.08);
       ui.forEach((el) => { el.style.opacity = 1 - u; el.style.transform = `translateX(${-48 * u}px)`; el.style.visibility = u >= 1 ? 'hidden' : ''; });
