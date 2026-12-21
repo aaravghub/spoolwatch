@@ -102,7 +102,17 @@ p { margin: 0; }
 .nav nav a:hover::before, .wordmark:hover::after { transform: scaleX(1); }
 .skip { position: fixed; z-index: 200; left: var(--margin); top: 12px; padding: 12px 18px; border-radius: 99px; background: var(--fill); color: #fff; font-weight: 600; text-decoration: none; transform: translateY(-160%); }
 .skip:focus { transform: none; }
-@view-transition { navigation: auto; }
+/* Page change (ref: hyperiux block-transition): six bands close over the page bottom-up, one layer at a time,
+   and part again bottom-up on the next page */
+.wipe { position: fixed; inset: 0; z-index: 300; display: grid; grid-template-rows: repeat(6, 1fr); pointer-events: none; }
+.wipe i { background: var(--fill); transform: scaleX(0); transform-origin: left; margin-bottom: -1px; }
+.wipe i:nth-child(even) { transform-origin: right; }
+.wipe.out i { transform: scaleX(1); transition: transform .3s cubic-bezier(.7, 0, .3, 1); transition-delay: calc((6 - var(--n)) * 32ms); }
+.wipe.enter i { animation: wipe-part .42s cubic-bezier(.7, 0, .3, 1) both; animation-delay: calc((6 - var(--n)) * 40ms); }
+.wipe i:nth-child(1) { --n: 1; } .wipe i:nth-child(2) { --n: 2; } .wipe i:nth-child(3) { --n: 3; }
+.wipe i:nth-child(4) { --n: 4; } .wipe i:nth-child(5) { --n: 5; } .wipe i:nth-child(6) { --n: 6; }
+@keyframes wipe-part { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .wipe { display: none; } }
 
 .chip { position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 6px; background: var(--chip); color: var(--text); font: 600 .85rem/1 var(--textf); }
 .chip.hit { background: var(--heat); color: var(--heat-ink); }

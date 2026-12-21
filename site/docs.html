@@ -43,6 +43,7 @@
 </style>
 </head>
 <body>
+<div class="wipe enter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
 <div data-progress aria-hidden="true"></div>
 <header data-nav class="floating">
@@ -202,6 +203,22 @@ python monitor.py --source direct --ip 192.168.1.50 --code 12345678 \
   t.addEventListener('click', function () { var n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); t.setAttribute('aria-pressed', n === 'dark'); try { localStorage.setItem('theme', n); } catch (e) {} });
   addEventListener('scroll', function () { var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; }, { passive: true });
 })();
+</script>
+<script>
+/* Page change (ref: hyperiux block-transition): six bands close bottom-up like printed layers, the next page parts them. */
+(function(){var w=document.querySelector('.wipe');
+addEventListener('pageshow',function(){w.classList.remove('out');});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
+if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();w.classList.add('out');setTimeout(function(){location.href=u.href;},480);});})();
+</script>
+<script>
+/* The contents list marks the section you are reading. */
+(function(){var l=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));var m={};l.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)m[s.id]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.remove('on');});m[e.target.id].classList.add('on');}});},{rootMargin:'-20% 0px -70% 0px'});
+Object.keys(m).forEach(function(id){io.observe(document.getElementById(id));});})();
 </script>
 </body>
 </html>

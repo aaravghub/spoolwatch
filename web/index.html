@@ -19,7 +19,6 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Spoolwatch","applicationCategory":"UtilitiesApplication","operatingSystem":"Home Assistant OS, Linux, Windows, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","description":"Open-source failure detection for Bambu Lab 3D printers. Watches the printer camera, compares it with the G-code and pauses the print.","url":"https://spoolwatch.aaravgupta.me/","author":{"@type":"Organization","name":"Spoolwatch contributors"}}
 </script>
-<style>@view-transition { navigation: auto; }</style>
 </head>
 <body>
 <div class="loader" data-loader aria-hidden="true"><span class="loader-bar"><i></i></span></div>
@@ -27,5 +26,16 @@
 <script>setTimeout(function(){var l=document.querySelector('[data-loader]');if(l)l.remove()},6000)</script>
 <div id="root"><!--app--></div>
 <script type="module" src="/src/main.jsx"></script>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+/* Page change (ref: hyperiux block-transition): six bands close bottom-up like printed layers, the next page parts them. */
+(function(){var w=document.querySelector('.wipe');
+addEventListener('pageshow',function(){w.classList.remove('out');});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
+if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();w.classList.add('out');setTimeout(function(){location.href=u.href;},480);});})();
+</script>
 </body>
 </html>

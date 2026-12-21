@@ -295,5 +295,31 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .skip { position: fixed; z-index: 200; left: var(--margin); top: 12px; padding: 12px 18px; border-radius: 99px; background: var(--fill); color: #fff; font-weight: 600; text-decoration: none; transform: translateY(-160%); }
 .skip:focus { transform: none; }
 footer a { display: inline-block; padding-block: 6px; }
-@view-transition { navigation: auto; }
+/* Page change (ref: hyperiux block-transition): six bands close over the page bottom-up, one layer at a time,
+   and part again bottom-up on the next page */
+.wipe { position: fixed; inset: 0; z-index: 300; display: grid; grid-template-rows: repeat(6, 1fr); pointer-events: none; }
+.wipe i { background: var(--fill); transform: scaleX(0); transform-origin: left; margin-bottom: -1px; }
+.wipe i:nth-child(even) { transform-origin: right; }
+.wipe.out i { transform: scaleX(1); transition: transform .3s cubic-bezier(.7, 0, .3, 1); transition-delay: calc((6 - var(--n)) * 32ms); }
+.wipe.enter i { animation: wipe-part .42s cubic-bezier(.7, 0, .3, 1) both; animation-delay: calc((6 - var(--n)) * 40ms); }
+.wipe i:nth-child(1) { --n: 1; } .wipe i:nth-child(2) { --n: 2; } .wipe i:nth-child(3) { --n: 3; }
+.wipe i:nth-child(4) { --n: 4; } .wipe i:nth-child(5) { --n: 5; } .wipe i:nth-child(6) { --n: 6; }
+@keyframes wipe-part { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .wipe { display: none; } }
 @media (max-width: 560px) { .nav-links { gap: 16px; } .nav-links .btn { display: none; } }
+
+.doc p a, .doc li a { padding-block: 3px; }
+.toc a.on { color: var(--text); }
+.toc a { position: relative; }
+.toc a.on::before { content: ""; position: absolute; left: -14px; top: 50%; width: 4px; height: 1.1em; translate: 0 -50%; border-radius: 3px; background: var(--accent); }
+@media (max-width: 860px) {
+  .toc { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .toc a.on::before { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 3px; translate: none; }
+}
+@media (max-width: 700px) {
+  .table-scroll thead { display: none; }
+  .table-scroll tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .table-scroll td { padding: 0; border: 0; }
+  .table-scroll td:nth-child(4) { grid-column: 1 / -1; }
+  .table-scroll td:nth-child(3)::before { content: "Default "; color: var(--muted); }
+}

@@ -93,3 +93,5 @@ right, black-to-blue glow), the top third of most screens is empty, and body tex
   Take: a lit bar drops over the link under the pointer; the same bar underlines the wordmark.
 - https://21st.dev/community/components/s/page-transition (su2491251 page-transition)
   Take: pages hand over with a crossfade while the wordmark holds still (native cross-document view transition, wordmark as the shared element).
+- https://21st.dev/@hyperiux/components/block-transition
+  Take: rows of blocks close over the page and part on the next one; here six blue bands close bottom-up like printed layers.

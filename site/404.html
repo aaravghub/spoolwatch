@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found &#183; Spoolwatch</title>
+<title>Spoolwatch: page not found</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -16,6 +16,7 @@
 </style>
 </head>
 <body>
+<div class="wipe enter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
 <header data-nav class="floating"><a class="wordmark" href="index.html">Spoolwatch</a><nav class="nav-links" aria-label="Main"><a href="docs.html">Docs</a><a class="btn" href="index.html">Home</a></nav></header>
 <main class="nf" id="main">
@@ -23,5 +24,15 @@
   <figure><img src="seq/hero/000.jpg" width="1600" height="981" alt="An empty build plate in a Bambu Lab chamber"><span class="stamp">PAUSED &#183; 404</span></figure>
 </main>
 <footer><div class="site-foot"><span>Open-source print failure detection</span><nav aria-label="Footer"><a href="docs.html">Docs</a><a href="https://aaravgupta.me">Built by Aarav Gupta</a></nav><span>2026</span></div></footer>
+<script>
+/* Page change (ref: hyperiux block-transition): six bands close bottom-up like printed layers, the next page parts them. */
+(function(){var w=document.querySelector('.wipe');
+addEventListener('pageshow',function(){w.classList.remove('out');});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
+if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;
+var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+e.preventDefault();w.classList.add('out');setTimeout(function(){location.href=u.href;},480);});})();
+</script>
 </body>
 </html>
