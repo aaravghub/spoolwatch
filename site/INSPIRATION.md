@@ -85,3 +85,11 @@ right, black-to-blue glow), the top third of most screens is empty, and body tex
 - https://21st.dev/@kinfe123/components/bento
   Take: cells that run their picture to the cell edge with the caption inside. The spotlight frame
   and the gallery stats stop floating: pictures fill their cells, numbers sit at heading size.
+
+## Revision 5 - jury round 1: "hovers only change colour", "no page transition", "the phone loses the nav"
+- https://21st.dev/community/components/vaib215/flow-hover-button
+  Take: on hover a second fill floods across the button from the left, so every button changes shape-wise, not only in colour.
+- https://21st.dev/community/components/jahed/limelight-nav
+  Take: a lit bar drops over the link under the pointer; the same bar underlines the wordmark.
+- https://21st.dev/community/components/s/page-transition (su2491251 page-transition)
+  Take: pages hand over with a crossfade while the wordmark holds still (native cross-document view transition, wordmark as the shared element).

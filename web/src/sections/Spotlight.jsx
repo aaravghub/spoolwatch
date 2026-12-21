@@ -65,7 +65,7 @@ export default function Spotlight() {
     <section id="see" className="see" data-act="3" data-anim ref={root} aria-labelledby="see-h">
       <h2 id="see-h" data-reveal="left">See what it sees</h2>
       <div className="see-copy">
-        <p data-reveal="right">Move over the frame. Under your cursor is the picture Spoolwatch actually reasons about.</p>
+        <p data-reveal="right"><span className="see-fine">Move over the frame. Under your cursor is</span><span className="see-touch">As you scroll, the light sweeps across the frame and shows</span> the picture Spoolwatch actually reasons about.</p>
         <ul className="key" data-reveal="right">
           <li><i className="k-blue" />Where the G-code says plastic should be</li>
           <li><i className="k-heat" />Plastic the G-code never asked for</li>
@@ -76,7 +76,7 @@ export default function Spotlight() {
       </div>
       <figure className={all ? 'see-fig all' : 'see-fig'} data-reveal="up">
         <div className="see-frame">
-        <img src="img/stages/camera.jpg" data-inset alt="A real Bambu chamber frame with two printed parts and two clumps of spaghetti on the bed" width="1280" height="800" loading="lazy" />
+        <img src="img/stages/camera.jpg" data-inset alt="A real Bambu chamber frame with two printed parts and two clumps of spaghetti on the bed" width="1280" height="800" />
         <img className="see-over" src="img/stages/vision.jpg" data-inset alt="" aria-hidden="true" width="1280" height="800" loading="lazy" />
         </div>
         <figcaption>A real Bambu chamber frame, with spaghetti pasted in on both sides.</figcaption>

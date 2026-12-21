@@ -10,3 +10,4 @@ data/
 *.blend1
 dist/
 dl/
+.jury/

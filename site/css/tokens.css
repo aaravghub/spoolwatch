@@ -4,7 +4,7 @@
   --bg: #eef1f6; --surface: #e1e7f0; --surface-2: #d0d9e6;
   --bg-pane: #b9cdee; --bg-crease: #2559bd;
   --text: #0d100f; --muted: #4b524d; --line: #c3cbd8;
-  --accent: #2559bd; --accent-hover: #1c4799; --accent-ink: #ffffff; --alert: #b02a27; --alert-ink: #ffffff;
+  --accent: #1d4ed8; --accent-hover: #1c4799; --accent-ink: #ffffff; --fill: #1d4ed8; --g1: 147 180 255; --alert: #b02a27; --alert-ink: #ffffff;
   --stage: #0d100f; --stage-text: #f3f2ec;   /* camera frames stay dark in both themes */
 
   --font-display: 'League Spartan', 'Arial Black', system-ui, sans-serif;
@@ -16,16 +16,16 @@
   --step-display: clamp(3.75rem, 0.5rem + 10vw, 11rem);
 
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 120px;
-  --margin: clamp(16px, 2.2vw, 32px);
+  --margin: clamp(20px, 2.4vw, 36px);
   --section: clamp(7.5rem, 5rem + 8vw, 15rem);
   --radius: 4px;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #03050a; --surface: #0c1220; --surface-2: #16223a;
+  --bg: #000; --surface: #0b1120; --surface-2: #131d36; --fill: #2563eb; --g1: 37 99 235;
   --bg-pane: #0d2456; --bg-crease: #8fbcff;
-  --text: #f3f2ec; --muted: #a9b0a7; --line: #1c2840;
+  --text: #eef2ff; --muted: #c3cdea; --line: #1e2a48;
   --accent: #5a9bfc; --accent-hover: #7db1ff; --accent-ink: #0d100f; --alert: #ff5a52; --alert-ink: #0d100f;
   --stage: #010200;
   color-scheme: dark;

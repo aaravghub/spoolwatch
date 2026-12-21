@@ -271,3 +271,27 @@ details[open] .plus::after { transform: rotate(0); }
 
 /* one background for the whole page: slow folded layers in the photo colours (ref: 21st.dev glass-fold) */
 .bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+
+/* Revision 5: the docs and 404 wear the home page's shell (same bar, same glow, same buttons) */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(125% 125% at 50% 10%, var(--bg) 40%, rgb(var(--g1) / .8) 100%); } /* taste-skill-ignore: the page background, as on the home page */
+[data-nav] { top: 0; left: 0; right: 0; border-radius: 0; padding: 16px var(--margin); gap: 20px; }
+[data-nav].floating { background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.wordmark { position: relative; font-size: 1.4rem; view-transition-name: wordmark; }
+.wordmark:hover { color: inherit; }
+.wordmark::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
+.wordmark:hover::after { transform: scaleX(1); }
+.btn { position: relative; overflow: hidden; isolation: isolate; border-radius: 999px; min-height: 48px; padding: 0 24px; background: var(--fill); color: #fff; --flood: #fff; --flood-ink: #000; transition: color .35s var(--ease-out), transform .2s var(--ease-out); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--flood); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out); }
+.btn:hover { background: var(--fill); color: var(--flood-ink); transform: none; }
+.btn:hover::before { transform: scaleX(1); }
+[data-theme="light"] .btn { --flood: #070b16; --flood-ink: #fff; }
+.nav-links .btn { min-height: 40px; padding: 0 18px; background: var(--surface-2); color: var(--text); --flood: var(--fill); --flood-ink: #fff; }
+.nav-links .btn:hover { background: var(--surface-2); }
+[data-theme-toggle]:hover::after { scale: .78; }
+.stamp { color: var(--alert-ink); }
+.skip { position: fixed; z-index: 200; left: var(--margin); top: 12px; padding: 12px 18px; border-radius: 99px; background: var(--fill); color: #fff; font-weight: 600; text-decoration: none; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+footer a { display: inline-block; padding-block: 6px; }
+@view-transition { navigation: auto; }
+@media (max-width: 560px) { .nav-links { gap: 16px; } .nav-links .btn { display: none; } }

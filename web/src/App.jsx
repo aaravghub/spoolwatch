@@ -53,7 +53,7 @@ export default function App() {
     <>
       <Background />
       <Nav />
-      <main ref={main}>
+      <main id="main" ref={main}>
         <Hero onProgress={onProgress} />
         <Strips />
         <Spotlight />

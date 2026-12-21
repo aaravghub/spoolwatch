@@ -49,6 +49,7 @@ export function Nav() {
   };
   return (
     <>
+      <a className="skip" href="#main">Skip to content</a>
       <div className="progress" data-progress aria-hidden="true"><i /></div>
       <header className="nav" data-nav ref={ref}>
         <a className="wordmark" href="/">Spoolwatch</a>

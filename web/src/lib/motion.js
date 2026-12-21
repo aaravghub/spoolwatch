@@ -20,10 +20,10 @@ export function entrances(scope) {
       const d = el.dataset.reveal;
       tl.from(el, {
         opacity: 0.5, // never fully hidden: content stays readable if a reveal never fires
-        x: d === 'left' ? 24 : d === 'right' ? 40 : 0, // left items slide in from inside the margin
+        x: d === 'left' ? 24 : d === 'right' ? -24 : 0, // left items slide in from inside the margin
         y: d === 'up' ? 28 : 0,
         rotate: d === 'tilt' ? -4 : 0,
-        duration: 0.9, ease: 'power3.out',
+        duration: 0.7, ease: 'power3.out',
       }, i * 0.075);
     });
   });

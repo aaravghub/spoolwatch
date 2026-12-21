@@ -171,7 +171,7 @@ export default function Hero({ onProgress }) {
       </div>
       <figure className="film-still">
         <img src={frameSrc(200)} alt="The real chamber camera of a Bambu Lab printer, mid-print" width="1600" height="981" loading="lazy" />
-        <figcaption>Layer by layer, against its G-code.</figcaption>
+        <figcaption>The real chamber camera, mid-print.</figcaption>
       </figure>
     </section>
   );

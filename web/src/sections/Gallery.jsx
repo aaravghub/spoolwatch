@@ -88,7 +88,7 @@ export default function Gallery() {
           {helixTiles.map((tile, i) => {
             const hit = tile.score >= THRESHOLD;
             return (
-              <button className="hcard" type="button" key={tile.src} onClick={() => setOpen(i)} aria-label={`Open frame, score ${tile.score.toFixed(2)}`}>
+              <button className="hcard" type="button" key={tile.src} onClick={() => setOpen(i)} aria-label={`${hit ? 'Flagged' : 'Score'} ${tile.score.toFixed(2)}, open frame`}>
                 <img src={tile.src} data-inset alt="" width="960" height="600" loading="lazy" decoding="async" />
                 <span className={hit ? 'chip hit' : 'chip'}>{hit ? 'Flagged' : 'Score'} {tile.score.toFixed(2)}</span>
               </button>

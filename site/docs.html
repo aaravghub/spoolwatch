@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spoolwatch docs: install, calibrate and tune</title>
 <meta name="description" content="How to install Spoolwatch with Home Assistant, Docker or Python, set up your Bambu Lab printer, calibrate the camera and tune the detector.">
-<link rel="canonical" href="https://spoolwatch.aaravgupta.me/docs.html">
+<link rel="canonical" href="https://spoolwatch.aaravgupta.me/docs">
+<meta property="og:title" content="Spoolwatch docs: install, set up and tune">
+<meta property="og:description" content="Install Spoolwatch with Home Assistant, Docker or Python, calibrate the camera and tune the detector.">
 <meta property="og:image" content="https://spoolwatch.aaravgupta.me/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="css/fonts.css">
@@ -30,10 +33,14 @@
   .doc a:hover { color: var(--accent-hover); }
   .doc table { margin: var(--s-4) 0; }
   .callout { background: var(--surface); border-radius: var(--radius); padding: var(--s-5); margin: var(--s-5) 0; max-width: 68ch; }
-  @media (max-width: 860px) { .docs { grid-template-columns: 1fr; padding-top: 100px; } .toc { position: static; } }
+    .doc code { overflow-wrap: anywhere; }
+  .doc li, .doc pre { min-width: 0; max-width: 100%; }
+  .table-scroll { overflow-x: auto; max-width: 100%; }
+  @media (max-width: 860px) { .docs { grid-template-columns: minmax(0, 1fr); padding-top: 100px; } .toc { position: static; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div data-progress aria-hidden="true"></div>
 <header data-nav class="floating">
   <a class="wordmark" href="index.html">Spoolwatch</a>
@@ -46,7 +53,7 @@
   </nav>
 </header>
 
-<div class="docs">
+<div class="docs" id="main">
   <nav class="toc" aria-label="Contents">
     <a href="#how">How it works</a><a href="#printer">Set up the printer</a><a href="#install">Install</a><a href="#calibrate">Calibrate</a>
     <a href="#options">Options</a><a href="#tuning">Dry run and tuning</a><a href="#printers">Per printer</a><a href="#trouble">Troubleshooting</a><a href="#model">Model and data</a><a href="#licence">Licence</a>
@@ -65,7 +72,7 @@
 
     <h2 id="printer">Set up the printer</h2>
     <ol>
-      <li>On the printer, open Settings → Network and note the <strong>IP address</strong> and the <strong>access code</strong>. The serial number is under Settings → Device.</li>
+      <li>On the printer, open Settings &#8594; Network and note the <strong>IP address</strong> and the <strong>access code</strong>. The serial number is under Settings &#8594; Device.</li>
       <li>To let a third-party tool pause prints on recent firmware, turn on <strong>LAN Only</strong> mode and then <strong>Developer Mode</strong>. The camera and layer readings work without them.</li>
       <li>Keep the chamber light on while printing.</li>
     </ol>
@@ -75,11 +82,11 @@
     <h3 id="home-assistant">Home Assistant add-on</h3>
     <p>You need the <a href="https://github.com/greghesp/ha-bambulab">Bambu Lab integration</a> (ha-bambulab) set up for your printer first. Spoolwatch reads its camera, layer, task and status entities and presses its pause button.</p>
     <ol>
-      <li>Go to Settings → Add-ons → Add-on store, open the menu (⋮) and choose Repositories.</li>
+      <li>Go to Settings &#8594; Add-ons &#8594; Add-on store, open the menu (&#8942;) and choose Repositories.</li>
       <li>Add <code>https://github.com/aaravghub/spoolwatch</code>, then install <strong>Spoolwatch</strong>.</li>
       <li>In the add-on's Configuration tab, set <code>printer_prefix</code> to the prefix of your printer's entities. If your camera is <code>camera.p1s_01p00a_camera</code>, the prefix is <code>p1s_01p00a</code>.</li>
       <li>Copy your <code>calib.json</code> (see <a href="#calibrate">Calibrate</a>) to <code>/share/spoolwatch/calib.json</code> with the Samba or SSH add-on.</li>
-      <li>Start the add-on and open its log. It says <code>waiting for a print</code>, then <code>watching '…'</code> once a print starts.</li>
+      <li>Start the add-on and open its log. It says <code>waiting for a print</code>, then <code>watching '&#8230;'</code> once a print starts.</li>
     </ol>
     <p>The add-on fetches the G-code over FTPS, so fill in <code>printer_ip</code> and <code>access_code</code> too. Without them it can't read the G-code; set <code>printer_type</code> to <code>bedslinger</code> to run the classifier alone.</p>
 
@@ -114,10 +121,10 @@ python monitor.py --source direct --ip 192.168.1.50 --code 12345678 \
       <li>Check it. This writes an image with a green grid that must sit on the plate:
 <pre><code>python calibrate.py check shots/z0_00.jpg:0</code></pre></li>
     </ol>
-    <p>The P1 camera has a wide lens. For the best fit, print a 9×6 chessboard, take 10 to 15 snapshots of it at different angles and run <code>python calibrate.py lens shots/board_*.jpg</code> before the bed step. Use <code>--bed a1mini</code> or <code>--bed h2d</code> for those plate sizes.</p>
+    <p>The P1 camera has a wide lens. For the best fit, print a 9&#215;6 chessboard, take 10 to 15 snapshots of it at different angles and run <code>python calibrate.py lens shots/board_*.jpg</code> before the bed step. Use <code>--bed a1mini</code> or <code>--bed h2d</code> for those plate sizes.</p>
 
     <h2 id="options">Options</h2>
-    <table>
+    <div class="table-scroll"><table>
       <thead><tr><th>Add-on option</th><th>Command-line flag</th><th>Default</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>printer_prefix</code></td><td>(entity names)</td><td>p1s</td><td>Prefix of the ha-bambulab entities.</td></tr>
@@ -131,7 +138,7 @@ python monitor.py --source direct --ip 192.168.1.50 --code 12345678 \
         <tr><td><code>min_layer</code></td><td><code>--min-layer</code></td><td>3</td><td>No detached-part check before this layer.</td></tr>
         <tr><td><code>classifier_pauses</code></td><td><code>--classifier-pauses</code></td><td>false</td><td>On CoreXY printers, let the classifier pause too, not just warn.</td></tr>
       </tbody>
-    </table>
+    </table></div>
 
     <h2 id="tuning">Dry run and tuning</h2>
     <p>Leave dry-run on for your first few prints. Each would-be pause saves the camera frame and, for the geometry check, the change and footprint masks in the <code>evidence</code> folder.</p>
@@ -182,7 +189,7 @@ python monitor.py --source direct --ip 192.168.1.50 --code 12345678 \
   <div class="site-foot">
     <span>Open-source print failure detection</span>
     <nav aria-label="Footer"><a href="index.html">Home</a><a href="https://github.com/aaravghub/spoolwatch">GitHub</a><a href="https://aaravgupta.me">Built by Aarav Gupta</a></nav>
-    <span>2026 · MIT licence</span>
+    <span>2026 &#183; MIT licence</span>
   </div>
 </footer>
 <script>
