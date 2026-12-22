@@ -133,7 +133,7 @@ p { margin: 0; }
 .hero-copy p { color: var(--text); font-size: var(--step-1); line-height: 1.35; }
 .hero-copy h1 { font: 700 clamp(1.625rem, 4.2vw, 2.4rem)/1.05 var(--display); letter-spacing: -.02em; margin-bottom: 12px; }
 .hero-actions { position: absolute; z-index: 3; right: var(--margin); bottom: clamp(28px, 6vh, 64px); display: flex; gap: 12px; }
-.hero-cap { position: absolute; z-index: 3; right: var(--margin); top: 84px; padding: 6px 10px; border-radius: 6px; background: rgb(7 11 22 / .55); color: #eef2ff; font-size: .9rem; } /* sits on the page, the render or the footage: one plate reads on all three, in both themes */
+.hero-cap { position: absolute; z-index: 3; right: var(--margin); top: 84px; padding: 6px 10px; border-radius: 6px; background: rgb(7 11 22 / .7); color: #eef2ff; font-size: .9rem; } /* sits on the page, the render or the footage: one plate reads on all three, in both themes */
 .film-scrim { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none;
   background: linear-gradient(to top, rgb(0 0 0 / .86), rgb(0 0 0 / .66) 40%, transparent 72%); } /* taste-skill-ignore: neutral scrim under text on footage; dark enough for white type over a white print */
 .film-lines { position: absolute; z-index: 3; left: var(--margin); bottom: clamp(48px, 9vh, 96px); margin: 0; color: #fff; font: 700 clamp(2.6rem, 7.6vw, 8rem)/.92 var(--display); letter-spacing: -.04em; }
@@ -179,12 +179,12 @@ p { margin: 0; }
 .how-copy { align-self: center; }
 .how h2 { margin-bottom: 28px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.step { padding: 12px 0; color: color-mix(in srgb, var(--text) 50%, transparent); transition: color .35s var(--ease); }
+.step { padding: 12px 0; color: color-mix(in srgb, var(--text) 60%, transparent); /* 60%: 5:1 or more on both grounds at phone size */ transition: color .35s var(--ease); }
 .step h3 { font-size: clamp(1.6rem, 2.7vw, 2.4rem); } /* one subhead size: step titles, the h1, the strike count, Honest limits */
 .step p { max-width: 40ch; margin-top: 10px; color: var(--text); font-size: var(--step-0); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s var(--ease), opacity .35s; }
 .step.on { color: var(--text); }
 .step.on p { max-height: 8em; opacity: 1; }
-.step.done { color: color-mix(in srgb, var(--text) 70%, transparent); }
+.step.done { color: color-mix(in srgb, var(--text) 80%, transparent); }
 .no-js .step p, .no-motion .step p { max-height: none; opacity: 1; }
 /* Revision 4 (ref: interactive-tech-stack-bento): live panels packed edge to edge */
 .bento { height: 100%; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1.35fr 1fr; gap: 14px; min-height: 0; }
@@ -202,6 +202,7 @@ p { margin: 0; }
 .pnl-strike .strikes { order: 1; } .pnl-strike .strike-count { order: 2; }
 .pnl-strike .strike-count { position: static; font: 700 clamp(1.6rem, 2.7vw, 2.4rem)/1 var(--display); letter-spacing: -.03em; }
 .strike-count.paused { color: var(--heat); }
+[data-theme="light"] .strike-count.paused { color: #7c2d12; } /* light --heat is 3:1 on the lit panel; this is 5.5:1 */
 .strikes { display: flex; flex-direction: column-reverse; gap: 4px; min-height: 0; }
 .strikes i { flex: 1 1 0; min-height: 3px; border-radius: 4px; background: color-mix(in srgb, var(--text) 9%, transparent); transition: background .3s var(--ease), translate .3s var(--ease); }
 .layer.on { background: color-mix(in srgb, var(--accent) 72%, transparent); }

@@ -85,9 +85,9 @@ export default function Hero({ onProgress }) {
       const u = clamp01(p / 0.08);
       ui.forEach((el) => { el.style.opacity = 1 - u; el.style.transform = `translateX(${-48 * u}px)`; el.style.visibility = u >= 1 ? 'hidden' : ''; });
       const l = clamp01((p - 0.8) / 0.12);
-      scrim.style.opacity = l;
+      scrim.style.opacity = clamp01(l * 5); // the scrim is in before the white lines reach the print
       lines.forEach((el, i) => {
-        const k = clamp01(l * 1.6 - i * 0.6);
+        const k = clamp01((l - 0.1) * 1.78 - i * 0.6); // same end state, starts once the scrim is half in
         el.style.clipPath = `inset(-10% ${(100 - k * 100).toFixed(1)}% -10% 0)`;
         el.style.transform = `translateX(${(-60 * (1 - k)).toFixed(1)}px)`;
         el.style.visibility = k > 0 ? 'visible' : 'hidden';
