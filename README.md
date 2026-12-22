@@ -11,7 +11,7 @@ Three ways to run it:
 - **Docker** on any always-on machine on your network: `docker compose up -d` after editing `docker-compose.yml`.
 - **Python** straight from `spoolwatch/`: `python monitor.py --source direct --ip ... --code ... --serial ... --calib calib.json --dry-run`.
 
-Full docs: `site/docs.html`. Landing page: `site/index.html`.
+Full docs: `site/docs.html`. Landing page: the React app in `web/`. `cd web && npm run build` builds it into `dist/`, along with the shared images, fonts, docs page and 404 page from `site/`; `npx wrangler deploy` publishes `dist/`.
 
 ## Why it doesn't run on the printer
 - The P1 and X1 series have no open way to run code on the printer: the firmware is signed.
