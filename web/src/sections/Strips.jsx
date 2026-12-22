@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, reduced } from '../lib/motion.js';
-import { passed, caught } from '../data/content.js';
+import { passed, caught, webp } from '../data/content.js';
 
 const Card = ({ t }) => (
   <figure className="strip-card">
-    <img src={t.src} data-inset alt={t.alt} width="960" height="600" loading="lazy" decoding="async" />
+    <img src={webp(t.src)} data-inset alt={t.alt} width="960" height="600" loading="lazy" decoding="async" />
   </figure>
 );
 

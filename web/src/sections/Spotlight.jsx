@@ -78,8 +78,8 @@ export default function Spotlight() {
       </div>
       <figure className={all ? 'see-fig all' : 'see-fig'} data-reveal="up">
         <div className="see-frame">
-        <img src="img/stages/camera.jpg" data-inset alt="A real Bambu chamber frame with two printed parts and two clumps of spaghetti on the bed" width="1280" height="800" />
-        <img className="see-over" src="img/stages/vision.jpg" data-inset alt="" aria-hidden="true" width="1280" height="800" loading="lazy" />
+        <img src="img/stages/camera.webp" data-inset alt="A real Bambu chamber frame with two printed parts and two clumps of spaghetti on the bed" width="1280" height="800" />
+        <img className="see-over" src="img/stages/vision.webp" data-inset alt="" aria-hidden="true" width="1280" height="800" loading="lazy" />
         </div>
         <figcaption>A real Bambu chamber frame, with spaghetti pasted in on both sides.</figcaption>
       </figure>

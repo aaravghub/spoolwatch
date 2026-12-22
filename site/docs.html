@@ -27,7 +27,8 @@
   .doc p, .doc li { max-width: 68ch; }
   .doc p + p { margin-top: var(--s-4); }
   .doc ol, .doc ul { padding-left: 1.3em; display: grid; gap: var(--s-2); }
-  .doc pre { background: var(--stage); color: #f3f2ec; padding: var(--s-4); border-radius: var(--radius); overflow-x: auto; margin: var(--s-4) 0; line-height: 1.55; }
+  .doc pre { background: var(--surface); color: var(--text); padding: 20px 22px; border-radius: 14px; overflow-x: auto; margin: var(--s-4) 0; line-height: 1.6; }
+  @media (max-width: 700px) { .doc pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; } }
   .doc :not(pre) > code { background: var(--surface); padding: 1px 5px; border-radius: 3px; }
   .doc a { color: var(--accent); }
   .doc a:hover { color: var(--accent-hover); }
@@ -53,7 +54,11 @@
     <a href="#install">Install</a>
     <a href="/docs">Docs</a>
     <button type="button" data-theme-toggle aria-label="Switch dark theme"></button>
-    <a class="btn" href="https://github.com/aaravghub/spoolwatch">GitHub</a>
+    <a class="btn gh" href="https://github.com/aaravghub/spoolwatch">GitHub</a>
+    <button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </nav>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="/#how">How it works</a><a href="#install">Install</a><a href="/docs">Docs</a><a href="https://github.com/aaravghub/spoolwatch">GitHub</a>
   </nav>
 </header>
 
@@ -215,10 +220,22 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 e.preventDefault();w.classList.add('out');setTimeout(function(){location.href=u.href;},480);});})();
 </script>
 <script>
-/* The contents list marks the section you are reading. */
-(function(){var l=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));var m={};l.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)m[s.id]=a;});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.classList.remove('on');});m[e.target.id].classList.add('on');}});},{rootMargin:'-20% 0px -70% 0px'});
-Object.keys(m).forEach(function(id){io.observe(document.getElementById(id));});})();
+/* The contents list marks the section you are reading, from your place on the page, so a jump from a
+   link lands on the right entry too (ref: abushaidislam7 flight-path-toc). */
+(function(){var l=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+var s=l.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});var cur=-1;
+function spy(){var y=innerHeight*0.3,k=0;s.forEach(function(h,i){if(h&&h.getBoundingClientRect().top<y)k=i;});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)k=s.length-1;
+if(k!==cur){if(cur>=0)l[cur].classList.remove('on');l[k].classList.add('on');l[k].setAttribute('aria-current','true');if(cur>=0)l[cur].removeAttribute('aria-current');cur=k;}}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();})();
+</script>
+<script>
+/* Phones (ref: manuarora700 resizable-navbar): the links fold into a Menu button and a panel. */
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;
+function set(o){b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';m.hidden=!o;}
+b.addEventListener('click',function(){set(m.hidden);});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});})();
 </script>
 </body>
 </html>

@@ -11,17 +11,18 @@
   .nf { min-height: 100svh; display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-7); align-items: center; padding: 100px var(--margin) var(--s-7); }
   .nf h1 { font-size: var(--step-display); }
   .nf p { margin: var(--s-5) 0 var(--s-6); max-width: 36ch; font-size: var(--step-lead); line-height: 1.4; }
-  .nf figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--stage); }
+  .nf figure { margin: 0; position: relative; border-radius: 16px; overflow: hidden; background: var(--stage); }
   @media (max-width: 860px) { .nf { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wipe enter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
-<header data-nav class="floating"><a class="wordmark" href="/">Spoolwatch</a><nav class="nav-links" aria-label="Main"><a href="/docs">Docs</a><a class="btn" href="/">Home</a></nav></header>
+<header data-nav class="floating"><a class="wordmark" href="/">Spoolwatch</a><nav class="nav-links" aria-label="Main"><a href="/docs">Docs</a><a class="btn" href="/">Home</a><button type="button" class="btn menu-btn" aria-expanded="false" aria-controls="menu">Menu</button></nav>
+<nav class="menu" id="menu" aria-label="Menu" hidden><a href="/">Home</a><a href="/#how">How it works</a><a href="/#install">Install</a><a href="/docs">Docs</a><a href="https://github.com/aaravghub/spoolwatch">GitHub</a></nav></header>
 <main class="nf" id="main">
   <div><h1>Off the footprint</h1><p>This page isn't where the G-code said it would be. Nothing was printed here.</p><a class="btn" href="/">Back to Spoolwatch</a></div>
-  <figure><img src="seq/hero/000.jpg" width="1600" height="981" alt="An empty build plate in a Bambu Lab chamber"><span class="stamp">PAUSED &#183; 404</span></figure>
+  <figure><img src="seq/hero/000.webp" width="1600" height="981" alt="An empty build plate in a Bambu Lab chamber"><span class="stamp">PAUSED &#183; 404</span></figure>
 </main>
 <footer><div class="site-foot"><span>Open-source print failure detection</span><nav aria-label="Footer"><a href="/docs">Docs</a><a href="https://aaravgupta.me">Built by Aarav Gupta</a></nav><span>2026</span></div></footer>
 <script>
@@ -33,6 +34,14 @@ if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey|
 var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 e.preventDefault();w.classList.add('out');setTimeout(function(){location.href=u.href;},480);});})();
+</script>
+<script>
+/* Phones (ref: manuarora700 resizable-navbar): the links fold into a Menu button and a panel. */
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;
+function set(o){b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';m.hidden=!o;}
+b.addEventListener('click',function(){set(m.hidden);});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus();}});})();
 </script>
 </body>
 </html>

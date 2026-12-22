@@ -15,18 +15,25 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
 <link rel="preload" href="/fonts/LeagueSpartan-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="seq/hero/000.jpg" as="image">
+<link rel="preload" href="seq/hero/000.webp" as="image" type="image/webp">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Spoolwatch","applicationCategory":"UtilitiesApplication","operatingSystem":"Home Assistant OS, Linux, Windows, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","description":"Open-source failure detection for Bambu Lab 3D printers. Watches the printer camera, compares it with the G-code and pauses the print.","url":"https://spoolwatch.aaravgupta.me/","author":{"@type":"Organization","name":"Spoolwatch contributors"}}
 </script>
 </head>
 <body>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+/* Arriving from the docs or the 404, the bands that closed over that page stay closed here until the
+   hero's first frame is in, then part bottom-up, as they do on the other pages (ref: hyperiux block-transition). */
+(function(){try{var r=document.referrer&&new URL(document.referrer);if(!r||r.origin!==location.origin||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var w=document.querySelector('.wipe'),t=Date.now();w.classList.add('hold');
+var iv=setInterval(function(){var l=document.querySelector('[data-loader]');if(!l||l.classList.contains('done')||Date.now()-t>4000){clearInterval(iv);w.classList.remove('hold');w.classList.add('enter');}},40);}catch(e){}})();
+</script>
 <div class="loader" data-loader aria-hidden="true"><span class="loader-bar"><i></i></span></div>
 <!-- failsafe: if the app never boots, the loader still leaves after 6 s -->
 <script>setTimeout(function(){var l=document.querySelector('[data-loader]');if(l)l.remove()},6000)</script>
 <div id="root"><!--app--></div>
 <script type="module" src="/src/main.jsx"></script>
-<div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <script>
 /* Page change (ref: hyperiux block-transition): six bands close bottom-up like printed layers, the next page parts them. */
 (function(){var w=document.querySelector('.wipe');

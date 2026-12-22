@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, reduced, clamp01 } from '../lib/motion.js';
-import { steps } from '../data/content.js';
+import { steps, webp } from '../data/content.js';
 import tp from '../data/toolpath.json';
 import field from '../data/field.json';
 
@@ -36,6 +36,7 @@ export default function HowItWorks() {
     const items = [...sec.querySelectorAll('.step')];
     const panels = [...sec.querySelectorAll('[data-panel]')];
     const strikes = [...sec.querySelectorAll('.strike')];
+    const layers = [...sec.querySelectorAll('.layer')];
     const count = sec.querySelector('.strike-count');
     const fail = sec.querySelector('.cam-fail');
     const scoreEl = sec.querySelector('.cam-score');
@@ -71,6 +72,7 @@ export default function HowItWorks() {
       fail.style.opacity = s.toFixed(2);
       scoreEl.textContent = s > 0.5 ? `Flagged ${FAIL.score.toFixed(2)}` : `Score ${CLEAN.score.toFixed(2)}`;
       scoreEl.classList.toggle('hit', s > 0.5);
+      layers.forEach((el, i) => el.classList.toggle('on', i < Math.round(d * layers.length)));
       const n = p < 0.76 ? 0 : p < 0.82 ? 1 : p < 0.88 ? 2 : 3;
       strikes.forEach((el, i) => el.classList.toggle('on', i < n));
       count.textContent = n < 3 ? `${n} of 3 strikes` : 'Print paused';
@@ -100,7 +102,7 @@ export default function HowItWorks() {
         <div className="bento">
           <figure className="pnl pnl-gear" data-panel="0 3">
             <figcaption>This layer, read from the G-code</figcaption>
-            <svg className="tp" viewBox="-20 -120 440 540" role="img" aria-label="One layer of a gear drawn by the nozzle, then a clump of spaghetti, then the nozzle lifting away">
+            <svg className="tp" viewBox="-20 -120 440 540" preserveAspectRatio="xMidYMax meet" role="img" aria-label="One layer of a gear drawn by the nozzle, then a clump of spaghetti, then the nozzle lifting away">
               <g className="tp-gear">
                 <path className="tp-ghost" d={LAYER} />
                 <path className="tp-drawn" d={LAYER} />
@@ -113,13 +115,16 @@ export default function HowItWorks() {
             </svg>
           </figure>
           <figure className="pnl pnl-cam" data-panel="1 2">
-            <img src={CLEAN.src} data-inset alt="A real Bambu chamber frame of a clean layer" width="960" height="600" loading="lazy" />
-            <img className="cam-fail" src={FAIL.src} data-inset alt="" aria-hidden="true" width="960" height="600" loading="lazy" />
+            <img src={webp(CLEAN.src)} data-inset alt="A real Bambu chamber frame of a clean layer" width="960" height="600" loading="lazy" />
+            <img className="cam-fail" src={webp(FAIL.src)} data-inset alt="" aria-hidden="true" width="960" height="600" loading="lazy" />
             <figcaption><span className="cap-t">Chamber camera, this layer</span> <span className="chip cam-score">Score {CLEAN.score.toFixed(2)}</span></figcaption>
           </figure>
           <div className="pnl pnl-strike" data-panel="3">
             <p className="strike-count" aria-live="polite">0 of 3 strikes</p>
-            <div className="strikes" aria-hidden="true"><i className="strike" /><i className="strike" /><i className="strike" /></div>
+            <div className="strikes" aria-hidden="true">
+              {Array.from({ length: 12 }, (_, i) => <i className="layer" key={i} />)}
+              <i className="strike" /><i className="strike" /><i className="strike" />
+            </div>
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@
 [data-nav] { position: fixed; z-index: 50; top: var(--s-3); left: var(--margin); right: var(--margin); display: flex; align-items: center; justify-content: space-between;
   padding: 10px 10px 10px 18px; border-radius: 8px; transition: background-color .3s, padding .3s, left .4s var(--ease-out), right .4s var(--ease-out), transform .35s var(--ease-out); }
 [data-nav].tucked { transform: translateY(-140%); }
-[data-nav].floating { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+[data-nav].floating { background: color-mix(in srgb, var(--bg) 82%, transparent); }
 .wordmark { font: 700 22px/1 var(--font-display); letter-spacing: -.03em; text-decoration: none; transition: color .2s; }
 .wordmark:hover { color: var(--accent); }
 .nav-links { display: flex; align-items: center; gap: var(--s-5); font-size: 15px; }
@@ -276,8 +276,8 @@ details[open] .plus::after { transform: rotate(0); }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(125% 125% at 50% 10%, var(--bg) 40%, rgb(var(--g1) / .8) 100%); } /* taste-skill-ignore: the page background, as on the home page */
 [data-nav] { top: 0; left: 0; right: 0; border-radius: 0; padding: 16px var(--margin); gap: 20px; }
-[data-nav].floating { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.wordmark { position: relative; font-size: 1.4rem; view-transition-name: wordmark; display: inline-flex; align-items: center; min-height: 40px; }
+[data-nav].floating { background: var(--bg); }
+.wordmark { position: relative; font-size: clamp(1.15rem, 1.05rem + .45vw, 1.4rem); /* the home page's --step-1 */ view-transition-name: wordmark; display: inline-flex; align-items: center; min-height: 40px; }
 .nav-links { font-size: clamp(1rem, .96rem + .2vw, 1.125rem); gap: clamp(14px, 2vw, 28px); }
 .nav-links a:not(.btn) { padding-block: 8px; }
 .wordmark:hover { color: inherit; }
@@ -306,7 +306,17 @@ footer a { display: inline-block; padding-block: 6px; }
 .wipe i:nth-child(4) { --n: 4; } .wipe i:nth-child(5) { --n: 5; } .wipe i:nth-child(6) { --n: 6; }
 @keyframes wipe-part { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .wipe { display: none; } }
-@media (max-width: 560px) { .nav-links { gap: 16px; } .nav-links .btn { display: none; } }
+@media (max-width: 560px) { .nav-links { gap: 16px; } }
+/* Revision 6 (ref: manuarora700 resizable-navbar): on a phone the links fold into a Menu button */
+.menu-btn, .menu { display: none; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-10px); } }
+@media (max-width: 640px) {
+  .nav-links > a { display: none; }
+  .nav-links .menu-btn { display: inline-flex; min-width: 84px; }
+  [data-nav] .menu:not([hidden]) { display: grid; position: absolute; top: 100%; left: var(--margin); right: var(--margin); gap: 2px; padding: 8px; border-radius: 16px; background: var(--surface); animation: menu-in .3s var(--ease-out) both; }
+  .menu a { display: flex; align-items: center; min-height: 52px; padding: 0 14px; border-radius: 10px; text-decoration: none; font: 600 1.35rem/1 var(--font-display); letter-spacing: -.02em; transition: background .2s, padding .3s var(--ease-out); }
+  .menu a:hover { background: var(--surface-2); padding-left: 20px; }
+}
 
 .doc p a, .doc li a { padding-block: 3px; }
 .toc a.on { color: var(--text); font-weight: 600; }
@@ -315,10 +325,9 @@ footer a { display: inline-block; padding-block: 6px; }
 .toc a:hover { color: var(--text); }
 body:has(.docs)::before { display: none; }
 .toc a { position: relative; }
-.toc a.on::before { content: ""; position: absolute; left: -14px; top: 50%; width: 4px; height: 1.1em; translate: 0 -50%; border-radius: 3px; background: var(--accent); }
+.toc a.on::after { transform: scaleX(1); }
 @media (max-width: 860px) {
-  .toc { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
-  .toc a.on::before { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 3px; translate: none; }
+  .toc { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); } /* taste-skill-ignore: a mask that fades the scrolling contents strip, not a painted gradient */
 }
 @media (max-width: 700px) {
   .table-scroll thead { display: none; }

@@ -95,3 +95,25 @@ right, black-to-blue glow), the top third of most screens is empty, and body tex
   Take: pages hand over with a crossfade while the wordmark holds still (native cross-document view transition, wordmark as the shared element).
 - https://21st.dev/@hyperiux/components/block-transition
   Take: rows of blocks close over the page and part on the next one; here six blue bands close bottom-up like printed layers.
+
+## Revision 6 - "do everything possible to make sure everything is perfect"
+Jury round 5 left: a generic centred closing call on a glow, an empty band under the helix, thin
+code blocks and a contents list that lost its place on the docs, and a phone nav that hid links.
+- https://21st.dev/@kedhareswer/components/shutter-glyph-footer
+  Take: the name runs edge to edge at the foot of the page and one glyph is a camera that watches.
+  Here the first "o" of the footer wordmark plays the real chamber camera, one print growing layer
+  by layer, answering the hero, where the same "o" held the rendered printer.
+- https://21st.dev/@clevision/components/lens-wordmark
+  Take: the giant footer wordmark sits on the bottom edge of the page (kept whole here, so the "p"
+  keeps its tail), and the letters near the pointer swell, as the hero's letters do.
+- https://21st.dev/@vilqor/components/wordmark-footer
+  Take: a short row of links and credits sits above the big name, so the name is the last thing.
+- https://21st.dev/@manuarora700/components/resizable-navbar
+  Take: on a phone the links fold into a Menu button that opens a panel with every link (How it
+  works, Install, Docs, GitHub); a link, Escape or the button closes it.
+- https://21st.dev/@abushaidislam7/components/flight-path-toc
+  Take: the contents list marks the section you are reading from your place on the page, so a jump
+  from a link lands on the right entry; the entry is marked by weight and an underline, no side bar.
+- https://21st.dev/@manuarora700/components/code-block
+  Take: code sits on its own visible surface with room around it, and wraps on a phone instead of
+  running off the edge.

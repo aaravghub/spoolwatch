@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, reduced, finePointer } from '../lib/motion.js';
 
 // The page background (ref: @ibelick tailwind-css-background-snippet): black falling into a blue
@@ -24,8 +24,20 @@ export function Background() {
   return <div className="bg" ref={ref} aria-hidden="true" />;
 }
 
+const LINKS = [['#how', 'How it works'], ['#install', 'Install'], ['/docs', 'Docs']];
+const GITHUB = 'https://github.com/aaravghub/spoolwatch';
+
 export function Nav() {
   const ref = useRef(null);
+  const btn = useRef(null);
+  // Phones (ref: manuarora700 resizable-navbar): the links fold into a Menu button and a panel.
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const key = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current.focus(); } };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [open]);
   useEffect(() => {
     const nav = ref.current;
     const bar = document.querySelector('[data-progress] i');
@@ -51,15 +63,18 @@ export function Nav() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <div className="progress" data-progress aria-hidden="true"><i /></div>
-      <header className="nav" data-nav ref={ref}>
+      <header className={open ? 'nav open' : 'nav'} data-nav ref={ref}>
         <a className="wordmark" href="/">Spoolwatch</a>
         <nav aria-label="Main">
-          <a href="#how">How it works</a>
-          <a href="#install">Install</a>
-          <a href="/docs">Docs</a>
+          {LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <button className="theme" type="button" data-theme-toggle onClick={toggle} aria-label="Switch between dark and light theme"><span /></button>
-        <a className="btn ghost small" href="https://github.com/aaravghub/spoolwatch" data-magnetic>GitHub</a>
+        <a className="btn ghost small gh" href={GITHUB} data-magnetic>GitHub</a>
+        <button className="btn ghost small menu-btn" type="button" ref={btn} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+        <nav className="menu" id="menu" aria-label="Menu" hidden={!open} onClick={(e) => e.target.closest('a') && setOpen(false)}>
+          {LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+          <a href={GITHUB}>GitHub</a>
+        </nav>
       </header>
     </>
   );

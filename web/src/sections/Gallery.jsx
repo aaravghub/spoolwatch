@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, reduced } from '../lib/motion.js';
-import { helixTiles, stats, THRESHOLD } from '../data/content.js';
+import { helixTiles, stats, THRESHOLD, webp } from '../data/content.js';
 
 const STEP = 30; // degrees between cards round the helix
 
@@ -20,27 +20,49 @@ export default function Gallery() {
     if (innerWidth >= 1100) {
       sec.classList.add('helix-mode');
       const R = () => Math.min(560, innerWidth * 0.36);
+      const PERSP = 1700; // .helix perspective
+      // The spiral lives in the band under the heading and the stats. The front card travels down that
+      // band and no further; cards rising past it fade before they reach the words.
+      let band = 0, amp = 0, cy = 0, ch = 0, cw = 0;
+      const measure = () => {
+        const top = sec.querySelector('.gal-top'), stage = sec.querySelector('.gal-stage');
+        band = top.offsetTop + top.offsetHeight + 48;
+        cw = cards[0].offsetWidth; ch = cards[0].offsetHeight;
+        const sFront = PERSP / (PERSP - R());
+        const free = stage.clientHeight - band - 16;
+        amp = Math.max(0, (free - ch * sFront) / 2) / sFront;
+        cy = band + free / 2;
+        track.style.top = `${cy}px`;
+      };
       const render = (p) => {
         const turn = -p * (cards.length - 1) * STEP;
         const r = R();
+        const k = Math.min(1, innerHeight / 900); // the spiral's rise scales with the screen height
         cards.forEach((el, i) => {
           const a = i * STEP + turn;
-          const y = (i - (cards.length - 1) * p) * 30;
-          const face = Math.cos((a * Math.PI) / 180) * (1 - Math.min(1, Math.max(0, (Math.abs(y) - 150) / 160)));
-          el.style.transform = `translate(-50%, -50%) translateY(${y.toFixed(1)}px) rotateY(${a.toFixed(2)}deg) translateZ(${r.toFixed(0)}px)`;
-          const o = Math.max(0, Math.abs(y) > 310 ? 0 : 0.2 + 0.8 * Math.max(0, face));
+          const rad = (a * Math.PI) / 180;
+          const y = (i - (cards.length - 1) * p) * 30 * k;
+          const T = y + (2 * p - 1) * amp;
+          const face = Math.cos(rad) * (1 - Math.min(1, Math.max(0, (Math.abs(y) - 150 * k) / (160 * k))));
+          el.style.transform = `translate(-50%, -50%) translateY(${T.toFixed(1)}px) rotateY(${a.toFixed(2)}deg) translateZ(${r.toFixed(0)}px)`;
+          // Projected top edge, taken at the card's nearest corner so the estimate errs high.
+          const s = PERSP / (PERSP - (r * Math.cos(rad) + (cw / 2) * Math.abs(Math.sin(rad))));
+          const clear = Math.min(1, Math.max(0, (cy + (T - ch / 2) * s - band + 48) / 48));
+          const o = Math.max(0, Math.abs(y) > 310 * k ? 0 : 0.2 + 0.8 * Math.max(0, face)) * clear;
           el.style.opacity = o.toFixed(2);
           // Only cards facing the reader take the pointer; hidden ones leave the page entirely.
           el.style.visibility = o < 0.02 ? 'hidden' : '';
-          el.style.pointerEvents = face > 0.3 ? '' : 'none';
+          el.style.pointerEvents = face > 0.3 && clear > 0.9 ? '' : 'none';
           el.style.zIndex = String(Math.round(face * 100) + 100);
-          el.tabIndex = face > 0.5 ? 0 : -1;
+          el.tabIndex = face > 0.5 && clear > 0.9 ? 0 : -1;
         });
       };
+      measure();
       render(0);
       const trig = ScrollTrigger.create({
         trigger: sec, start: 'top top', end: '+=240%', pin: true, scrub: true,
         onUpdate: (self) => render(self.progress),
+        onRefresh: (self) => { measure(); render(self.progress); },
       });
       return () => { trig.kill(); sec.classList.remove('helix-mode'); };
     }
@@ -89,7 +111,7 @@ export default function Gallery() {
             const hit = tile.score >= THRESHOLD;
             return (
               <button className="hcard" type="button" key={tile.src} onClick={() => setOpen(i)} aria-label={`${hit ? 'Flagged' : 'Score'} ${tile.score.toFixed(2)}, open frame`}>
-                <img src={tile.src} data-inset alt="" width="960" height="600" loading="lazy" decoding="async" />
+                <img src={webp(tile.src)} data-inset alt="" width="960" height="600" loading="lazy" decoding="async" />
                 <span className={hit ? 'chip hit' : 'chip'}>{hit ? 'Flagged' : 'Score'} {tile.score.toFixed(2)}</span>
               </button>
             );
@@ -99,7 +121,7 @@ export default function Gallery() {
       <dialog className="lightbox" onClose={() => setOpen(null)} onClick={(e) => e.target === e.currentTarget && setOpen(null)}>
         {t && (
           <figure>
-            <img src={t.src} data-inset alt={t.alt} width="960" height="600" />
+            <img src={webp(t.src)} data-inset alt={t.alt} width="960" height="600" />
             <figcaption>
               <span className={t.score >= THRESHOLD ? 'chip hit' : 'chip'}>{t.score >= THRESHOLD ? 'Flagged' : 'Passed'} {t.score.toFixed(2)}</span>
               {t.alt}

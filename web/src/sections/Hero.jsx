@@ -6,7 +6,9 @@ import { HA_LINK } from '../data/content.js';
 const LETTERS = 'Spoolwatch'.split('');
 const PORTAL = 2; // the first "o": the spool
 const FRAMES = 240; // 0-119 the rendered P1S, 120-239 the real chamber timelapse
-const frameSrc = (i) => `seq/hero/${String(i).padStart(3, '0')}.jpg`;
+const frameSrc = (i) => `seq/hero/${String(i).padStart(3, '0')}.webp`;
+// Phones get an 800px set of every second frame (site/seq/hero-s), a fifth of the bytes.
+const phoneSrc = (i) => `seq/hero-s/${String(i).padStart(3, '0')}.webp`;
 
 // Act 1-2. The wordmark is the hero (ref: sticky-portal-reveal). The rendered P1S shows through
 // the counter of the "o"; scrolling dives into it until the chamber fills the screen, the film
@@ -18,7 +20,7 @@ export default function Hero({ onProgress }) {
   useEffect(() => {
     const sec = root.current;
     const word = sec.querySelector('.word');
-    const spans = [...word.children];
+    const spans = [...word.querySelectorAll('span')];
     const po = spans[PORTAL];
     const portal = sec.querySelector('.portal');
     const media = sec.querySelector('.portal-media');
@@ -32,7 +34,7 @@ export default function Hero({ onProgress }) {
     const phone = innerWidth < 768;
 
     const seq = loadSequence({
-      count: FRAMES, step: phone ? 2 : 1, width: phone ? 800 : 1600, path: frameSrc,
+      count: FRAMES, step: phone ? 2 : 1, width: phone ? 800 : 1600, path: phone ? phoneSrc : frameSrc,
       onProgress: (f) => onProgress?.(f),
     });
 
@@ -47,10 +49,12 @@ export default function Hero({ onProgress }) {
     const measure = () => {
       const r = po.getBoundingClientRect();
       const s = sec.querySelector('.hero-stage').getBoundingClientRect();
-      st.c = [r.left - s.left + r.width / 2, r.top - s.top + r.height * 0.63];
-      st.r0 = po.offsetWidth * 0.31; // offsetWidth ignores the zoom transform
+      // The counter of the thin "o", measured in the rendered font: its centre sits 52.2% across and
+      // 53.8% down the letter's box, and it is 73% of the box wide.
+      st.c = [r.left - s.left + r.width * 0.522, r.top - s.top + r.height * 0.538];
+      st.r0 = po.offsetWidth * 0.355; // offsetWidth ignores the zoom transform
       st.sEnd = (Math.hypot(st.W, st.H) / st.r0) * 1.15;
-      word.style.transformOrigin = `${po.offsetLeft + po.offsetWidth / 2}px ${po.offsetTop + po.offsetHeight * 0.63}px`;
+      word.style.transformOrigin = `${po.offsetLeft + po.offsetWidth * 0.522}px ${po.offsetTop + po.offsetHeight * 0.538}px`;
     };
 
     const render = () => {
@@ -72,10 +76,9 @@ export default function Hero({ onProgress }) {
       const cx = c[0] + (W / 2 - c[0]) * t, cy = c[1] + (H / 2 - c[1]) * t;
       media.style.transform = `translate(${(cx - (W * m) / 2).toFixed(1)}px, ${(cy - (H * m) / 2).toFixed(1)}px) scale(${m.toFixed(4)})`;
 
-      const f = Math.round(clamp01(p / 0.86) * (FRAMES - 1));
-      if (f !== st.drawn) {
-        const img = seq.get(f);
-        if (img) { ctx.clearRect(0, 0, canvas.width, canvas.height); drawCover(ctx, img, canvas.width, canvas.height); st.drawn = f; canvas.dataset.ready = '1'; }
+      const k = seq.nearest(Math.round(clamp01(p / 0.86) * (FRAMES - 1)));
+      if (k >= 0 && k !== st.drawn) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height); drawCover(ctx, seq.get(k), canvas.width, canvas.height); st.drawn = k; canvas.dataset.ready = '1';
       }
       cap.textContent = st.drawn < 120 ? 'Rendered P1S' : 'Real Bambu chamber camera';
 
@@ -152,7 +155,7 @@ export default function Hero({ onProgress }) {
           </div>
         </div>
         <p className="word" aria-hidden="true">
-          {LETTERS.map((ch, i) => <span key={i} className={i === PORTAL ? 'spool' : undefined}>{ch}</span>)}
+          {LETTERS.map((ch, i) => [<span key={i} className={i === PORTAL ? 'spool' : undefined}>{ch}</span>, i === 4 && <br key="brk" className="brk" />])}
         </p>
         <div className="hero-copy" data-hero-ui>
           <h1><span className="visually-hidden">Spoolwatch: </span>Catches failed prints on Bambu Lab printers.</h1>

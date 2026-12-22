@@ -24,14 +24,16 @@ export function loadSequence({ count, step = 1, width, path, onProgress }) {
     const worker = async () => { while (k < idx.length) await load(idx[k++]); };
     await Promise.all(Array.from({ length: 6 }, worker));
   })();
-  const get = (i) => {
+  // The nearest frame that has loaded; the caller draws it and labels what it drew.
+  const nearest = (i) => {
     for (let d = 0; d < count; d++) {
-      if (frames[i - d]) return frames[i - d];
-      if (frames[i + d]) return frames[i + d];
+      if (frames[i - d]) return i - d;
+      if (frames[i + d]) return i + d;
     }
-    return null;
+    return -1;
   };
-  return { get, ready };
+  const get = (i) => frames[nearest(i)] ?? null;
+  return { get, nearest, ready };
 }
 
 export function drawCover(ctx, img, W, H) {
