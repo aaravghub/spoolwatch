@@ -6,6 +6,7 @@ site/qa/
 .taste-skill/
 node_modules/
 data/
+!web/src/data/
 *.blend
 *.blend1
 dist/

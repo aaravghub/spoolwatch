@@ -61,7 +61,7 @@ export default function HowItWorks() {
       // Takeoff: the head lifts clear and climbs out of frame.
       const lift = clamp01((p - 0.84) / 0.16);
       const e = lift * lift;
-      ny -= 260 * e; nx += 60 * e;
+      ny -= 480 * e; nx += 60 * e;
       nozzle.setAttribute('transform', `translate(${nx.toFixed(1)} ${ny.toFixed(1)}) scale(${(1 + 0.8 * e).toFixed(3)})`);
       glow.style.opacity = (0.35 + 0.5 * lift).toFixed(2);
       sec.style.setProperty('--strike', s.toFixed(2));
@@ -79,7 +79,7 @@ export default function HowItWorks() {
       count.classList.toggle('paused', n === 3);
     };
 
-    if (reduced()) { render(1); items.forEach((el) => el.classList.add('on')); return; }
+    if (reduced()) { render(1); nozzle.style.display = 'none'; /* it has left the frame */ items.forEach((el) => el.classList.add('on')); return; }
     render(0);
     const trig = ScrollTrigger.create({
       trigger: sec, start: 'top top', end: '+=220%', pin: true, scrub: true,
@@ -100,9 +100,14 @@ export default function HowItWorks() {
           </ol>
         </div>
         <div className="bento">
+          <figure className="pnl pnl-cam" data-panel="1 2">
+            <img src={webp(CLEAN.src)} data-inset alt="A real Bambu chamber frame of a clean layer" width="960" height="600" loading="lazy" />
+            <img className="cam-fail" src={webp(FAIL.src)} data-inset alt="" aria-hidden="true" width="960" height="600" loading="lazy" />
+            <figcaption><span className="cap-t">Chamber camera</span> <span className="chip cam-score">Score {CLEAN.score.toFixed(2)}</span></figcaption>
+          </figure>
           <figure className="pnl pnl-gear" data-panel="0 3">
-            <figcaption>This layer, read from the G-code</figcaption>
-            <svg className="tp" viewBox="-20 -120 440 540" preserveAspectRatio="xMidYMax meet" role="img" aria-label="One layer of a gear drawn by the nozzle, then a clump of spaghetti, then the nozzle lifting away">
+            <figcaption>G-code layer</figcaption>
+            <svg className="tp" viewBox="0 0 400 400" role="img" aria-label="One layer of a gear drawn by the nozzle, then a clump of spaghetti, then the nozzle lifting away">
               <g className="tp-gear">
                 <path className="tp-ghost" d={LAYER} />
                 <path className="tp-drawn" d={LAYER} />
@@ -113,11 +118,6 @@ export default function HowItWorks() {
                 <circle className="tp-tip" r="5" />
               </g>
             </svg>
-          </figure>
-          <figure className="pnl pnl-cam" data-panel="1 2">
-            <img src={webp(CLEAN.src)} data-inset alt="A real Bambu chamber frame of a clean layer" width="960" height="600" loading="lazy" />
-            <img className="cam-fail" src={webp(FAIL.src)} data-inset alt="" aria-hidden="true" width="960" height="600" loading="lazy" />
-            <figcaption><span className="cap-t">Chamber camera, this layer</span> <span className="chip cam-score">Score {CLEAN.score.toFixed(2)}</span></figcaption>
           </figure>
           <div className="pnl pnl-strike" data-panel="3">
             <p className="strike-count" aria-live="polite">0 of 3 strikes</p>

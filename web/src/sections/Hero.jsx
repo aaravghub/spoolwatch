@@ -78,7 +78,9 @@ export default function Hero({ onProgress }) {
 
       const k = seq.nearest(Math.round(clamp01(p / 0.86) * (FRAMES - 1)));
       if (k >= 0 && k !== st.drawn) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height); drawCover(ctx, seq.get(k), canvas.width, canvas.height); st.drawn = k; canvas.dataset.ready = '1';
+        // Phones: a portrait crop blows the camera frame up to a blur, so the camera half pulls back and shows more of it.
+        const zoom = phone ? 1 - 0.4 * clamp01((k - 90) / 30) : 1;
+        ctx.fillRect(0, 0, canvas.width, canvas.height); drawCover(ctx, seq.get(k), canvas.width, canvas.height, zoom); st.drawn = k; canvas.dataset.ready = '1';
       }
       cap.textContent = st.drawn < 120 ? 'Rendered P1S' : 'Real Bambu chamber camera';
 

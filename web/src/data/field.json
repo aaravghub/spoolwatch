@@ -1,0 +1,287 @@
+{
+"threshold": 0.739,
+"tiles": [
+{
+"src": "img/field/paste-00.jpg",
+"kind": "paste",
+"score": 0.97,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-01.jpg",
+"kind": "paste",
+"score": 0.978,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-02.jpg",
+"kind": "paste",
+"score": 0.081,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-03.jpg",
+"kind": "paste",
+"score": 0.947,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-04.jpg",
+"kind": "paste",
+"score": 0.969,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-05.jpg",
+"kind": "paste",
+"score": 0.971,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-06.jpg",
+"kind": "paste",
+"score": 0.992,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-07.jpg",
+"kind": "paste",
+"score": 0.975,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-08.jpg",
+"kind": "paste",
+"score": 0.987,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-09.jpg",
+"kind": "paste",
+"score": 0.958,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-10.jpg",
+"kind": "paste",
+"score": 0.966,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-11.jpg",
+"kind": "paste",
+"score": 0.978,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-12.jpg",
+"kind": "paste",
+"score": 0.976,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-13.jpg",
+"kind": "paste",
+"score": 0.964,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-14.jpg",
+"kind": "paste",
+"score": 0.975,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-15.jpg",
+"kind": "paste",
+"score": 0.981,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-16.jpg",
+"kind": "paste",
+"score": 0.087,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/paste-17.jpg",
+"kind": "paste",
+"score": 0.974,
+"alt": "A Bambu chamber frame with real spaghetti pasted in"
+},
+{
+"src": "img/field/bok-00.jpg",
+"kind": "bok",
+"score": 0.069,
+"alt": "A good print in a Bambu chamber, from the test set"
+},
+{
+"src": "img/field/bok-01.jpg",
+"kind": "bok",
+"score": 0.046,
+"alt": "A good print in a Bambu chamber, from the test set"
+},
+{
+"src": "img/field/bok-02.jpg",
+"kind": "bok",
+"score": 0.06,
+"alt": "A good print in a Bambu chamber, from the test set"
+},
+{
+"src": "img/field/bok-03.jpg",
+"kind": "bok",
+"score": 0.112,
+"alt": "A good print in a Bambu chamber, from the test set"
+},
+{
+"src": "img/field/bok-04.jpg",
+"kind": "bok",
+"score": 0.023,
+"alt": "A good print in a Bambu chamber, from the test set"
+},
+{
+"src": "img/field/bok-05.jpg",
+"kind": "bok",
+"score": 0.051,
+"alt": "A good print in a Bambu chamber, from the test set"
+},
+{
+"src": "img/field/hard-00.jpg",
+"kind": "hard",
+"score": 0.033,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-01.jpg",
+"kind": "hard",
+"score": 0.873,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-02.jpg",
+"kind": "hard",
+"score": 0.716,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-03.jpg",
+"kind": "hard",
+"score": 0.346,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-04.jpg",
+"kind": "hard",
+"score": 0.249,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-05.jpg",
+"kind": "hard",
+"score": 0.856,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-06.jpg",
+"kind": "hard",
+"score": 0.351,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-07.jpg",
+"kind": "hard",
+"score": 0.377,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-08.jpg",
+"kind": "hard",
+"score": 0.196,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-09.jpg",
+"kind": "hard",
+"score": 0.37,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-10.jpg",
+"kind": "hard",
+"score": 0.182,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/hard-11.jpg",
+"kind": "hard",
+"score": 0.138,
+"alt": "A good Bambu print with dark draped shapes"
+},
+{
+"src": "img/field/good-00.jpg",
+"kind": "good",
+"score": 0.038,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-01.jpg",
+"kind": "good",
+"score": 0.05,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-02.jpg",
+"kind": "good",
+"score": 0.281,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-03.jpg",
+"kind": "good",
+"score": 0.069,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-04.jpg",
+"kind": "good",
+"score": 0.077,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-05.jpg",
+"kind": "good",
+"score": 0.157,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-06.jpg",
+"kind": "good",
+"score": 0.151,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-07.jpg",
+"kind": "good",
+"score": 0.191,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-08.jpg",
+"kind": "good",
+"score": 0.627,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-09.jpg",
+"kind": "good",
+"score": 0.516,
+"alt": "A good Bambu print growing on the plate"
+},
+{
+"src": "img/field/good-10.jpg",
+"kind": "good",
+"score": 0.954,
+"alt": "A good Bambu print growing on the plate"
+}
+]
+}

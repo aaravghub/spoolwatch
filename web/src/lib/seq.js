@@ -36,8 +36,8 @@ export function loadSequence({ count, step = 1, width, path, onProgress }) {
   return { get, nearest, ready };
 }
 
-export function drawCover(ctx, img, W, H) {
-  const s = Math.max(W / img.width, H / img.height);
+export function drawCover(ctx, img, W, H, zoom = 1) {
+  const s = Math.max(W / img.width, H / img.height) * zoom;
   const w = img.width * s, h = img.height * s;
   ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
 }

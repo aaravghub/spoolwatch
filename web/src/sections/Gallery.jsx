@@ -5,7 +5,7 @@ import { helixTiles, stats, THRESHOLD, webp } from '../data/content.js';
 const STEP = 30; // degrees between cards round the helix
 
 // Act 6. Desktop (ref: helix-scroll-gallery): a spiral of curved cards that turns as you scroll;
-// cards facing away show their mirrored back. Phone (ref: smear-carousel): a row whose outer cards
+// cards facing away are flipped back, so their labels still read. Phone (ref: smear-carousel): a row whose outer cards
 // stretch into streaks the faster it moves. Reduced motion and no script: a plain grid.
 export default function Gallery() {
   const root = useRef(null);
@@ -44,7 +44,7 @@ export default function Gallery() {
           const y = (i - (cards.length - 1) * p) * 30 * k;
           const T = y + (2 * p - 1) * amp;
           const face = Math.cos(rad) * (1 - Math.min(1, Math.max(0, (Math.abs(y) - 150 * k) / (160 * k))));
-          el.style.transform = `translate(-50%, -50%) translateY(${T.toFixed(1)}px) rotateY(${a.toFixed(2)}deg) translateZ(${r.toFixed(0)}px)`;
+          el.style.transform = `translate(-50%, -50%) translateY(${T.toFixed(1)}px) rotateY(${a.toFixed(2)}deg) translateZ(${r.toFixed(0)}px)${Math.cos(rad) < 0 ? ' scaleX(-1)' : ''}`;
           // Projected top edge, taken at the card's nearest corner so the estimate errs high.
           const s = PERSP / (PERSP - (r * Math.cos(rad) + (cw / 2) * Math.abs(Math.sin(rad))));
           const clear = Math.min(1, Math.max(0, (cy + (T - ch / 2) * s - band + 48) / 48));
@@ -52,9 +52,9 @@ export default function Gallery() {
           el.style.opacity = o.toFixed(2);
           // Only cards facing the reader take the pointer; hidden ones leave the page entirely.
           el.style.visibility = o < 0.02 ? 'hidden' : '';
-          el.style.pointerEvents = face > 0.3 && clear > 0.9 ? '' : 'none';
+          el.style.pointerEvents = face > 0.6 && clear > 0.9 ? '' : 'none';
           el.style.zIndex = String(Math.round(face * 100) + 100);
-          el.tabIndex = face > 0.5 && clear > 0.9 ? 0 : -1;
+          el.tabIndex = face > 0.6 && clear > 0.9 ? 0 : -1;
         });
       };
       measure();
@@ -99,11 +99,11 @@ export default function Gallery() {
         <div className="gal-top">
         <div className="gal-head">
           <h2 id="gal-h" data-reveal="left">What the model flags</h2>
-          <p data-reveal="left">Real Bambu frames with the shipped model's real score. It flags at {THRESHOLD.toFixed(2)}.</p>
+          <p data-reveal="left">Sample Bambu frames with the shipped model's real score; the spaghetti is pasted in. It flags at {THRESHOLD.toFixed(2)}. Across the full held-out test it caught 80%.</p>
         </div>
         <dl className="gal-stats" data-reveal="right">
-          <div><dt>Frames with spaghetti, flagged</dt><dd>{stats.pasteFlagged} of {stats.paste}</dd></div>
-          <div><dt>Good frames, flagged anyway</dt><dd>{stats.goodFlagged} of {stats.good}</dd></div>
+          <div><dt>Sample frames with spaghetti, flagged</dt><dd>{stats.pasteFlagged} of {stats.paste}</dd></div>
+          <div><dt>Sample good frames, flagged anyway</dt><dd>{stats.goodFlagged} of {stats.good}</dd></div>
         </dl>
         </div>
         <div className="helix">

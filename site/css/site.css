@@ -336,3 +336,15 @@ body:has(.docs)::before { display: none; }
   .table-scroll td:nth-child(4) { grid-column: 1 / -1; }
   .table-scroll td:nth-child(3)::before { content: "Default "; color: var(--muted); }
 }
+
+/* Revision 7: the docs and 404 header is the home page's header, measured item by item */
+:root:not([data-theme="dark"]) { --bg: #f4f6fb; --surface: #e4e9f4; --surface-2: #d6deee; --text: #070b16; --muted: #2f3858; --line: #c9d3e6; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.btn { justify-content: center; gap: 10px; font: 600 1rem/1 var(--font-text); }
+.nav-links a:not(.btn) { color: var(--muted); padding: 8px 5px; margin-inline: -5px; }
+.nav-links a:not(.btn):hover { color: var(--text); }
+.nav-links a:not(.btn)::after { top: -6px; bottom: auto; height: 3px; border-radius: 3px; background: var(--accent); transform-origin: 50% 50%; transition: transform .35s var(--ease-out); }
+[data-theme-toggle] { width: 46px; border-radius: 99px; }
+[data-theme="dark"] [data-theme-toggle]::after { transform: translateX(20px); }
+[data-theme-toggle]:hover { background: var(--fill); }
+@media (max-width: 860px) { .toc { -webkit-mask-image: none; mask-image: none; } } /* the strip is sticky now, so it must hide the text under it */
