@@ -1,7 +1,7 @@
 """LAN access to a Bambu P1S: camera (TLS :6000), MQTT (TLS :8883), FTPS (implicit TLS :990).
 Needs LAN Only mode + Developer Mode on the printer (firmware >= 01.08.02 blocks third-party writes otherwise).
 Protocol: github.com/Doridian/OpenBambuAPI, ha-bambulab pybambu."""
-import ftplib, json, socket, ssl, struct, threading, time
+import ftplib, json, os, socket, ssl, struct, threading, time
 import paho.mqtt.client as mqtt
 
 
@@ -62,6 +62,9 @@ class RtspCamera:
             cap.release(); print("[camera] rtsp dropped; reconnecting in 5 s"); time.sleep(5)
 
 
+CARD = ("00M", "00W", "03W", "01P", "01S", "030", "039")  # X1, P1 and A1 name files on their card this way, newer models as ftp
+
+
 class Printer:
     """MQTT status + commands. self.state['print'] holds merged report fields (P1 sends only deltas)."""
 
@@ -93,6 +96,21 @@ class Printer:
     def pause(self):
         self._send({"print": {"sequence_id": "0", "command": "pause", "param": ""}})
 
+    def resume(self): self._send({"print": {"sequence_id": "0", "command": "resume", "param": ""}})
+    def stop(self): self._send({"print": {"sequence_id": "0", "command": "stop", "param": ""}})
+    def gcode(self, *lines): self._send({"print": {"sequence_id": "0", "command": "gcode_line", "param": "\n".join(lines) + "\n"}})
+
+    def start(self, name, plate, slots):
+        """Print /<name>.gcode.3mf from the printer's card. slots: AMS slot per filament in the file, -1 for unused;
+        None prints from the spool holder. Needs Developer Mode on recent firmware."""
+        with self.lock:
+            for k in ("command", "result", "reason"): self.state["print"].pop(k, None)
+        self._send({"print": {"sequence_id": "0", "command": "project_file", "param": f"Metadata/plate_{plate}.gcode",
+                              "url": f"{'file:///sdcard' if self.serial[:3] in CARD else 'ftp://'}/{name}.gcode.3mf", "subtask_name": name, "bed_type": "auto", "timelapse": False,
+                              "bed_leveling": True, "auto_bed_leveling": 1, "flow_cali": True, "extrude_cali_flag": 1,
+                              "vibration_cali": True, "layer_inspect": False, "use_ams": slots is not None, "ams_mapping": slots or [0],
+                              "profile_id": "0", "project_id": "0", "subtask_id": "0", "task_id": "0"}})
+
     def light(self, on=True):  # chamber LED on = stable lighting for the detector
         self._send({"system": {"sequence_id": "0", "command": "ledctrl", "led_node": "chamber_light",
                                "led_mode": "on" if on else "off", "led_on_time": 500, "led_off_time": 500,
@@ -123,12 +141,29 @@ class _ImplicitFTPS(ftplib.FTP_TLS):
         return conn, size
 
 
-def fetch_job_file(ip, access_code, name, dest):
-    """Download <name>.gcode.3mf (or .3mf / .gcode) from the printer's SD card. Returns dest or None."""
+def _ftp(ip, access_code):
     ftp = _ImplicitFTPS()
-    ftp.connect(ip, 990, timeout=20)
+    ftp.connect(ip, 990, timeout=30)
     ftp.login("bblp", access_code)
     ftp.prot_p()
+    return ftp
+
+
+def upload(ip, access_code, path, name):
+    """Put a file on the printer's card and check that all of it arrived."""
+    ftp = _ftp(ip, access_code)
+    try:
+        with open(path, "rb") as f, ftp.transfercmd(f"STOR /{name}") as conn:
+            while chunk := f.read(1 << 16): conn.sendall(chunk)
+        ftp.voidresp(); ftp.voidcmd("TYPE I")
+        if ftp.size(f"/{name}") != os.path.getsize(path): raise OSError("the printer's card did not take the whole file")
+    finally:
+        ftp.close()
+
+
+def fetch_job_file(ip, access_code, name, dest):
+    """Download <name>.gcode.3mf (or .3mf / .gcode) from the printer's SD card. Returns dest or None."""
+    ftp = _ftp(ip, access_code)
     try:
         for folder in ("/", "/cache/", "/model/"):  # shortcut: guessed folders; list the SD card once if none match
             try:

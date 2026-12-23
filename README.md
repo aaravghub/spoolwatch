@@ -8,7 +8,7 @@ Website and docs: https://spoolwatch.aaravgupta.me
 
 Three ways to run it:
 - **Home Assistant add-on**, next to the [ha-bambulab](https://github.com/greghesp/ha-bambulab) integration.
-- **Docker with the dashboard** on any always-on Linux machine on your network: `SPOOLWATCH_HOST=<that machine's address> docker compose up -d`, then open `http://<address>:8778` and type each printer's access code. It finds the printers, starts with every print and shows the cameras and past failures. It has no login, so use a home network or Tailscale address, never a public one. For the G-code check, put `calib.json` in `data/<serial>/` and restart; without it only the classifier runs.
+- **Docker with the dashboard** on any always-on Linux machine on your network: `SPOOLWATCH_HOST=<that machine's address> docker compose up -d`, then open `http://<address>:8778` and type each printer's access code. It finds the printers and starts with every print. From a phone or computer you can watch the cameras, look through past prints and failures, set the sensitivity, calibrate, pause or stop, and slice and print STL, STEP, OBJ and 3MF files or a MakerWorld link. **It has no login:** anyone who can open it can start a print, so use a home network or Tailscale address, never a public one. The image includes Bambu Studio for slicing (x86-64 only, about 2.3 GB on disk).
 - **Python** straight from `spoolwatch/`: `python monitor.py --source direct --ip ... --code ... --serial ... --calib calib.json --dry-run`.
 
 Full docs: `site/docs.html`. Landing page: the React app in `web/`. `cd web && npm run build` builds it into `dist/`, along with the shared images, fonts, docs page and 404 page from `site/`; `npx wrangler deploy` publishes `dist/`.
@@ -40,7 +40,7 @@ Full docs: `site/docs.html`. Landing page: the React app in `web/`. `cd web && n
    - In Developer Tools > States, find your printer's entities.
    - The add-on expects `camera.<prefix>_camera`, `sensor.<prefix>_current_layer`, `sensor.<prefix>_task_name`, `sensor.<prefix>_print_status` and `button.<prefix>_pause_printing`.
    - Set `printer_prefix` to match. These entity names are a best guess and were not checked against a live install.
-3. **Calibrate once, on a PC with a screen.**
+3. **Calibrate once, on a PC with a screen.** (With the Docker dashboard, use Settings > Calibrate on the page instead.)
    - Run `pip install opencv-python numpy paho-mqtt`. The headless OpenCV build has no click window.
    - Steps, from `spoolwatch/`:
      ```
@@ -74,7 +74,7 @@ Full docs: `site/docs.html`. Landing page: the React app in `web/`. `cd web && n
 - a detached part caught
 - the full monitor loop with a fake printer
 
-`python spoolwatch/test_dashboard.py` drives the dashboard over HTTP with a fake printer: setup, a print, a failure, a pause and a restart.
+`python spoolwatch/test_dashboard.py` drives the dashboard over HTTP with a fake printer: setup, a print, a failure, a pause, settings, calibration, upload, slicing, sending a print and a restart. It slices for real where Bambu Studio is installed (the dashboard image) and fakes the slicer elsewhere. `python spoolwatch/test_calibration.py` checks the folded-paper calibration against a simulated wide-angle camera.
 
 ## Limits
 - Fails until checked on your printer:

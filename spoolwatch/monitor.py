@@ -107,6 +107,7 @@ def run(a, src, on=lambda **k: None):
                 det, task, ref_frames, clf_warned = None, None, [], False
                 clf_bad = a.quiet_until = 0
                 time.sleep(a.idle_poll); continue
+            if clf: clf.th = a.model_threshold  # the dashboard changes these while a print runs
             if a.classifier_only:  # bed-slingers (A1, A1 mini): the bed moves in Y, the G-code geometry check cannot apply
                 img = src.frame()
                 if img is not None and src.layer() >= a.min_layer:
@@ -140,6 +141,8 @@ def run(a, src, on=lambda **k: None):
                 time.sleep(a.poll); continue
             if layer < 1:
                 time.sleep(a.poll); continue
+            for k in ("max_blob_px", "min_coverage", "min_layer"): setattr(det, k, getattr(a, k))
+            det.strikes_needed = a.strikes
             pause, info = det.update(img, layer)
             score = None
             if clf:

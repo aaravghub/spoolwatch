@@ -21,6 +21,41 @@ from vision import Calib, fit_projection, bed_homography
 BEDS = {"256": (0, 0, 256, 256), "a1mini": (0, 0, 180, 180), "h2d": (0, 0, 350, 320)}  # X1/P1/P2S/A1 = 256
 
 
+PAPER = {"letter": (215.9, 139.7), "a4": (210.0, 148.5)}  # one sheet folded in half, mm
+
+
+def fit_paper(shots, size, paper):
+    """The dashboard's calibration. The chamber camera cannot see the front of the plate, so the target is a sheet folded
+    in half with its long edge on the plate's back edge and its short edge on the plate's right edge.
+    shots: [(bed height, [back-left, back-right, front-right, front-left] as pixels or None)]. Returns Calib, error in px."""
+    w, d = PAPER[paper]
+    spots = [(256 - w, 256), (256, 256), (256, 256 - d), (256 - w, 256 - d)]
+    pairs = [((x, y, -z), uv) for z, row in shots for (x, y), uv in zip(spots, row) if uv]
+    if len(pairs) < 8 or len({p[0][2] for p in pairs}) < 2: raise ValueError("Mark at least 8 corners, on two or more pictures.")
+    world, image = (np.float32([p[i] for p in pairs]) for i in (0, 1)); best = None
+    for f in (500, 700, 900):
+        K = np.array([[f, 0, size[0] / 2], [0, f, size[1] / 2], [0, 0, 1.0]]) * [[size[0] / 1280], [size[0] / 1280], [1]]
+        K[0, 2], K[1, 2] = size[0] / 2, size[1] / 2
+        try:
+            fit = cv2.calibrateCamera([world], [image], size, K, None, flags=cv2.CALIB_USE_INTRINSIC_GUESS | cv2.CALIB_FIX_PRINCIPAL_POINT
+                                      | cv2.CALIB_FIX_ASPECT_RATIO | cv2.CALIB_ZERO_TANGENT_DIST | cv2.CALIB_FIX_K2 | cv2.CALIB_FIX_K3)
+        except cv2.error:
+            continue
+        if best is None or fit[0] < best[0]: best = fit
+    if best is None or not np.isfinite(best[0]): raise ValueError("Those corners do not fit together. Check their order and try again.")
+    err, K, dist, r, t = best
+    return Calib(K @ np.c_[cv2.Rodrigues(r[0])[0], t[0]], size, K, dist, BEDS["256"]), float(err)
+
+
+def draw_grid(c, img, z):
+    img = c.undistort(img); H = bed_homography(c.P, float(z)); x0, y0, x1, y1 = c.bed
+    for g in range(0, 401, 32):
+        for line in ([(min(g, x1), y0), (min(g, x1), y1)], [(x0, min(g, y1)), (x1, min(g, y1))]):
+            uv = cv2.perspectiveTransform(np.float32([line]), H)[0]
+            cv2.line(img, tuple(map(int, uv[0])), tuple(map(int, uv[1])), (0, 255, 0), 1)
+    return img
+
+
 def cmd_snap(a):
     from bambu import Camera
     os.makedirs(a.out, exist_ok=True)
@@ -100,15 +135,8 @@ def cmd_bed(a):
 
 
 def cmd_check(a):
-    c = Calib.load(a.calib)
     path, z = a.shot.rsplit(":", 1)
-    img = c.undistort(cv2.imread(path))
-    H = bed_homography(c.P, float(z))
-    x0, y0, x1, y1 = c.bed
-    for g in range(0, 401, 32):
-        for line in ([(min(g, x1), y0), (min(g, x1), y1)], [(x0, min(g, y1)), (x1, min(g, y1))]):
-            uv = cv2.perspectiveTransform(np.float32([line]), H)[0]
-            cv2.line(img, tuple(map(int, uv[0])), tuple(map(int, uv[1])), (0, 255, 0), 1)
+    img = draw_grid(Calib.load(a.calib), cv2.imread(path), z)
     out = os.path.splitext(path)[0] + "_check.jpg"
     cv2.imwrite(out, img); print("wrote", out, "- green grid must sit on the plate")
 

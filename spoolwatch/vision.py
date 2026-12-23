@@ -57,13 +57,14 @@ class Calib:
         return cv2.remap(img, *self._maps, cv2.INTER_LINEAR)
 
     def save(self, path):
-        json.dump({"P": self.P.tolist(), "size": self.size, "bed": self.bed,
-                   "K": None if self.K is None else self.K.tolist(),
-                   "dist": None if self.dist is None else self.dist.tolist()}, open(path, "w"), indent=1)
+        with open(path, "w") as f:
+            json.dump({"P": self.P.tolist(), "size": self.size, "bed": self.bed,
+                       "K": None if self.K is None else self.K.tolist(),
+                       "dist": None if self.dist is None else self.dist.tolist()}, f, indent=1)
 
     @classmethod
     def load(cls, path):
-        d = json.load(open(path))
+        with open(path) as f: d = json.load(f)
         return cls(d["P"], d["size"], d.get("K"), d.get("dist"), tuple(d.get("bed", (0, 0, 256, 256))))
 
 # ---------------- G-code ----------------

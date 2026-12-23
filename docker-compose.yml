@@ -2,7 +2,7 @@
 # No login. SPOOLWATCH_HOST is the address it listens on: a home network or Tailscale address, never a public one.
 services:
   spoolwatch:
-    build: .
+    build: {context: ., target: dashboard}
     container_name: spoolwatch
     restart: unless-stopped
     network_mode: host   # needed to find the printers on your network

@@ -34,7 +34,7 @@ export const installs = [
   },
   {
     id: 'docker', name: 'Docker',
-    lead: 'With a dashboard: live cameras, past failures and setup in the browser. For any always-on Linux machine on your network.',
+    lead: 'With a dashboard for your phone: cameras, history, settings, and slicing and printing your files. For any always-on Linux machine on your network.',
     code: 'git clone https://github.com/aaravghub/spoolwatch\ncd spoolwatch\n\n# this machine\'s own address\nSPOOLWATCH_HOST=192.168.1.20 docker compose up -d\n\n# then open http://192.168.1.20:8778',
   },
   {

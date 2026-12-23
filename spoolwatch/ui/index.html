@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spoolwatch</title><link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><title>Spoolwatch</title><link rel="icon" href="/favicon.svg">
 <style>
 @font-face { font-family: Spartan; src: url(/LeagueSpartan-700.woff2) format("woff2"); font-weight: 700; }
 @font-face { font-family: Figtree; src: url(/Figtree-400.woff2) format("woff2"); font-weight: 400; }
@@ -23,9 +23,57 @@ button:disabled { opacity: .6; cursor: wait; }
 button.plain { background: none; padding: 0 4px; font-weight: 400; color: var(--muted); }
 button.plain:hover { color: var(--text); text-decoration: underline; }
 header, main { max-width: 1680px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 36px); }
+nav { display: flex; gap: 4px; }
+nav button { background: none; color: var(--muted); padding: 0 18px; }
+nav button:hover { background: var(--surface); color: var(--text); }
+nav button[aria-current=page] { background: var(--surface-2); color: var(--text); }
+.tab { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr); }
+.panel { background: var(--surface); border-radius: 16px; padding: clamp(18px, 2.4vw, 32px); display: grid; gap: 20px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+.panel h3, .sets h3 { font-size: 22px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; align-items: start; }
+input[type=text], input[type=email], input[type=number], input[type=url], select { width: 100%; font: 400 16px Figtree, system-ui, sans-serif; color: var(--text); background: #050912; border: 1px solid #5468a3; border-radius: 10px; min-height: 48px; padding: 0 14px; }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+input[type=checkbox].box { width: 24px; height: 24px; accent-color: var(--accent); flex: none; margin: 0; }
+label.field { display: grid; gap: 6px; font-weight: 600; align-content: start; }
+label.field small, .hint { font-weight: 400; font-size: 14px; color: var(--muted); }
+label.check { display: flex; gap: 12px; align-items: center; min-height: 48px; font-weight: 600; cursor: pointer; }
+.inline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.pick legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.pick label { cursor: pointer; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pick label > span { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border-radius: 12px; background: var(--surface-2); }
+.pick label:hover span { background: #22325c; }
+.pick input:checked + span { background: var(--fill); color: #fff; }
+.pick input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+#job { scroll-margin-top: 16px; }
+.dot { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .5); }
+.drop { position: relative; min-height: 148px; border-radius: 14px; background: var(--surface-2); display: grid; place-content: center; justify-items: center; text-align: center; gap: 6px; padding: 20px; cursor: pointer; transition: background .2s; }
+.drop:hover, .drop.over { background: #22325c; }
+.drop strong { font-size: 20px; }
+.drop input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.drop:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+progress { width: 100%; height: 8px; accent-color: var(--accent); }
+.list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.line { width: 100%; display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 16px; align-items: center; text-align: left; border-radius: 14px; padding: 8px; background: none; min-height: 66px; line-height: 1.35; }
+.line:hover { background: var(--surface-2); }
+.line img, .line .no { width: 88px; height: 56px; border-radius: 8px; object-fit: cover; background: #050912; }
+.line b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line small { color: var(--muted); font-weight: 400; font-size: 14px; display: block; }
+.shot { width: 100%; border-radius: 12px; background: #050912; aspect-ratio: 4 / 3; object-fit: contain; }
+.shot.cam { aspect-ratio: 16 / 9; object-fit: cover; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
+.facts div { display: flex; flex-direction: column-reverse; }
+.facts dt { color: var(--muted); font-size: 14px; } .facts dd { margin: 0; font-size: 22px; font-weight: 600; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.steps { display: grid; gap: 24px; }
+.mark { position: relative; touch-action: manipulation; cursor: crosshair; border-radius: 12px; overflow: hidden; }
+.mark img { width: 100%; } .mark i { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid #000; box-shadow: 0 0 0 2px var(--heat); pointer-events: none; }
+.mark i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: var(--heat); }
 header { display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
 header h1 { font-size: 28px; }
-main { display: grid; gap: 64px; padding-bottom: 64px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-bottom: 64px; }
 h2 { font-size: 32px; margin-bottom: 20px; }
 .note { color: var(--muted); max-width: 62ch; }
 .bad { color: var(--heat); }
@@ -70,6 +118,11 @@ dialog::backdrop { background: rgb(0 0 0 / .8); }
 dialog img { width: 100%; max-height: 74vh; object-fit: contain; background: #000; }
 dialog div { display: flex; justify-content: space-between; gap: 20px; padding: 20px; align-items: center; }
 @media (max-width: 640px) {
+  header h1 { font-size: 24px; } header { min-height: 64px; }
+  nav { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; background: var(--surface); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+  nav button { flex: 1; padding: 0; min-height: 48px; border-radius: 12px; }
+  body { padding-bottom: 72px; }
+  .line { grid-template-columns: 72px minmax(0, 1fr); } .line img, .line .no { width: 72px; } .line .side { grid-column: 2; }
   .body { padding: 18px; } main { gap: 48px; }
   .found form { grid-template-columns: 1fr auto; } .found form > div { grid-column: 1 / -1; }
 }
@@ -77,7 +130,7 @@ dialog div { display: flex; justify-content: space-between; gap: 20px; padding: 
 </style>
 </head>
 <body>
-<header><h1>Spoolwatch</h1><button id="open-setup" hidden>Add a printer</button></header>
+<header><h1>Spoolwatch</h1><nav id="nav" aria-label="Main" hidden><button data-tab="watch">Printers</button><button data-tab="print">Print</button><button data-tab="past">History</button><button data-tab="sets">Settings</button></nav></header>
 <main>
   <p id="down" class="bad big" role="alert" hidden>Lost contact with Spoolwatch. This page is showing old information.</p>
   <section id="setup" class="setup" aria-labelledby="setup-h" hidden>
@@ -86,24 +139,41 @@ dialog div { display: flex; justify-content: space-between; gap: 20px; padding: 
     <div id="found" class="found"></div>
     <div class="row"><button id="rescan">Search again</button><button id="manual">Enter an address</button><button id="close-setup" class="plain">Close</button></div>
   </section>
-  <section id="printers" class="printers" aria-label="Printers"></section>
-  <section id="history" aria-labelledby="ev-h" hidden>
+  <div class="tab" id="watch"><section id="printers" class="printers" aria-label="Printers"></section></div>
+  <div class="tab" id="print" hidden>
+    <section aria-labelledby="new-h"><h2 id="new-h">Print something</h2>
+      <div class="two">
+        <div class="panel"><h3>From your phone or computer</h3>
+          <label class="drop" id="drop"><strong>Choose a file</strong><span class="hint">STL, STEP, OBJ or 3MF</span><input type="file" id="file" accept=".stl,.step,.stp,.obj,.3mf,model/stl,model/step,model/3mf,application/octet-stream"></label>
+          <progress id="up" max="1" value="0" hidden aria-label="Upload"></progress><p id="up-err" class="bad" role="alert" hidden></p></div>
+        <div class="panel" id="mw"><h3>From MakerWorld</h3>
+          <form id="link" class="inline"><input type="text" name="link" placeholder="Paste a model link" aria-label="MakerWorld link" autocomplete="off" required><button class="main">Find</button></form>
+          <p id="mw-err" class="bad" role="alert" hidden></p><div id="mw-out" hidden></div></div>
+      </div></section>
+    <section id="job" aria-labelledby="job-h" hidden></section>
+    <section id="shelf-s" aria-labelledby="sh-h" hidden><h2 id="sh-h">Your files</h2><ul class="list" id="shelf"></ul></section>
+  </div>
+  <div class="tab" id="past" hidden>
+  <section id="history" aria-labelledby="ev-h">
     <h2 id="ev-h">Failures seen</h2>
     <p id="none" class="note">Nothing yet. When a print goes wrong, the picture lands here.</p>
     <div id="events" class="events"></div>
   </section>
+  <section aria-labelledby="pr-h"><h2 id="pr-h">Past prints</h2><p id="no-prints" class="note">Prints appear here from now on, each with its last picture and its scores.</p><ul class="list" id="prints"></ul></section>
+  </div>
+  <div class="tab" id="sets" hidden></div>
 </main>
-<dialog id="big"><img alt=""><div><p></p><button autofocus>Close</button></div></dialog>
+<dialog id="big"><img alt=""><svg class="strip" hidden></svg><div><p></p><button autofocus>Close</button></div></dialog>
 <script>
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const get = async (u) => { const r = await fetch(u); if (!r.ok) throw Error(r.status); return r.json(); };
-const post = async (u, b) => { const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); const j = await r.json(); if (!r.ok) throw Error(j.error); };
+const post = async (u, b = {}) => { const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); const j = await r.json(); if (!r.ok) throw Object.assign(Error(j.error), { signIn: j.sign_in }); return j; };
 const pct = (x) => Math.round(x * 100) + '%';
 const reason = (e) => e.reasons.join(', ').replace(/classifier: /g, '').replace(/^./, (c) => c.toUpperCase());
 const when = (t) => new Date(t * 1000).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 const names = {}, cards = {};
-let known = '', first = true;
+let known = '', first = true, printers = [], tab = 'watch';
 
 function status(p) {
   if (!p.online) return ['Can\'t reach the printer. Watching resumes when it is back.', true];
@@ -132,11 +202,14 @@ function card(p) {
   c.innerHTML = `<div class="view"><span></span><img alt="" hidden></div><div class="body">
     <div class="top"><h2></h2><span class="layer"></span></div><div><p class="big" role="status"></p><p class="job"></p></div>
     <div class="chart"><svg class="strip" role="img"></svg><div class="key"><span class="now"></span><span class="line"></span></div></div>
-    <div class="foot"><label class="switch"><input type="checkbox" role="switch"><span>Pause the print on a failure<small></small></span></label><button class="plain">Remove</button></div></div>`;
+    <div class="acts"><button data-do="pause">Pause</button><button data-do="resume">Resume</button><button data-do="stop">Stop print</button><button data-do="light"></button><span class="hint temps"></span></div>
+    <div class="foot"><label class="switch"><input type="checkbox" role="switch"><span>Pause the print on a failure<small></small></span></label></div></div>`;
+  c.querySelectorAll('[data-do]').forEach((b) => { b.onclick = async () => {
+    const what = b.dataset.do; if (what === 'stop' && !confirm(`Stop this print on the ${names[p.serial]}? It can't be continued afterwards.`)) return;
+    b.disabled = true; try { await post('/api/control', { serial: p.serial, do: what === 'light' ? (c.light ? 'light_off' : 'light_on') : what }); } catch (x) { alert(x.message); } setTimeout(() => { b.disabled = false; tick(); }, 1500); }; });
   $('input', c).onchange = async (e) => { const t = e.target; try { await post('/api/pausing', { serial: p.serial, on: t.checked }); } catch { t.checked = !t.checked; } tick(); };
-  $('button', c).onclick = async () => { if (confirm(`Stop watching the ${p.model}? You can add it again with its access code.`)) { await post('/api/remove', { serial: p.serial }); tick(); } };
   const img = $('img', c), v = $('.view span', c);
-  const load = () => { if (!c.isConnected) return; if (document.hidden) return setTimeout(load, 1000); img.src = `/api/frame/${p.serial}?${Date.now()}`; };
+  const load = () => { if (!c.isConnected) return; if (document.hidden || $('#watch').hidden) return setTimeout(load, 1000); img.src = `/api/frame/${p.serial}?${Date.now()}`; };
   img.onload = () => { img.hidden = false; setTimeout(load, 1000); };
   img.onerror = () => { img.hidden = true; v.textContent = c.online ? 'Opening the camera' : 'No camera picture'; setTimeout(load, 2000); };
   setTimeout(load);
@@ -152,6 +225,9 @@ function update(c, p) {
   const big = $('.big', c); if (big.textContent !== text) big.textContent = text; big.classList.toggle('bad', warn);
   const left = p.minutes >= 60 ? `${Math.floor(p.minutes / 60)} h ${p.minutes % 60} min left` : `${p.minutes} min left`;
   $('.job', c).textContent = printing ? [p.task, p.minutes ? left : ''].filter(Boolean).join(', ') : '';
+  c.light = p.light; const show = { pause: p.online && ['RUNNING', 'PREPARE'].includes(p.state), resume: p.online && p.state === 'PAUSE', stop: printing, light: p.online };
+  c.querySelectorAll('[data-do]').forEach((b) => { b.hidden = !show[b.dataset.do]; }); $('[data-do=light]', c).textContent = p.light ? 'Light off' : 'Light on';
+  $('.temps', c).textContent = p.online && p.nozzle != null ? `Nozzle ${Math.round(p.nozzle)}°, plate ${Math.round(p.bed)}°` : '';
   const ls = Object.keys(p.scores); $('.chart', c).hidden = !ls.length;
   if (ls.length) {
     draw($('.strip', c), p); const now = p.scores[Math.max(...ls)];
@@ -167,7 +243,8 @@ function render(s) {
   s.printers.forEach((p) => { names[p.serial] = count[p.model] > 1 ? `${p.model} ${p.serial.slice(-4)}` : p.model; });
   for (const id in cards) if (!s.printers.some((p) => p.serial === id)) { cards[id].remove(); delete cards[id]; }
   for (const p of s.printers) { if (!cards[p.serial]) $('#printers').append(cards[p.serial] = card(p)); update(cards[p.serial], p); }
-  $('#open-setup').hidden = !s.printers.length; $('#close-setup').hidden = !s.printers.length; $('#history').hidden = !s.printers.length;
+  printers = s.printers; $('#nav').hidden = !s.printers.length; $('#close-setup').hidden = !s.printers.length;
+  if (!s.printers.length && tab !== 'watch') go('watch'); if (tab === 'sets') settings(); if (tab === 'print') jobTick();
   if (first) { first = false; if (!s.printers.length) setup(); }
   const alerts = s.printers.filter((p) => p.alert).length; document.title = alerts ? `(${alerts}) Check your print | Spoolwatch` : 'Spoolwatch';
   $('#none').hidden = s.events.length > 0;
@@ -176,7 +253,7 @@ function render(s) {
     const src = `/api/event/${e.serial}/${e.id}.jpg`, line = `${names[e.serial]}, layer ${e.layer}, ${when(e.at)}`;
     const b = el('button', { type: 'button' }, el('img', { src, alt: '', loading: 'lazy' }), el('strong', { textContent: reason(e) }),
       el('small', { textContent: line }), el('small', { textContent: `${e.paused ? 'Print paused' : 'Not paused'}${e.task ? ', ' + e.task : ''}` }));
-    b.onclick = () => { $('#big img').src = src; $('#big img').alt = reason(e); $('#big p').textContent = `${reason(e)}. ${line}. ${e.task || ''}`; $('#big').showModal(); };
+    b.onclick = () => { $('#big img').src = src; $('#big img').hidden = false; $('#big svg').toggleAttribute('hidden', true); $('#big img').alt = reason(e); $('#big p').textContent = `${reason(e)}. ${line}. ${e.task || ''}`; $('#big').showModal(); };
     return b;
   }));
 }
@@ -203,12 +280,242 @@ async function setup() {
   catch { box.replaceChildren(el('p', { className: 'bad', textContent: 'The search failed. Try again.' })); }
   $('#rescan').disabled = false;
 }
-$('#open-setup').onclick = setup; $('#rescan').onclick = setup; $('#close-setup').onclick = () => { $('#setup').hidden = true; };
+$('#rescan').onclick = setup; $('#close-setup').onclick = () => { $('#setup').hidden = true; };
 $('#manual').onclick = () => { const f = form(); $('#found').append(f); $('input', f).focus(); };
+
+const dur = (m) => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+const say = (n, t) => { n.textContent = t || ''; n.hidden = !t; };
+
+// ---- tabs ----
+function go(t) {
+  tab = t; for (const n of ['watch', 'print', 'past', 'sets']) $('#' + n).hidden = n !== t;
+  document.querySelectorAll('#nav button').forEach((b) => b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
+  scrollTo(0, 0); if (t === 'past') past(); if (t === 'print') shelf(); if (t === 'sets') settings();
+}
+document.querySelectorAll('#nav button').forEach((b) => { b.onclick = () => go(b.dataset.tab); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== tab && ['watch', 'print', 'past', 'sets'].includes(h)) go(h); });
+
+// ---- print: a file, how to slice it, what came out ----
+let files = [], signedIn = false, job = null, jobKey = '';
+async function shelf() {
+  let r; try { r = await get('/api/files'); } catch { return; }
+  files = r.files; signedIn = r.signed_in; $('#shelf-s').hidden = !files.length;
+  $('#shelf').replaceChildren(...files.map((f) => {
+    const pic = f.ready ? `/api/file/${f.id}.jpg?${f.ready.at}` : f.cover;
+    const b = el('button', { className: 'line', type: 'button', onclick: () => open(f.id) }, pic ? el('img', { src: pic, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : el('span', { className: 'no' }),
+      el('span', {}, el('b', { textContent: f.name }), el('small', { textContent: [f.ext.slice(1).toUpperCase(), when(f.at), f.printed ? 'printed ' + when(f.printed) : ''].filter(Boolean).join(', ') })),
+      el('span', { className: 'hint side', textContent: f.status === 'slicing' ? 'Slicing' : f.status === 'sending' ? 'Sending' : f.ready ? 'Ready to print' : 'Choose settings' }));
+    return el('li', {}, b);
+  }));
+}
+function open(id) { job = id; jobKey = ''; jobTick(true).then(() => $('#job').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); }
+const picker = (name, legend, items, chosen) => {
+  const f = el('fieldset', { className: 'pick' }, el('legend', { textContent: legend }));
+  items.forEach((i) => { const inp = el('input', { type: 'radio', name, value: i.value, checked: String(i.value) === String(chosen) }), sp = el('span', {}); if (i.colour) sp.append(Object.assign(el('span', { className: 'dot' }), { style: `background:${i.colour}` })); sp.append(i.text); f.append(el('label', {}, inp, sp)); });
+  return f;
+};
+const spool = (s) => ({ value: s.slot, colour: s.colour, text: s.slot === 254 ? `${s.type}, spool holder` : s.slot >= 128 ? `${s.type}, AMS HT ${s.slot - 127}` : `${s.type}, AMS slot ${s.slot % 4 + 1}${s.slot > 3 ? ' of AMS ' + (Math.floor(s.slot / 4) + 1) : ''}` });
+const field = (label, input, small) => el('label', { className: 'field' }, label, input, ...(small ? [el('small', { textContent: small })] : []));
+const select = (name, items, chosen) => { const s = el('select', { name }); items.forEach(([v, t]) => s.append(el('option', { value: v, textContent: t, selected: String(v) === String(chosen) }))); return s; };
+
+async function jobTick(force) {
+  if (!job) return; const f = (await get('/api/files').catch(() => ({ files }))).files.find((x) => x.id === job);
+  if (!f) { job = null; $('#job').hidden = true; return shelf(); }
+  const p = f.ready && printers.find((x) => x.serial === f.ready.serial);
+  const key = [f.id, f.status, f.error, f.ready && f.ready.at, f.printed, p && [p.state, p.online, p.busy]].join(); if (key === jobKey && !force) return;
+  jobKey = key; const box = $('#job'); box.hidden = false; shelf();
+  const head = el('div', { className: 'top' }, el('h2', { id: 'job-h', textContent: f.name }), el('button', { className: 'plain', textContent: 'Delete file', onclick: async () => { if (confirm(`Delete ${f.name} from Spoolwatch?`)) { try { await post('/api/delete', { id: f.id }); } catch (x) { return alert(x.message); } jobTick(true); } } }));
+  head.style.marginBottom = '20px';
+  const err = el('p', { className: 'bad', textContent: f.error, hidden: !f.error }); err.setAttribute('role', 'alert');
+  if (f.status === 'slicing' || f.status === 'sending') {
+    return box.replaceChildren(head, el('div', { className: 'panel' }, el('p', { className: 'big', role: 'status', textContent: f.status === 'slicing' ? 'Slicing. Large models take a few minutes.' : 'Sending it to the printer and waiting for it to start.' }), el('progress', {})));
+  }
+  const form = await sliceForm(f), out = [head, err];
+  if (f.ready) out.push(el('div', { className: 'two' }, sliced(f, p), form)); else out.push(form);
+  err.style.marginBottom = f.error ? '20px' : ''; box.replaceChildren(...out);
+}
+
+const choices = {};
+async function sliceForm(f) {
+  const was = f.picked || {}, box = el('form', { className: 'panel' }), rest = el('div', { className: 'steps' });
+  const start = printers.some((p) => p.serial === was.serial) ? was.serial : (printers.find((p) => p.model === f.info.printer) || printers[0]).serial;
+  const who = picker('serial', 'Printer', printers.map((p) => ({ value: p.serial, text: names[p.serial] })), start);
+  const err = el('p', { className: 'bad', hidden: true }); err.setAttribute('role', 'alert');
+  const btn = el('button', { className: f.ready ? '' : 'main', textContent: f.info.kind === 'sliced' ? 'Check the file' : f.ready ? 'Slice again' : 'Slice' });
+  const fill = async () => {
+    const p = printers.find((x) => x.serial === new FormData(box).get('serial')) || printers.find((x) => x.serial === start), key = p.serial + p.size, same = was.serial === p.serial;
+    rest.replaceChildren(); let c;
+    try { c = choices[key] = choices[key] || await get('/api/choices/' + p.serial); } catch { return say(err, 'The settings for this printer could not be loaded.'); }
+    const kids = [], spools = p.spools, fil = f.info.filaments.length ? f.info.filaments : [{ used: true }];
+    if (!spools.length) kids.push(el('p', { className: 'bad', textContent: 'This printer reports no filament. Load one, or set its type on the printer.' }));
+    fil.forEach((x, i) => { if (!x.used || !spools.length) return;
+      const near = spools.reduce((a, b) => far(x, b) < far(x, a) ? b : a, spools[0]), old = same && was.spools && spools.some((s) => s.slot === was.spools[i]) ? was.spools[i] : x.type ? near.slot : spools[0].slot;
+      kids.push(picker('spool' + i, fil.filter((y) => y.used).length > 1 ? `Filament for colour ${i + 1} (${x.type} in the design)` : 'Filament', spools.map(spool), old)); });
+    const g = el('div', { className: 'fields' });
+    if (f.info.plates.length > 1) g.append(field('Plate in the file', select('plate', f.info.plates.map((n) => [n, `Plate ${n}`]), was.plate || f.info.plates[0])));
+    if (f.info.kind !== 'sliced') {
+      const own = f.info.kind === 'project', def = (c.qualities.find((q) => q.default) || {}).id;
+      g.append(field('Quality', select('quality', [...(own ? [['', 'As designed']] : []), ...c.qualities.map((q) => [q.id, q.name])], same && was.quality != null ? was.quality : own ? '' : def)));
+      g.append(field('Infill', select('infill', [['', own ? 'As designed' : 'Normal'], ...[5, 10, 15, 25, 40, 60, 100].map((n) => [n, n + '%'])], was.infill ?? '')));
+      g.append(field('Supports', select('supports', [...(own ? [['', 'As designed']] : []), ['1', 'Where needed'], ['0', 'None']], was.supports === true ? '1' : was.supports === false ? '0' : own ? '' : '1')));
+      g.append(field('Plate on the printer', select('bed', c.beds.map((b) => [b, b.replace(' Plate', '')]), was.bed || localStorage.getItem('bed' + p.serial) || c.beds[0])));
+      if (!own) { g.append(field('Size in %', el('input', { type: 'number', name: 'scale', min: 1, max: 1000, step: 'any', value: was.scale || 100, inputMode: 'decimal' })));
+        kids.push(g, el('label', { className: 'check' }, el('input', { type: 'checkbox', className: 'box', name: 'turn', checked: was.turn ?? true }), 'Turn it so it prints best')); } else kids.push(g);
+      if (!c.slicer) kids.push(el('p', { className: 'bad', textContent: 'This install has no slicer.' }));
+    } else kids.push(...(g.children.length ? [g] : []), el('p', { className: 'hint', textContent: `Already sliced for ${f.info.printer}. Its settings can't be changed here.` }));
+    rest.replaceChildren(...kids);
+  };
+  who.onchange = fill; box.append(...(f.ready ? [el('h3', { textContent: 'Change something' })] : []), who, rest, err, btn); await fill();
+  box.onsubmit = async (e) => {
+    e.preventDefault(); const d = new FormData(box), n = Math.max(1, f.info.filaments.length), p = printers.find((x) => x.serial === d.get('serial'));
+    const spools = Array.from({ length: n }, (_, i) => d.get('spool' + i)), any = spools.find((s) => s != null);
+    if (any == null) return say(err, 'Load a filament first.');
+    if (d.get('bed')) localStorage.setItem('bed' + p.serial, d.get('bed'));
+    btn.disabled = true; say(err);
+    try { await post('/api/slice', { id: f.id, serial: p.serial, spools: spools.map((s) => Number(s ?? any)), plate: Number(d.get('plate') || f.info.plates[0]), quality: d.get('quality') || '', infill: d.get('infill') || '', supports: d.get('supports') ? d.get('supports') === '1' : null, bed: d.get('bed') || '', scale: Number(d.get('scale') || 100), turn: d.get('turn') === 'on' }); jobTick(true); }
+    catch (x) { say(err, x.message); btn.disabled = false; }
+  };
+  return box;
+}
+const rgb = (h) => [1, 3, 5].map((i) => parseInt((h || '#808080').slice(i, i + 2), 16));
+const far = (want, s) => (want.type && want.type !== s.type ? 1000 : 0) + Math.hypot(...rgb(want.colour).map((v, i) => v - rgb(s.colour)[i]));
+
+function sliced(f, p) {
+  const r = f.ready, busy = p && ['RUNNING', 'PREPARE', 'PAUSE'].includes(p.state), name = p ? names[p.serial] : 'that printer';
+  const fact = (k, v) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }));
+  const box = el('div', { className: 'panel' }, el('img', { className: 'shot', src: `/api/file/${f.id}.jpg?${r.at}`, alt: `${f.name} as it will be printed` }),
+    el('dl', { className: 'facts' }, fact('Time', dur(r.minutes)), fact('Filament', `${r.grams} g`), fact('Layers', r.layers), fact('Supports', r.supports ? 'Yes' : 'No')));
+  if (!p) box.append(el('p', { className: 'bad', textContent: 'It was sliced for a printer that has been removed. Slice it again.' }));
+  else if (!p.online) box.append(el('p', { className: 'bad', textContent: `The ${name} is not reachable.` }));
+  else if (busy) box.append(el('p', { className: 'big', textContent: f.printed ? `Printing on the ${name}.` : `The ${name} is busy. You can send this when it is done.` }));
+  else {
+    const cam = el('img', { className: 'shot cam', alt: `Live camera, ${name}` }), ok = el('input', { type: 'checkbox', className: 'box' });
+    const load = () => { if (cam.isConnected) cam.src = `/api/frame/${p.serial}?${Date.now()}`; }; cam.onload = () => setTimeout(load, 1500); cam.onerror = () => setTimeout(load, 2000); setTimeout(load, 100);
+    const err = el('p', { className: 'bad', hidden: true }); err.setAttribute('role', 'alert');
+    const b = el('button', { className: 'main', textContent: `Print on the ${name}`, disabled: true }); ok.onchange = () => { b.disabled = !ok.checked; };
+    b.onclick = async () => { b.disabled = true; try { await post('/api/print', { id: f.id, serial: p.serial, clear: ok.checked }); jobTick(true); } catch (x) { say(err, x.message); b.disabled = false; } };
+    box.append(cam, el('label', { className: 'check' }, ok, `The plate is empty and it is the ${r.bed ? r.bed.replace(' Plate', '') : 'right'} one`), err, b);
+  }
+  return box;
+}
+
+function upload(file) {
+  if (!file) return; const bar = $('#up'), x = new XMLHttpRequest(); say($('#up-err')); bar.hidden = false; bar.value = 0;
+  x.open('POST', '/api/upload?name=' + encodeURIComponent(file.name)); x.setRequestHeader('Content-Type', 'application/octet-stream');
+  x.upload.onprogress = (e) => { bar.value = e.loaded / e.total; };
+  x.onerror = () => { bar.hidden = true; say($('#up-err'), 'The upload stopped. Try again.'); };
+  x.onload = () => { bar.hidden = true; let j = {}; try { j = JSON.parse(x.responseText); } catch {} if (x.status === 200) open(j.id); else say($('#up-err'), j.error || 'The upload failed.'); };
+  x.send(file);
+}
+$('#file').onchange = (e) => { upload(e.target.files[0]); e.target.value = ''; };
+const drop = $('#drop'); ['dragover', 'dragleave', 'drop'].forEach((n) => drop.addEventListener(n, (e) => { e.preventDefault(); drop.classList.toggle('over', n === 'dragover'); if (n === 'drop') upload(e.dataTransfer.files[0]); }));
+
+$('#link').onsubmit = async (e) => {
+  e.preventDefault(); const link = e.target.link.value, b = $('button', e.target), out = $('#mw-out'); b.disabled = true; say($('#mw-err')); out.hidden = true;
+  try { model(link, await post('/api/link', { link })); } catch (x) { say($('#mw-err'), x.message); } b.disabled = false;
+};
+function model(link, d) {
+  const out = $('#mw-out'); out.hidden = false; out.className = 'steps';
+  const s = select('profile', d.profiles.map((p) => [p.id, `${p.title}, ${dur(p.minutes)}, ${p.grams} g${p.colours > 1 ? `, ${p.colours} colours` : ''}`]), d.chosen);
+  const b = el('button', { className: 'main', type: 'button', textContent: 'Get this model' });
+  b.onclick = async () => { b.disabled = true; b.textContent = 'Downloading'; say($('#mw-err'));
+    try { const f = await post('/api/fetch', { link, profile: Number(s.value) }); out.hidden = true; $('#link').reset(); open(f.id); }
+    catch (x) { say($('#mw-err'), x.message); if (x.signIn) out.replaceChildren(signIn(() => model(link, d))); } b.disabled = false; b.textContent = 'Get this model'; };
+  out.replaceChildren(el('img', { className: 'shot', src: d.cover, alt: d.title, referrerPolicy: 'no-referrer' }), el('div', {}, el('h3', { textContent: d.title }), el('p', { className: 'hint', textContent: `By ${d.by}` })), field('Print profile', s), signedIn ? b : signIn(() => { signedIn = true; model(link, d); }));
+}
+function signIn(done) {
+  const mail = el('input', { type: 'email', placeholder: 'Email of your Bambu account', autocomplete: 'email', required: true }), code = el('input', { type: 'text', placeholder: 'Code from the email', autocomplete: 'one-time-code', inputMode: 'numeric' }); mail.setAttribute('aria-label', 'Email'); code.setAttribute('aria-label', 'Code');
+  const err = el('p', { className: 'bad', hidden: true }), b = el('button', { className: 'main', textContent: 'Send me a code' }); err.setAttribute('role', 'alert'); code.hidden = true;
+  const f = el('form', { className: 'steps' }, el('p', { className: 'note', textContent: 'MakerWorld only lets signed-in people download. Sign in once with a code sent to your email. Your password is never asked for.' }), mail, code, err, b);
+  f.onsubmit = async (e) => { e.preventDefault(); b.disabled = true; say(err);
+    try { if (code.hidden) { await post('/api/account/code', { email: mail.value }); code.hidden = false; code.required = true; mail.readOnly = true; b.textContent = 'Sign in'; code.focus(); } else { await post('/api/account/in', { email: mail.value, code: code.value }); done(); } }
+    catch (x) { say(err, x.message); } b.disabled = false; };
+  return f;
+}
+
+// ---- history ----
+async function past() {
+  let r; try { r = await get('/api/history'); } catch { return; } $('#no-prints').hidden = r.prints.length > 0;
+  $('#prints').replaceChildren(...r.prints.map((q) => {
+    const src = `/api/print/${q.serial}/${q.id}.jpg`, p = printers.find((x) => x.serial === q.serial), top = Math.max(0, ...Object.values(q.scores)), line = p ? p.threshold : .74;
+    const text = [names[q.serial], when(q.start), q.end ? dur(Math.round((q.end - q.start) / 60)) : ''].filter(Boolean).join(', ');
+    const b = el('button', { className: 'line', type: 'button' }, q.picture ? el('img', { src, alt: '', loading: 'lazy' }) : el('span', { className: 'no' }), el('span', {}, el('b', { textContent: q.task || 'Untitled print' }), el('small', { textContent: text })),
+      el('span', { className: 'side' + (top >= line ? ' bad' : ''), textContent: `${q.end ? q.result : 'Printing now'}, ${top ? `highest score ${pct(top)}` : 'not checked'}` }));
+    b.onclick = () => { $('#big img').src = q.picture ? src : ''; $('#big img').hidden = !q.picture; $('#big img').alt = `Last picture of ${q.task}`; const sv = $('#big svg'); sv.toggleAttribute('hidden', !top); if (top) draw(sv, { layers: q.total || q.layers, layer: q.layers, scores: q.scores, threshold: line });
+      $('#big p').textContent = `${q.task || 'Untitled print'}. ${text}. ${q.layers} layers${top ? `, highest failure score ${pct(top)}, flagged at ${pct(line)}` : ''}.`; $('#big').showModal(); };
+    return el('li', {}, b);
+  }));
+}
+
+// ---- settings: sensitivity, calibration, printers, account ----
+let setKey = '';
+function settings() {
+  const key = printers.map((p) => p.serial + p.geometry + p.model).join() + signedIn; if (key === setKey) return; setKey = key;
+  $('#sets').replaceChildren(el('section', { className: 'sets' }, el('h2', { textContent: 'Settings' }), el('div', { className: 'two' }, ...printers.map(tuner))),
+    el('section', { className: 'panel' }, el('h3', { textContent: 'More' }), el('div', { className: 'acts' }, el('button', { textContent: 'Add a printer', onclick: () => { setup(); scrollTo(0, 0); } }),
+      ...(signedIn ? [el('button', { textContent: 'Sign out of MakerWorld', onclick: async () => { await post('/api/account/out'); signedIn = false; settings(); } })] : []))));
+}
+function tuner(p) {
+  const box = el('div', { className: 'panel' }, el('h3', { textContent: names[p.serial] })), msg = el('p', { className: 'hint' }); msg.setAttribute('role', 'status');
+  let wait; const send = (k, v) => { clearTimeout(wait); wait = setTimeout(async () => { try { await post('/api/tune', { serial: p.serial, [k]: v }); msg.className = 'hint'; msg.textContent = 'Saved. It applies at once, also to a running print.'; tick(); } catch (x) { msg.className = 'bad'; msg.textContent = x.message; } }, 300); };
+  const range = (k, label, lo, hi, step, text, help, flip) => {
+    const v = (x) => flip ? +(lo + hi - x).toFixed(4) : x, i = el('input', { type: 'range', min: lo, max: hi, step, value: v(p.tune[k]) }), t = el('small', {});
+    const show = () => { t.textContent = text(v(+i.value)); i.setAttribute('aria-valuetext', t.textContent); }; show(); i.oninput = () => { show(); hint(); }; i.onchange = () => send(k, v(+i.value)); i.reset = () => { i.value = v(p.normal[k]); show(); }; box.append(field(label, i)); i.after(t); if (help) t.after(el('small', { textContent: help })); i.key = k; i.real = () => v(+i.value); ranges.push(i); return i;
+  };
+  const ranges = [], effect = el('p', { className: 'hint' }); let old = [];
+  const hint = () => { const th = ranges[0].real(), n = old.filter((q) => Object.values(q.scores).filter((s) => s >= th).length >= 1).length; effect.textContent = old.length ? `With this setting, ${n} of your last ${old.length} checked prints would have had a layer over the line.` : 'Once a few prints are done, this shows how many the setting would have flagged.'; };
+  range('model_threshold', 'Sensitivity', .5, .99, .01, (v) => `Flags a picture at ${pct(v)} or more`, 'Right catches more failures. Left gives fewer false alarms.', true); box.append(effect);
+  range('strikes', 'Bad pictures in a row before it acts', 1, 10, 1, (v) => `${v} ${v === 1 ? 'picture' : 'pictures'}`);
+  range('min_layer', 'First layer it checks', 1, 100, 1, (v) => `Layer ${v}`);
+  if (p.geometry) {
+    range('max_blob_px', 'Allowed change outside the part', 50, 5000, 50, (v) => `${v} pixels`, 'Raise it if glare or a cable causes alarms.');
+    range('min_coverage', 'Part that must be visible', 0, .9, .05, (v) => pct(v), 'Lower it if thin parts are reported as loose.');
+    const c = el('input', { type: 'checkbox', className: 'box', checked: p.tune.classifier_pauses }); c.onchange = () => send('classifier_pauses', c.checked); box.append(el('label', { className: 'check' }, c, 'Let the picture check pause by itself too'));
+  }
+  hint(); get('/api/history').then((r) => { old = r.prints.filter((q) => q.serial === p.serial && q.end && Object.keys(q.scores).length).slice(0, 20); hint(); }).catch(() => {});
+  const cal = el('div', { className: 'steps' });
+  if (p.calibrates) cal.append(el('h3', { textContent: 'Calibration' }), el('p', { className: 'note', textContent: p.geometry ? 'Calibrated. Every picture is also checked against the G-code of the print.' : 'Not calibrated. Calibrating adds a second check: each picture against the G-code of the print. It takes about five minutes.' }),
+    el('div', { className: 'acts' }, el('button', { textContent: p.geometry ? 'Calibrate again' : 'Calibrate', onclick: () => calibrate(p, cal) }), ...(p.geometry ? [el('button', { className: 'plain', textContent: 'Remove calibration', onclick: async () => { if (confirm('Remove the calibration? Only the picture check stays.')) { try { await post('/api/cal/save', { serial: p.serial, on: false }); } catch (x) { return alert(x.message); } tick(); } } })] : [])));
+  box.append(msg, el('div', { className: 'acts' }, el('button', { textContent: 'Back to normal', onclick: async () => { ranges.forEach((i) => i.reset()); hint(); try { await post('/api/tune', { serial: p.serial, ...p.normal }); msg.className = 'hint'; msg.textContent = 'Back to normal.'; const c = $('.check input', box); if (c) c.checked = false; } catch (x) { msg.textContent = x.message; } } }),
+    el('button', { className: 'plain', textContent: 'Remove printer', onclick: async () => { if (confirm(`Stop watching the ${names[p.serial]}? You can add it again with its access code.`)) { await post('/api/remove', { serial: p.serial }); tick(); } } })), ...(p.calibrates ? [cal] : []));
+  return box;
+}
+function calibrate(p, box) {
+  const CORNERS = ['back left', 'back right', 'front right', 'front left'], points = {}; let paper = 'letter';
+  const err = el('p', { className: 'bad', hidden: true }); err.setAttribute('role', 'alert');
+  const tryIt = async (b, f) => { b.disabled = true; say(err); try { await f(); } catch (x) { say(err, x.message); } b.disabled = false; };
+  const cam = () => { const i = el('img', { className: 'shot cam', alt: 'Live camera' }), load = () => { if (i.isConnected) i.src = `/api/frame/${p.serial}?${Date.now()}`; }; i.onload = () => setTimeout(load, 1000); i.onerror = () => setTimeout(load, 2000); setTimeout(load, 100); return i; };
+  const start = () => {
+    const ok = el('input', { type: 'checkbox', className: 'box' }), b = el('button', { className: 'main', textContent: 'Move the plate to the first height', disabled: true }), which = picker('paper' + p.serial, 'Paper', [{ value: 'letter', text: 'US Letter' }, { value: 'a4', text: 'A4' }], paper);
+    ok.onchange = () => { b.disabled = !ok.checked; }; which.onchange = (e) => { paper = e.target.value; };
+    b.onclick = () => tryIt(b, async () => { await post('/api/cal/move', { serial: p.serial, step: 0, clear: ok.checked }); take(0); });
+    box.replaceChildren(el('h3', { textContent: 'Calibration' }), which, el('p', { className: 'note', textContent: 'Take any print off the plate. The printer homes itself first, then you put the paper on. The plate and the print head move on their own, so keep your hands out until they stop.' }), el('label', { className: 'check' }, ok, 'The plate is empty and the door is closed'), err, b);
+  };
+  const take = (n) => {
+    const b = el('button', { className: 'main', textContent: 'Take the picture' });
+    b.onclick = () => tryIt(b, async () => { await post('/api/cal/shot', { serial: p.serial, step: n }); mark(n); });
+    box.replaceChildren(el('h3', { textContent: `Picture ${n + 1} of 3` }), el('p', { className: 'note', textContent: n ? 'Wait until the plate has stopped. Leave the paper where it is.' : 'Wait until everything has stopped. Fold a sheet of white paper in half. Lay it flat with its long edge on the back edge of the plate and its short edge on the right edge.' }), cam(), err, b);
+  };
+  const mark = (n) => {
+    points[n] = []; const pic = el('div', { className: 'mark' }, el('img', { src: `/api/cal/${p.serial}/shot${n}.jpg?${Date.now()}`, alt: `Picture ${n + 1}` })), text = el('p', { className: 'big' }), next = el('button', { className: 'main', textContent: n < 2 ? 'Next height' : 'Finish' });
+    const show = () => { const k = points[n].length; text.textContent = k < 4 ? `Tap the ${CORNERS[k]} corner of the paper.` : 'All corners marked.'; next.hidden = k < 4; skip.hidden = k > 3; undo.disabled = !k; pic.querySelectorAll('i').forEach((i) => i.remove()); points[n].forEach((q) => { if (q) pic.append(Object.assign(el('i'), { style: `left:${q[0] * 100}%;top:${q[1] * 100}%` })); }); };
+    const skip = el('button', { textContent: 'I can\'t see that corner', onclick: () => { points[n].push(null); show(); } }), undo = el('button', { className: 'plain', textContent: 'Undo', onclick: () => { points[n].pop(); show(); } });
+    pic.onclick = (e) => { if (points[n].length > 3) return; const r = pic.getBoundingClientRect(); points[n].push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); show(); };
+    next.onclick = () => tryIt(next, async () => { if (n < 2) { await post('/api/cal/move', { serial: p.serial, step: n + 1, clear: true }); return take(n + 1); } const r = await post('/api/cal/fit', { serial: p.serial, points: [points[0], points[1], points[2]], paper }); check(r); });
+    box.replaceChildren(el('h3', { textContent: `Picture ${n + 1} of 3` }), text, pic, err, el('div', { className: 'acts' }, next, skip, undo, el('button', { className: 'plain', textContent: 'Take it again', onclick: () => take(n) }))); show();
+  };
+  const check = (r) => {
+    const save = el('button', { className: 'main', textContent: 'It fits, save it' }); save.onclick = () => tryIt(save, async () => { await post('/api/cal/save', { serial: p.serial, on: true }); setKey = ''; await tick(); });
+    box.replaceChildren(el('h3', { textContent: 'Does the grid lie on the plate?' }), el('p', { className: r.error < 4 ? 'note' : 'bad', textContent: `Your taps are ${r.error} pixels off on average. ${r.error < 4 ? 'That is good.' : 'Under 4 is good, so mark the corners again.'}` }), ...r.pictures.map((i) => el('img', { className: 'shot cam', src: `/api/cal/${p.serial}/check${i}.jpg?${Date.now()}`, alt: `Plate grid on picture ${i + 1}` })), err, el('div', { className: 'acts' }, save, el('button', { textContent: 'Start over', onclick: start })));
+  };
+  start();
+}
 
 let latest = 0;
 async function tick() { const n = ++latest; try { const s = await get('/api/state'); if (n === latest) render(s); $('#down').hidden = true; } catch { $('#down').hidden = false; } }
-(async function loop() { await tick(); setTimeout(loop, 2000); })();
+get('/api/files').then((r) => { signedIn = r.signed_in; }).catch(() => {});
+(async function loop() { await tick(); setTimeout(loop, 2000); })().then(() => { const h = location.hash.slice(1); go(printers.length && ['print', 'past', 'sets'].includes(h) ? h : 'watch'); });
 </script>
 </body>
 </html>

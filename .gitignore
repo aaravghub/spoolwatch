@@ -12,3 +12,4 @@ data/
 dist/
 dl/
 .jury/
+.wrangler/

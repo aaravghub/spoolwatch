@@ -133,14 +133,33 @@ python monitor.py --source direct --ip 192.168.1.50 --code 12345678 \
     </ol>
     <ul>
       <li><strong>Each printer</strong> shows its live camera, the current layer and a failure score for every layer.</li>
-      <li><strong>Failures seen</strong> keeps a picture of each failure with its layer and time.</li>
+      <li><strong>History</strong> keeps a picture of each failure, and every past print with its result, last picture and score per layer.</li>
+      <li><strong>Pause, Resume, Stop and Light</strong> work from the page. Printing and controls need Developer Mode on the printer.</li>
       <li><strong>Pause the print on a failure</strong> is off until you turn it on, one printer at a time. Until then it only saves the picture.</li>
     </ul>
-    <p>The dashboard uses the classifier on every printer. To add the geometry check on a CoreXY printer, <a href="#calibrate">calibrate</a>, put <code>calib.json</code> in <code>data/&lt;serial&gt;/</code> and restart the container.</p>
-    <div class="callout">The page has no login. Anyone who can open its address can see your cameras and change the settings, so give it a home network or Tailscale address, never a public one.</div>
+    <h3 id="print">Slice and print</h3>
+    <ol>
+      <li>On <strong>Print</strong>, choose an STL, STEP, OBJ or 3MF file from your phone or computer, or paste a MakerWorld link.</li>
+      <li>Pick the printer and a loaded filament. Quality, infill, supports and size are optional.</li>
+      <li>Press <strong>Slice</strong>. You see the sliced part with its supports, the time and the filament it takes.</li>
+      <li>Check on the camera that the plate is empty, tick the box and press <strong>Print</strong>.</li>
+    </ol>
+    <p>Slicing runs on your own machine with Bambu Studio and Bambu's own profiles. It needs an x86-64 machine and about 2.3 GB of disk space. MakerWorld only lets signed-in people download, so the first link asks you to sign in with a code sent to your email. If MakerWorld wants to check that you are a person, download the 3MF in your browser and upload it instead.</p>
+    <p>Designs with more than one filament need an AMS. A 3MF that was saved without its 3D model only prints on the printer it was sliced for.</p>
+    <h3 id="sensitivity">Sensitivity</h3>
+    <p>On <strong>Settings</strong>, set how sure the classifier has to be, how many bad pictures in a row it takes, and the first layer to check. Changes apply at once, also to a running print. The page tells you how many of your last prints the setting would have flagged.</p>
+    <h3 id="paper">Calibrate from the page</h3>
+    <p>For the X1, P1 and P2S. It adds the geometry check to the classifier and needs one sheet of white paper.</p>
+    <ol>
+      <li>Take any print off the plate, then press <strong>Calibrate</strong> on Settings. The printer homes and moves the plate.</li>
+      <li>Fold the sheet in half. Lay it with its long edge on the back edge of the plate and its short edge on the right edge.</li>
+      <li>Take a picture and tap the corners of the paper. Do this at three heights. Skip a corner you can't see.</li>
+      <li>Check that the green grid lies on the plate, then save.</li>
+    </ol>
+    <div class="callout">The page has no login. Anyone who can open its address can see your cameras, change the settings and start a print, so give it a home network or Tailscale address, never a public one.</div>
 
     <h2 id="calibrate">Calibrate</h2>
-    <p>Calibration tells Spoolwatch where the bed is in the camera image at every height. You do it once per printer, and again if the camera moves. Run it on a computer with a screen, from the <code>spoolwatch/</code> folder, with <code>opencv-python</code> installed.</p>
+    <p>Calibration tells Spoolwatch where the bed is in the camera image at every height. You do it once per printer, and again if the camera moves. With the dashboard, <a href="#paper">calibrate from the page</a>. Otherwise run it on a computer with a screen, from the <code>spoolwatch/</code> folder, with <code>opencv-python</code> installed.</p>
     <ol>
       <li>With the bed at the top (Z near 0), take a snapshot:
 <pre><code>python calibrate.py snap --ip 192.168.1.50 --code 12345678 --prefix z0_</code></pre></li>
