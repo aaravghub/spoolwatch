@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoolwatch</title><link rel="icon" href="/favicon.svg">
+<style>
+@font-face { font-family: Spartan; src: url(/LeagueSpartan-700.woff2) format("woff2"); font-weight: 700; }
+@font-face { font-family: Figtree; src: url(/Figtree-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: Figtree; src: url(/Figtree-600.woff2) format("woff2"); font-weight: 600; }
+:root { --bg: #000; --surface: #0b1120; --surface-2: #131d36; --text: #eef2ff; --muted: #a9b5d6; --accent: #60a5fa; --fill: #2563eb; --heat: #f5a524; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 400 16px/1.5 Figtree, system-ui, sans-serif; }
+h1, h2, h3 { font-family: Spartan, system-ui, sans-serif; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 0; }
+p { margin: 0; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font: 600 16px/1 Figtree, system-ui, sans-serif; color: var(--text); background: var(--surface-2); border: 0; border-radius: 99px; min-height: 44px; padding: 0 20px; cursor: pointer; transition: background .2s; }
+button:hover { background: #22325c; }
+button.main { background: var(--fill); color: #fff; }
+button.main:hover { background: #1d4ed8; }
+button:disabled { opacity: .6; cursor: wait; }
+button.plain { background: none; padding: 0 4px; font-weight: 400; color: var(--muted); }
+button.plain:hover { color: var(--text); text-decoration: underline; }
+header, main { max-width: 1680px; margin: 0 auto; padding: 0 clamp(16px, 2.4vw, 36px); }
+header { display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
+header h1 { font-size: 28px; }
+main { display: grid; gap: 64px; padding-bottom: 64px; }
+h2 { font-size: 32px; margin-bottom: 20px; }
+.note { color: var(--muted); max-width: 62ch; }
+.bad { color: var(--heat); }
+
+.printers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; }
+.printer { background: var(--surface); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.printer.alert { background: #2b1c04; }
+.view { position: relative; aspect-ratio: 16 / 9; background: #050912; display: grid; place-items: center; color: var(--muted); }
+.view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.body { padding: 24px; display: grid; gap: 20px; flex: 1; align-content: start; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.top h2 { margin: 0; }
+.big { font-size: 20px; font-weight: 600; line-height: 1.35; }
+.job { color: var(--muted); overflow-wrap: anywhere; }
+.strip { display: block; width: 100%; height: 72px; }
+.key { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; }
+label.switch { display: flex; gap: 14px; align-items: center; cursor: pointer; min-height: 44px; font-weight: 600; }
+.switch input { appearance: none; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 99px; background: #3a4a78; position: relative; cursor: pointer; transition: background .2s; }
+.switch input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch input:checked { background: var(--fill); }
+.switch input:checked::after { transform: translateX(20px); }
+.switch small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+
+.setup { max-width: 860px; background: var(--surface); border-radius: 16px; padding: clamp(20px, 3vw, 40px); }
+.found { display: grid; gap: 12px; margin-top: 28px; }
+.found form { display: grid; grid-template-columns: 1fr minmax(0, 220px) auto; gap: 8px 16px; align-items: center; }
+.found h3 { font-size: 22px; }
+.found form small { color: var(--muted); font-size: 14px; }
+.found .bad { grid-column: 1 / -1; }
+.setup input { width: 100%; font: 400 16px Figtree, system-ui, sans-serif; color: var(--text); background: #050912; border: 1px solid #5468a3; border-radius: 10px; min-height: 44px; padding: 0 14px; }
+.row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+.events { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 28px 20px; }
+.events button { all: unset; cursor: pointer; display: grid; gap: 4px; }
+.events button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.events img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 8px; transition: filter .2s; background: var(--surface); }
+.events button:hover img { filter: brightness(1.2); }
+.events small { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+dialog { border: 0; padding: 0; background: var(--surface); color: var(--text); border-radius: 16px; width: min(1100px, 94vw); }
+dialog::backdrop { background: rgb(0 0 0 / .8); }
+dialog img { width: 100%; max-height: 74vh; object-fit: contain; background: #000; }
+dialog div { display: flex; justify-content: space-between; gap: 20px; padding: 20px; align-items: center; }
+@media (max-width: 640px) {
+  .body { padding: 18px; } main { gap: 48px; }
+  .found form { grid-template-columns: 1fr auto; } .found form > div { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><h1>Spoolwatch</h1><button id="open-setup" hidden>Add a printer</button></header>
+<main>
+  <p id="down" class="bad big" role="alert" hidden>Lost contact with Spoolwatch. This page is showing old information.</p>
+  <section id="setup" class="setup" aria-labelledby="setup-h" hidden>
+    <h2 id="setup-h">Add your printers</h2>
+    <p class="note">Type the access code from each printer's screen. It is in the network settings, next to LAN Only mode, which has to be on.</p>
+    <div id="found" class="found"></div>
+    <div class="row"><button id="rescan">Search again</button><button id="manual">Enter an address</button><button id="close-setup" class="plain">Close</button></div>
+  </section>
+  <section id="printers" class="printers" aria-label="Printers"></section>
+  <section id="history" aria-labelledby="ev-h" hidden>
+    <h2 id="ev-h">Failures seen</h2>
+    <p id="none" class="note">Nothing yet. When a print goes wrong, the picture lands here.</p>
+    <div id="events" class="events"></div>
+  </section>
+</main>
+<dialog id="big"><img alt=""><div><p></p><button autofocus>Close</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const get = async (u) => { const r = await fetch(u); if (!r.ok) throw Error(r.status); return r.json(); };
+const post = async (u, b) => { const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); const j = await r.json(); if (!r.ok) throw Error(j.error); };
+const pct = (x) => Math.round(x * 100) + '%';
+const reason = (e) => e.reasons.join(', ').replace(/classifier: /g, '').replace(/^./, (c) => c.toUpperCase());
+const when = (t) => new Date(t * 1000).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+const names = {}, cards = {};
+let known = '', first = true;
+
+function status(p) {
+  if (!p.online) return ['Can\'t reach the printer. Watching resumes when it is back.', true];
+  if (p.state === 'PAUSE') return [p.alert ? `Paused. ${reason(p.alert)}, layer ${p.alert.layer}.` : 'Print paused.', !!p.alert];
+  if (p.state !== 'RUNNING' && p.state !== 'PREPARE') return ['Ready. Watching starts by itself with the next print.', false];
+  if (p.error) return [`Not watching right now: ${p.error}.`, true];
+  if (p.alert) return [`Check this print. ${reason(p.alert)}, layer ${p.alert.layer}.`, true];
+  if (p.layer < p.from_layer) return [`Print started. Checks begin at layer ${p.from_layer}.`, false];
+  if (p.ago === null) return ['Getting ready to watch this print.', false];
+  if (p.ago > 90) return [`Last checked ${Math.round(p.ago / 60)} min ago.`, true];
+  return ['Watching. Looks fine.', false];
+}
+
+// One bar per printed layer: how much that layer looked like a failure, against the line where it is flagged.
+function draw(svg, p) {
+  const total = Math.max(p.layers, p.layer, 1), W = 600, H = 72, w = W / total;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
+  const bars = (hit) => Object.entries(p.scores).filter(([, s]) => (s >= p.threshold) === hit)
+    .map(([l, s]) => { const h = Math.max(3, s * H); return `M${((l - 1) * w).toFixed(2)} ${H - h}h${Math.max(w * .8, .8).toFixed(2)}v${h}h-${Math.max(w * .8, .8).toFixed(2)}z`; }).join('');
+  const y = (1 - p.threshold) * H;
+  svg.innerHTML = `<rect width="${W}" height="${H}" fill="#050912"/><path d="${bars(false)}" fill="#60a5fa"/><path d="${bars(true)}" fill="#f5a524"/><path d="M0 ${y}H${W}" stroke="#a9b5d6" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`;
+}
+
+function card(p) {
+  const c = el('article', { className: 'printer' });
+  c.innerHTML = `<div class="view"><span></span><img alt="" hidden></div><div class="body">
+    <div class="top"><h2></h2><span class="layer"></span></div><div><p class="big" role="status"></p><p class="job"></p></div>
+    <div class="chart"><svg class="strip" role="img"></svg><div class="key"><span class="now"></span><span class="line"></span></div></div>
+    <div class="foot"><label class="switch"><input type="checkbox" role="switch"><span>Pause the print on a failure<small></small></span></label><button class="plain">Remove</button></div></div>`;
+  $('input', c).onchange = async (e) => { const t = e.target; try { await post('/api/pausing', { serial: p.serial, on: t.checked }); } catch { t.checked = !t.checked; } tick(); };
+  $('button', c).onclick = async () => { if (confirm(`Stop watching the ${p.model}? You can add it again with its access code.`)) { await post('/api/remove', { serial: p.serial }); tick(); } };
+  const img = $('img', c), v = $('.view span', c);
+  const load = () => { if (!c.isConnected) return; if (document.hidden) return setTimeout(load, 1000); img.src = `/api/frame/${p.serial}?${Date.now()}`; };
+  img.onload = () => { img.hidden = false; setTimeout(load, 1000); };
+  img.onerror = () => { img.hidden = true; v.textContent = c.online ? 'Opening the camera' : 'No camera picture'; setTimeout(load, 2000); };
+  setTimeout(load);
+  return c;
+}
+
+function update(c, p) {
+  const [text, warn] = status(p), printing = p.online && ['RUNNING', 'PREPARE', 'PAUSE'].includes(p.state);
+  c.online = p.online;
+  c.classList.toggle('alert', !!p.alert);
+  $('h2', c).textContent = names[p.serial]; $('img', c).alt = `Live camera, ${names[p.serial]}`;
+  $('.layer', c).textContent = printing && p.layers ? `Layer ${p.layer} of ${p.layers}` : '';
+  const big = $('.big', c); if (big.textContent !== text) big.textContent = text; big.classList.toggle('bad', warn);
+  const left = p.minutes >= 60 ? `${Math.floor(p.minutes / 60)} h ${p.minutes % 60} min left` : `${p.minutes} min left`;
+  $('.job', c).textContent = printing ? [p.task, p.minutes ? left : ''].filter(Boolean).join(', ') : '';
+  const ls = Object.keys(p.scores); $('.chart', c).hidden = !ls.length;
+  if (ls.length) {
+    draw($('.strip', c), p); const now = p.scores[Math.max(...ls)];
+    $('.now', c).textContent = `Failure score this layer: ${pct(now)}`; $('.line', c).textContent = `Flagged at ${pct(p.threshold)}`;
+    $('.strip', c).setAttribute('aria-label', `Failure score per layer, highest ${pct(Math.max(...Object.values(p.scores)))}, flagged at ${pct(p.threshold)}`);
+  }
+  const box = $('input', c); if (document.activeElement !== box || box.checked !== p.pausing) box.checked = p.pausing;
+  $('.switch small', c).textContent = p.pausing ? (p.geometry ? 'On. Needs Developer Mode on the printer.' : 'On. A false alarm can stop a good print.') : 'Off. It only saves the picture.';
+}
+
+function render(s) {
+  const count = {}; s.printers.forEach((p) => { count[p.model] = (count[p.model] || 0) + 1; });
+  s.printers.forEach((p) => { names[p.serial] = count[p.model] > 1 ? `${p.model} ${p.serial.slice(-4)}` : p.model; });
+  for (const id in cards) if (!s.printers.some((p) => p.serial === id)) { cards[id].remove(); delete cards[id]; }
+  for (const p of s.printers) { if (!cards[p.serial]) $('#printers').append(cards[p.serial] = card(p)); update(cards[p.serial], p); }
+  $('#open-setup').hidden = !s.printers.length; $('#close-setup').hidden = !s.printers.length; $('#history').hidden = !s.printers.length;
+  if (first) { first = false; if (!s.printers.length) setup(); }
+  const alerts = s.printers.filter((p) => p.alert).length; document.title = alerts ? `(${alerts}) Check your print | Spoolwatch` : 'Spoolwatch';
+  $('#none').hidden = s.events.length > 0;
+  const key = s.events.map((e) => e.serial + e.id).join(); if (key === known) return; known = key;
+  $('#events').replaceChildren(...s.events.map((e) => {
+    const src = `/api/event/${e.serial}/${e.id}.jpg`, line = `${names[e.serial]}, layer ${e.layer}, ${when(e.at)}`;
+    const b = el('button', { type: 'button' }, el('img', { src, alt: '', loading: 'lazy' }), el('strong', { textContent: reason(e) }),
+      el('small', { textContent: line }), el('small', { textContent: `${e.paused ? 'Print paused' : 'Not paused'}${e.task ? ', ' + e.task : ''}` }));
+    b.onclick = () => { $('#big img').src = src; $('#big img').alt = reason(e); $('#big p').textContent = `${reason(e)}. ${line}. ${e.task || ''}`; $('#big').showModal(); };
+    return b;
+  }));
+}
+$('#big').onclick = (e) => { if (e.target.id === 'big' || e.target.tagName === 'BUTTON') $('#big').close(); };
+
+function form(p) {
+  const code = el('input', { name: 'code', placeholder: 'Access code', autocomplete: 'off', spellcheck: false, maxLength: 8, required: true });
+  code.setAttribute('aria-label', `Access code${p ? ' for ' + p.model : ''}`);
+  const ip = el('input', { name: 'ip', placeholder: 'Printer address, like 192.168.1.50', required: true }); ip.setAttribute('aria-label', 'Printer address');
+  const err = el('p', { className: 'bad', hidden: true }); err.setAttribute('role', 'alert');
+  const go = el('button', { className: 'main', textContent: 'Connect' });
+  const f = el('form', {}, p ? el('div', {}, el('h3', { textContent: p.model }), el('small', { textContent: `${p.ip}, serial ends ${p.serial.slice(-4)}` })) : el('div', {}, ip), code, go, err);
+  f.onsubmit = async (e) => {
+    e.preventDefault(); go.disabled = true; go.textContent = 'Connecting'; err.hidden = true;
+    try { await post('/api/add', { ip: p ? p.ip : ip.value, code: code.value }); f.remove(); if (!$('#found form')) $('#setup').hidden = true; await tick(); }
+    catch (x) { err.textContent = x.message; err.hidden = false; } finally { go.disabled = false; go.textContent = 'Connect'; }
+  };
+  return f;
+}
+async function setup() {
+  $('#setup').hidden = false; const box = $('#found'); $('#rescan').disabled = true;
+  box.replaceChildren(el('p', { textContent: 'Searching your network for printers' }));
+  try { const list = await get('/api/scan'); box.replaceChildren(...(list.length ? list.map(form) : [el('p', { textContent: 'No new printers found. Check that they are switched on and on the same network.' })])); }
+  catch { box.replaceChildren(el('p', { className: 'bad', textContent: 'The search failed. Try again.' })); }
+  $('#rescan').disabled = false;
+}
+$('#open-setup').onclick = setup; $('#rescan').onclick = setup; $('#close-setup').onclick = () => { $('#setup').hidden = true; };
+$('#manual').onclick = () => { const f = form(); $('#found').append(f); $('input', f).focus(); };
+
+let latest = 0;
+async function tick() { const n = ++latest; try { const s = await get('/api/state'); if (n === latest) render(s); $('#down').hidden = true; } catch { $('#down').hidden = false; } }
+(async function loop() { await tick(); setTimeout(loop, 2000); })();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ Website and docs: https://spoolwatch.aaravgupta.me
 
 Three ways to run it:
 - **Home Assistant add-on**, next to the [ha-bambulab](https://github.com/greghesp/ha-bambulab) integration.
-- **Docker** on any always-on machine on your network: `docker compose up -d` after editing `docker-compose.yml`.
+- **Docker with the dashboard** on any always-on Linux machine on your network: `SPOOLWATCH_HOST=<that machine's address> docker compose up -d`, then open `http://<address>:8778` and type each printer's access code. It finds the printers, starts with every print and shows the cameras and past failures. It has no login, so use a home network or Tailscale address, never a public one. For the G-code check, put `calib.json` in `data/<serial>/` and restart; without it only the classifier runs.
 - **Python** straight from `spoolwatch/`: `python monitor.py --source direct --ip ... --code ... --serial ... --calib calib.json --dry-run`.
 
 Full docs: `site/docs.html`. Landing page: the React app in `web/`. `cd web && npm run build` builds it into `dist/`, along with the shared images, fonts, docs page and 404 page from `site/`; `npx wrangler deploy` publishes `dist/`.
@@ -73,6 +73,8 @@ Full docs: `site/docs.html`. Landing page: the React app in `web/`. `cd web && n
 - spaghetti caught
 - a detached part caught
 - the full monitor loop with a fake printer
+
+`python spoolwatch/test_dashboard.py` drives the dashboard over HTTP with a fake printer: setup, a print, a failure, a pause and a restart.
 
 ## Limits
 - Fails until checked on your printer:

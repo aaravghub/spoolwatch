@@ -63,13 +63,23 @@ def load_gcode(a, task, cache):
     return GcodeModel.load(dest)
 
 
-def trip(a, src, img, layer, reasons, info):
-    """Save evidence, pause (unless dry run), notify, then wait out the pause."""
+def save_evidence(a, src, img, layer, reasons, info, paused):
     stamp = time.strftime("%Y%m%d-%H%M%S")
     cv2.imwrite(os.path.join(a.evidence, f"{stamp}.jpg"), img)
     if info is not None:
         cv2.imwrite(os.path.join(a.evidence, f"{stamp}_changed.png"), info["changed"] * 255)
         cv2.imwrite(os.path.join(a.evidence, f"{stamp}_expected.png"), info["expected"])
+    with open(os.path.join(a.evidence, f"{stamp}.json"), "w") as f:  # the dashboard lists these
+        json.dump({"at": time.time(), "layer": layer, "task": src.task(), "reasons": reasons, "paused": paused}, f)
+    return stamp
+
+
+def trip(a, src, img, layer, reasons, info):
+    """Save evidence, pause (unless dry run), notify, then wait out the pause."""
+    if a.dry_run:  # nothing stops the print, so the same failure trips again every few frames: one record per 10 min
+        if time.time() < getattr(a, "quiet_until", 0): return
+        a.quiet_until = time.time() + 600
+    stamp = save_evidence(a, src, img, layer, reasons, info, not a.dry_run)
     if a.dry_run:
         print("[spoolwatch] DRY RUN, would pause:", reasons); return
     src.pause(); src.notify(f"Layer {layer}: " + "; ".join(reasons) + f". Evidence: {stamp}.jpg")
@@ -81,7 +91,8 @@ def trip(a, src, img, layer, reasons, info):
         time.sleep(a.idle_poll)
 
 
-def run(a, src):
+def run(a, src, on=lambda **k: None):
+    """on(layer=, score=) after each check, on(error=) when one fails (used by the dashboard)."""
     calib = None if a.classifier_only else Calib.load(a.calib)  # bed-slingers skip the geometry check, so no calibration
     clf = Classifier(a.model, a.labels, a.model_threshold) if a.model and os.path.exists(a.model) else None
     if a.classifier_only and not clf:
@@ -94,6 +105,7 @@ def run(a, src):
         try:
             if not src.printing():
                 det, task, ref_frames, clf_warned = None, None, [], False
+                clf_bad = a.quiet_until = 0
                 time.sleep(a.idle_poll); continue
             if a.classifier_only:  # bed-slingers (A1, A1 mini): the bed moves in Y, the G-code geometry check cannot apply
                 img = src.frame()
@@ -101,6 +113,7 @@ def run(a, src):
                     label, p, bad = clf(img)
                     clf_bad = clf_bad + 1 if bad else 0
                     print(f"layer {src.layer()} classifier {label} {p:.0%}")
+                    on(layer=src.layer(), score=1 - p if label == "ok" else p)
                     if clf_bad >= a.strikes:
                         trip(a, src, img, src.layer(), [f"classifier: {label} ({p:.0%})"], None)
                         clf_bad = 0
@@ -128,8 +141,10 @@ def run(a, src):
             if layer < 1:
                 time.sleep(a.poll); continue
             pause, info = det.update(img, layer)
+            score = None
             if clf:
                 label, p, bad = clf(img)
+                score = 1 - p if label == "ok" else p
                 clf_bad = clf_bad + 1 if bad else 0
                 if clf_bad >= a.strikes:
                     # The geometry check is primary here. On its own the classifier false-alarmed on a held-out dark,
@@ -137,15 +152,17 @@ def run(a, src):
                     if a.classifier_pauses:
                         pause = True; info["reasons"].append(f"classifier: {label} ({p:.0%})")
                     elif not clf_warned:
+                        save_evidence(a, src, img, layer, [f"classifier: {label} ({p:.0%})"], info, False)
                         src.notify(f"Layer {layer}: the classifier sees {label} ({p:.0%}). Not paused: the G-code check sees nothing wrong.",
                                    "Spoolwatch: check your print"); clf_warned = True
             print(f"layer {layer} z={info['z']:.2f} blob={info['outside']} coverage={info['coverage']:.2f} {info['reasons'] or ''}")
+            on(layer=layer, score=score)
             if pause:
                 trip(a, src, img, layer, info["reasons"], info)
                 det.bad = clf_bad = 0
             time.sleep(a.poll)
         except Exception as e:  # network blips must not kill the watcher
-            print("[spoolwatch] error:", repr(e)); time.sleep(10)
+            print("[spoolwatch] error:", repr(e)); on(error=str(e) or repr(e)); time.sleep(10)
 
 
 def parse(argv=None):

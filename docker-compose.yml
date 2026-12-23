@@ -1,7 +1,11 @@
+# The dashboard: watches every printer you add on the page and starts by itself with each print.
+# No login. SPOOLWATCH_HOST is the address it listens on: a home network or Tailscale address, never a public one.
 services:
   spoolwatch:
     build: .
+    container_name: spoolwatch
     restart: unless-stopped
+    network_mode: host   # needed to find the printers on your network
     volumes: ["./data:/data"]
-    # --rtsp for X1 / H2 / P2S, --classifier-only for A1 / A1 mini, drop --dry-run once tuned
-    command: ["--ip", "192.168.1.50", "--code", "12345678", "--serial", "01P00A000000000", "--dry-run"]
+    entrypoint: ["python", "-u", "/app/dashboard.py", "--data", "/data", "--host", "${SPOOLWATCH_HOST:-127.0.0.1}"]
+    logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}
